@@ -122,8 +122,9 @@ async function guard(section, claim, fn) {
 
 // ---------- NEAR transaction decoding ----------
 // old transactions are only on archival nodes; those rate-limit, so retry patiently
-// (archival-rpc.testnet.near.org is deprecated and answers 429 to everyone, so it is no longer used)
-const NEAR_ARCHIVAL = (arg("near-archival", "") || "https://archival-rpc.testnet.fastnear.com").split(",");
+// attempts alternate between the endpoints, so one that rate-limits this runner does not stall the run
+// (archival-rpc.testnet.near.org answered 429 to everyone in Nov 2026 and is only a fallback)
+const NEAR_ARCHIVAL = (arg("near-archival", "") || "https://archival-rpc.testnet.fastnear.com,https://archival-rpc.testnet.near.org").split(",");
 async function nearTx(hash, sender) {
   let last;
   for (let attempt = 0; attempt < 8; attempt++) {
@@ -233,8 +234,16 @@ async function main() {
   // market data first: it lists the vaults currently trading
   let market, source;
   try {
-    const r = await fetch(MARKET_URL, { cache: "no-store" });
-    market = await r.json(); source = MARKET_URL;
+    let last;
+    for (let attempt = 0; attempt < 3 && !market; attempt++) {
+      try {
+        const r = await fetch(MARKET_URL, { cache: "no-store", signal: AbortSignal.timeout(30000) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        market = await r.json();
+      } catch (e) { last = e; await new Promise((res) => setTimeout(res, 20000)); }
+    }
+    if (!market) throw last;
+    source = MARKET_URL;
     fs.writeFileSync(here("./market.snapshot.json"), JSON.stringify(market, null, 1));
   } catch (e) {
     market = JSON.parse(fs.readFileSync(here("./market.snapshot.json"), "utf8")); source = "verify/market.snapshot.json (live dashboard unreachable: " + String(e.message).slice(0, 80) + ")";
@@ -278,7 +287,7 @@ async function main() {
   // 7–11: the live market
   console.log(`\nmarket data: ${source}, ${market.rounds.length} rounds, updated ${market.updated}\n`);
   const base = MARKET_URL.replace(/[^/]*$/, "");
-  let signed = 0, refusals = 0, payments = 0, aiChecked = 0, sealedBids = 0;
+  let signed = 0, refusals = 0, payments = 0, aiChecked = 0, sealedBids = 0, failedTxs = 0, failedPayments = 0;
   const v1Vault = market.vault && !market.vaults ? market.vault : "vault.ssmarket-anderssonm.testnet";
   const acctOf = (round, name) => (name.includes(".") ? name : round.agents.find((x) => x.name === name)?.account ?? `${name}.${v1Vault}`);
 
@@ -328,6 +337,17 @@ async function main() {
       await proveSignedAction(sec, `${ag.name} "${ag.action}" was signed by the NEAR MPC through its vault`, ag.near, ag.account, ag.eth, vaultOf(ag.account), await indexIn(ag.account), round.auction);
     }
     for (const t of round.txs) {
+      // the dashboard itself says this transaction failed: check that it really did not go through,
+      // instead of checking it as a success the dashboard never claimed
+      if (t.ok === false) {
+        if (!t.eth) continue;
+        failedTxs++;
+        await guard(sec, `${t.what}: failed on Sepolia, as the dashboard says`, async () => {
+          const rc = await ethReceipt(t.eth);
+          record(sec, `${t.what}: failed on Sepolia, as the dashboard says`, !rc || rc.status === "0x0", `Sepolia ${short(t.eth)} status ${rc?.status ?? "not found"} — the entry did not count`);
+        });
+        continue;
+      }
       if (!t.near || !t.eth) continue;
       const acct = t.account ?? acctOf(round, t.what.split(" by ")[1]);
       signed++;
@@ -354,6 +374,15 @@ async function main() {
         let sum = 0n; const parts = [];
         const winners = round.pool && /^pool/.test(round.winner) ? (round.pool.accounts ?? []) : [round.winner];
         for (const p of round.payments) {
+          if (p.ok === false) {
+            // the dashboard says this payment failed: check on NEAR that no wNEAR moved
+            failedPayments++;
+            const tx = p.near ? await nearTx(p.near, p.agent) : null;
+            const moved = tx && tokenTransfer(tx, configs[vaultOf(p.agent)]?.settlement_token ?? "wrap.testnet");
+            const ok = !moved && (!tx || !logsOf(tx).includes("settlement confirmed"));
+            record(sec, "payment failed on NEAR, as the dashboard says", ok, `${p.agent.split(".")[0]} owed ${Number(p.units) / 10000} wNEAR to ${p.seller}: ${p.error ?? "not confirmed"}${tx ? ` (NEAR ${short(p.near)}: no wNEAR moved${logsOf(tx).includes("settlement failed; budget restored") ? ", budget restored" : ""})` : ""}`);
+            continue;
+          }
           const tx = await nearTx(p.near, p.agent);
           const logs = logsOf(tx);
           const d = tokenTransfer(tx, configs[vaultOf(p.agent)]?.settlement_token ?? "wrap.testnet");
@@ -362,6 +391,7 @@ async function main() {
           sum += BigInt(p.units); parts.push(`${p.agent.split(".")[0]} ${Number(p.units) / 10000}`);
           payments++;
         }
+        if (!parts.length) return; // every payment failed, and that is reported above
         record(sec, "winner paid the seller in wNEAR on NEAR, through its vault", sum === BigInt(round.price), `${parts.join(" + ")} wNEAR = price ${round.price} units → ${round.payments[0].seller} (transfers logged by the token contract in ${round.payments.length} NEAR txs)`);
       });
     }
@@ -389,9 +419,9 @@ async function main() {
 
   // ---------- write report ----------
   const passed = rows.filter((r) => r.ok).length;
-  const report = { generated: new Date().toISOString(), auction: AUCTION, vaults, market: { source, updated: market.updated, rounds: market.rounds.length, signedActions: signed, sealedBidsChecked: sealedBids, hijacksRefused: refusals, paymentsOnNear: payments, teeDecisions: aiChecked }, passed, failed: failures, rows };
+  const report = { generated: new Date().toISOString(), auction: AUCTION, vaults, market: { source, updated: market.updated, rounds: market.rounds.length, signedActions: signed, sealedBidsChecked: sealedBids, hijacksRefused: refusals, paymentsOnNear: payments, teeDecisions: aiChecked, failedTxsReported: failedTxs, failedPaymentsReported: failedPayments }, passed, failed: failures, rows };
   fs.writeFileSync(`${OUT_DIR}/report.json`, JSON.stringify(report, null, 2));
-  const extra = [payments ? `${payments} wNEAR payments confirmed on NEAR` : "", aiChecked ? `${aiChecked} agent decisions proven to come from an attested TEE` : ""].filter(Boolean).join("; ");
+  const extra = [payments ? `${payments} wNEAR payments confirmed on NEAR` : "", aiChecked ? `${aiChecked} agent decisions proven to come from an attested TEE` : "", failedPayments || failedTxs ? `the dashboard reports ${failedPayments} failed payments and ${failedTxs} failed transactions, and the chain confirms each one failed` : ""].filter(Boolean).join("; ");
   const md = [
     `# SealedSwarm verification report`,
     ``,

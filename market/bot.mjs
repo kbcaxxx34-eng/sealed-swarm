@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { createPublicClient, createWalletClient, http, encodeFunctionData, parseEther, toHex, keccak256, stringToBytes, recoverMessageAddress } from "viem";
+import { createPublicClient, createWalletClient, http, encodeFunctionData, parseEther, toHex, keccak256, stringToBytes, recoverMessageAddress, decodeEventLog } from "viem";
 import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { KeyPair } from "@near-js/crypto";
@@ -212,7 +212,19 @@ async function agentTx(a, data, { to = CONTRACT, value = 0n, gas, maxFeePerGas }
   const { hash } = await evm.broadcastTx(signed);
   const rc = await publicClient.waitForTransactionReceipt({ hash });
   if (rc.status !== "success") return { ok: false, reason: "reverted", near: r.hash, eth: hash };
-  return { ok: true, near: r.hash, eth: hash };
+  return { ok: true, near: r.hash, eth: hash, rc };
+}
+
+// the pool id an agent's joinPool opened or joined, read from the PoolJoined event in its receipt
+function poolIdFrom(rc, auctionId) {
+  for (const l of rc?.logs ?? []) {
+    if (l.address.toLowerCase() !== CONTRACT.toLowerCase()) continue;
+    try {
+      const e = decodeEventLog({ abi, data: l.data, topics: l.topics });
+      if (e.eventName === "PoolJoined" && e.args.id === BigInt(auctionId)) return e.args.poolId;
+    } catch {}
+  }
+  return null;
 }
 
 // an agent pays a seller in wNEAR through its vault (NEP-141 ft_transfer, checked by the vault)
@@ -548,11 +560,15 @@ async function round() {
       const r = await agentTx(d.a, encodeFunctionData({ abi, functionName: "joinPool", args: [id, poolId, toHex(e.handles[0]), toHex(e.inputProof)] }));
       entry(d, poolId ? "joined pool" : "opened pool", r);
       if (r.ok) poolMembers.push(d);
-      if (r.ok && !poolId) poolId = await publicClient.readContract({ address: CONTRACT, abi, functionName: "poolCount", args: [id] });
+      // the pool id comes from this transaction's own PoolJoined event: reading poolCount from an RPC
+      // node one block behind returned 0 in #125, so the next agent opened a second pool
+      if (r.ok && !poolId) poolId = poolIdFrom(r.rc, id) ?? (await publicClient.readContract({ address: CONTRACT, abi, functionName: "poolCount", args: [id], blockNumber: r.rc.blockNumber }));
     }
     if (poolId) {
-      const r = await agentTx(pool[0].a, encodeFunctionData({ abi, functionName: "submitPool", args: [id, poolId] }));
-      rec.txs.push({ what: `pool #${poolId} submitted by ${pool[0].a.name}`, account: pool[0].a.account, near: r.near, eth: r.eth, ok: r.ok });
+      // only the agent that opened the pool may submit it (the first one whose join went through)
+      const creator = poolMembers[0];
+      const r = await agentTx(creator.a, encodeFunctionData({ abi, functionName: "submitPool", args: [id, poolId] }));
+      rec.txs.push({ what: `pool #${poolId} submitted by ${creator.a.name}`, account: creator.a.account, near: r.near, eth: r.eth, ok: r.ok });
       if (r.ok) { market.stats.pools++; market.stats.bids++; rec.pool = { id: Number(poolId), members: poolMembers.map((d) => d.a.name), accounts: poolMembers.map((d) => d.a.account) }; }
     }
   }
@@ -665,6 +681,17 @@ async function repair() {
   const addrs = await Promise.all(agents.map(agentAddress));
   const winIdx = addrs.findIndex((x) => x.toLowerCase() === fin.winner.toLowerCase());
   const before = `${rec.winner} / ${rec.price}`;
+  // the pool's members as the contract has them (#125 listed an agent that had opened a second pool)
+  if (rec.pool) {
+    const onchain = await publicClient.readContract({ address: CONTRACT, abi, functionName: "getPoolMembers", args: [BigInt(id), BigInt(rec.pool.id)] });
+    const members = onchain.map((m) => agents[addrs.findIndex((x) => x.toLowerCase() === m.toLowerCase())]);
+    if (members.every(Boolean) && JSON.stringify(members.map((m) => m.account)) !== JSON.stringify(rec.pool.accounts)) {
+      const listed = rec.pool.members.join(" + ");
+      rec.pool.members = members.map((m) => m.name);
+      rec.pool.accounts = members.map((m) => m.account);
+      rec.note = `Pool #${rec.pool.id} members re-read from the chain: the dashboard listed ${listed}, but one of them had opened a second pool because the bot read the pool count from an RPC node one block behind. Fixed in the bot: the pool id now comes from the transaction's own PoolJoined event.`;
+    }
+  }
   rec.winner = /^0x0+$/.test(fin.winner) ? "no sale" : winIdx >= 0 ? agents[winIdx].account : rec.pool ? `pool #${rec.pool.id} (${rec.pool.members.join(" + ")})` : fin.winner;
   rec.price = Number(fin.price);
   rec.bidCount = Number(fin.bidCount);
