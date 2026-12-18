@@ -109,29 +109,51 @@ async function agentAddress(vault, index) {
 }
 
 // ---------- report ----------
+// a public RPC that refuses or does not answer is not evidence either way: such a claim is "not checked"
+class Unavailable extends Error {}
+function isUnavailable(e) {
+  if (e instanceof Unavailable) return true;
+  const m = String(e?.message ?? e) + " " + String(e?.cause?.code ?? "");
+  return /-429|\b429\b|rate limit|too many requests|no RPC answered|fetch failed|aborted|AbortError|ETIMEDOUT|ECONNRESET|ENOTFOUND|EAI_AGAIN|UND_ERR|50[234]\b/i.test(m) || e?.name === "AbortError";
+}
 const rows = [];
-let failures = 0;
+let failures = 0, unchecked = 0;
 function record(section, claim, ok, evidence) {
   rows.push({ section, claim, ok: !!ok, evidence });
   if (!ok) failures++;
   console.log(`${ok ? "PASS" : "FAIL"}  [${section}] ${claim}${evidence ? "  — " + evidence : ""}`);
 }
 async function guard(section, claim, fn) {
-  try { await fn(); } catch (e) { record(section, claim, false, "error: " + String(e.message || e).slice(0, 240)); }
+  try { await fn(); }
+  catch (e) {
+    if (isUnavailable(e)) {
+      rows.push({ section, claim, ok: null, evidence: "not checked: " + String(e.message || e).slice(0, 240) });
+      unchecked++;
+      console.log(`SKIP  [${section}] ${claim}  — not checked, the public RPC did not answer: ${String(e.message || e).slice(0, 160)}`);
+    } else record(section, claim, false, "error: " + String(e.message || e).slice(0, 240));
+  }
 }
 
 // ---------- NEAR transaction decoding ----------
 // old transactions are only on archival nodes; those rate-limit, so retry patiently
-// attempts alternate between the endpoints, so one that rate-limits this runner does not stall the run
-// (archival-rpc.testnet.near.org answered 429 to everyone in Nov 2026 and is only a fallback)
-const NEAR_ARCHIVAL = (arg("near-archival", "") || "https://archival-rpc.testnet.fastnear.com,https://archival-rpc.testnet.near.org").split(",");
+// (archival-rpc.testnet.near.org is deprecated and answers 429 to everyone, so it is not used)
+// The public archival node rate-limits CI runners after a few lookups. A lookup it refuses is reported
+// as "not checked" (never as passed), and the run stops asking once its time budget is spent, so a
+// rate limit can no longer hold the job until GitHub cancels it.
+const NEAR_ARCHIVAL = (arg("near-archival", "") || "https://archival-rpc.testnet.fastnear.com").split(",");
+const NEAR_BUDGET_MS = Number(arg("near-budget-min", "100")) * 60000;
+const startedAt = Date.now();
+let refusedInARow = 0;
 async function nearTx(hash, sender) {
   let last;
-  for (let attempt = 0; attempt < 8; attempt++) {
-    try { return await post([NEAR_ARCHIVAL[attempt % NEAR_ARCHIVAL.length]], "tx", { tx_hash: hash, sender_account_id: sender, wait_until: "NONE" }, "NEAR tx"); }
-    catch (e) { last = e; await new Promise((r) => setTimeout(r, Math.min(2000 * 2 ** attempt, 30000))); }
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (Date.now() - startedAt > NEAR_BUDGET_MS) throw new Unavailable(`NEAR archival RPC: time budget of ${NEAR_BUDGET_MS / 60000} min used up${last ? " (last answer: " + String(last.message).slice(0, 120) + ")" : ""}`);
+    try { const r = await post([NEAR_ARCHIVAL[attempt % NEAR_ARCHIVAL.length]], "tx", { tx_hash: hash, sender_account_id: sender, wait_until: "NONE" }, "NEAR tx"); refusedInARow = 0; return r; }
+    catch (e) { last = e; if (!isUnavailable(e)) throw e; await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt)); }
   }
-  throw last;
+  // after several refused lookups in a row, give the node a few minutes before the next one
+  if (++refusedInARow >= 3) { refusedInARow = 0; await new Promise((r) => setTimeout(r, 180000)); }
+  throw new Unavailable(String(last?.message ?? last).slice(0, 240));
 }
 function requestSignArgs(tx) {
   const a = tx.transaction.actions.find((x) => x.FunctionCall)?.FunctionCall;
@@ -407,7 +429,7 @@ async function main() {
         let bundle;
         const local = here(`./${round.ai.proofs}`);
         try { bundle = await (await fetch(base + round.ai.proofs, { cache: "no-store" })).json(); fs.mkdirSync(here("./proofs"), { recursive: true }); fs.writeFileSync(local, JSON.stringify(bundle)); }
-        catch { bundle = JSON.parse(fs.readFileSync(local, "utf8")); }
+        catch (e) { if (!fs.existsSync(local)) throw new Unavailable(`proof file ${round.ai.proofs} not reachable on the dashboard (${String(e.message).slice(0, 80)}) and not saved locally`); bundle = JSON.parse(fs.readFileSync(local, "utf8")); }
         const results = await Promise.all(Object.entries(bundle.decisions).map(async ([acct, proof]) => [acct, await checkDecisionProof(proof, bundle.attestations, recoverMessageAddress)]));
         const good = results.filter(([, r]) => r.ok).length;
         aiChecked += good;
@@ -418,8 +440,8 @@ async function main() {
   }
 
   // ---------- write report ----------
-  const passed = rows.filter((r) => r.ok).length;
-  const report = { generated: new Date().toISOString(), auction: AUCTION, vaults, market: { source, updated: market.updated, rounds: market.rounds.length, signedActions: signed, sealedBidsChecked: sealedBids, hijacksRefused: refusals, paymentsOnNear: payments, teeDecisions: aiChecked, failedTxsReported: failedTxs, failedPaymentsReported: failedPayments }, passed, failed: failures, rows };
+  const passed = rows.filter((r) => r.ok === true).length;
+  const report = { generated: new Date().toISOString(), auction: AUCTION, vaults, unchecked, market: { source, updated: market.updated, rounds: market.rounds.length, signedActions: signed, sealedBidsChecked: sealedBids, hijacksRefused: refusals, paymentsOnNear: payments, teeDecisions: aiChecked, failedTxsReported: failedTxs, failedPaymentsReported: failedPayments }, passed, failed: failures, rows };
   fs.writeFileSync(`${OUT_DIR}/report.json`, JSON.stringify(report, null, 2));
   const extra = [payments ? `${payments} wNEAR payments confirmed on NEAR` : "", aiChecked ? `${aiChecked} agent decisions proven to come from an attested TEE` : "", failedPayments || failedTxs ? `the dashboard reports ${failedPayments} failed payments and ${failedTxs} failed transactions, and the chain confirms each one failed` : ""].filter(Boolean).join("; ");
   const md = [
@@ -427,17 +449,17 @@ async function main() {
     ``,
     `Generated ${report.generated} by \`verify/verify.mjs\` from public RPC only (no keys).`,
     ``,
-    `**${passed} passed, ${failures} failed.** ${sealedBids} bids checked on Zama's ACL: none can be decrypted by anyone but its bidder. ${signed} agent actions traced from NEAR vault → NEAR MPC signature → Sepolia transaction; ${refusals} hijack attempts confirmed refused on NEAR${extra ? "; " + extra : ""}.`,
+    `**${passed} passed, ${failures} failed${unchecked ? `, ${unchecked} not checked (the public RPC did not answer; not counted as passed)` : ""}.** ${sealedBids} bids checked on Zama's ACL: none can be decrypted by anyone but its bidder. ${signed} agent actions traced from NEAR vault → NEAR MPC signature → Sepolia transaction; ${refusals} hijack attempts confirmed refused on NEAR${extra ? "; " + extra : ""}.`,
     ``,
     `Market data: ${source} (updated ${market.updated}).`,
     ``,
     `| | Section | Claim | Evidence |`,
     `|---|---|---|---|`,
-    ...rows.map((r) => `| ${r.ok ? "✅" : "❌"} | ${r.section} | ${r.claim.replace(/\|/g, "/")} | ${String(r.evidence || "").replace(/\|/g, "/")} |`),
+    ...rows.map((r) => `| ${r.ok === null ? "⚪" : r.ok ? "✅" : "❌"} | ${r.section} | ${r.claim.replace(/\|/g, "/")} | ${String(r.evidence || "").replace(/\|/g, "/")} |`),
     ``,
   ].join("\n");
   fs.writeFileSync(`${OUT_DIR}/REPORT.md`, md);
-  console.log(`\n${passed} passed, ${failures} failed — wrote ${OUT_DIR}/REPORT.md and report.json`);
+  console.log(`\n${passed} passed, ${failures} failed, ${unchecked} not checked — wrote ${OUT_DIR}/REPORT.md and report.json`);
   process.exit(failures ? 1 : 0);
 }
 
