@@ -46,6 +46,8 @@ jobs:
   verify:
     name: On-chain verification (NEAR testnet + Sepolia)
     runs-on: ubuntu-latest
+    # a full run takes about 1h40; past this, a rate-limited RPC is stalling it, so stop and say so
+    timeout-minutes: 150
     permissions:
       contents: write
     steps:
