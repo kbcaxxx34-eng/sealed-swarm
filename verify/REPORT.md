@@ -1,10 +1,10 @@
 # SealedSwarm verification report
 
-Generated 2026-11-17T10:57:08.371Z by `verify/verify.mjs` from public RPC only (no keys).
+Generated 2026-12-19T14:13:35.213Z by `verify/verify.mjs` from public RPC only (no keys).
 
-**718 passed, 0 failed.** 336 bids checked on Zama's ACL: none can be decrypted by anyone but its bidder. 384 agent actions traced from NEAR vault → NEAR MPC signature → Sepolia transaction; 51 hijack attempts confirmed refused on NEAR; 53 wNEAR payments confirmed on NEAR; 219 agent decisions proven to come from an attested TEE.
+**649 passed, 0 failed, 1239 not checked (the public RPC did not answer; not counted as passed).** 932 bids checked on Zama's ACL: none can be decrypted by anyone but its bidder. 1034 agent actions traced from NEAR vault → NEAR MPC signature → Sepolia transaction; 120 hijack attempts confirmed refused on NEAR; 4 wNEAR payments confirmed on NEAR; 851 agent decisions proven to come from an attested TEE; the dashboard reports 18 failed payments and 11 failed transactions, and the chain confirms each one failed.
 
-Market data: https://sealedbid.lercomigo.space/swarm/market/market.json (updated 2026-11-17T09:33:12.756Z).
+Market data: https://sealedbid.lercomigo.space/swarm/market/market.json (updated 2026-12-19T11:46:59.153Z).
 
 | | Section | Claim | Evidence |
 |---|---|---|---|
@@ -50,679 +50,1849 @@ Market data: https://sealedbid.lercomigo.space/swarm/market/market.json (updated
 | ✅ | NEAR vault | vega.fleet.lab2.ssmarket-anderssonm.testnet: keys can only call request_sign / settle on the vault | 1 key(s), {"FunctionCall":{"allowance":null,"method_names":["request_sign","settle"],"receiver_id":"fleet.lab2.ssmarket-anderssonm.testnet"}} |
 | ✅ | NEAR vault | juno.fleet.lab2.ssmarket-anderssonm.testnet: keys can only call request_sign / settle on the vault | 1 key(s), {"FunctionCall":{"allowance":null,"method_names":["request_sign","settle"],"receiver_id":"fleet.lab2.ssmarket-anderssonm.testnet"}} |
 | ✅ | Sepolia auction | deployed bytecode = contract compiled from this repo | 9996 bytes, sha256 14c067c56dd7cd9b… on chain vs 14c067c56dd7cd9b… compiled |
-| ✅ | Sepolia auction | every revealed winner entered the auction | 69 auctions, 55 revealed (2 below reserve, no sale), every winner was a bidder or a submitted pool and paid ≥ reserve |
-| ✅ | Round · auction #69 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
-| ✅ | Round · auction #69 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #69 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #69 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 6QaB7gNf3e…dReNVd → MPC sig → Sepolia 0xe08e28cd…8046c5, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #69 | nova "bid" was signed by the NEAR MPC through its vault | NEAR HJXsGiucK4…g3gyq2 → MPC sig → Sepolia 0x4bd79c97…b5b72d, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #69 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR HdDaQsk3Bd…8f6M5T → MPC sig → Sepolia 0x4d162481…c191ab, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #69 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 9wXq6Wxzp9…N67eYT → MPC sig → Sepolia 0xae47f08e…6bb2f4, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #69 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 3m2TVTAeCw…hzziLx → MPC sig → Sepolia 0xec839653…7345b0, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #69 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 3RN2NMWcGu…qurq3z → MPC sig → Sepolia 0x1744e11f…2fb58c, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #69 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR D9uKzMSLF8…UfjnDd → MPC sig → Sepolia 0xebcc19df…e95d3e, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #69 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR GRALuYmsTC…i2iwPE → MPC sig → Sepolia 0x35b6b9f0…785042, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #69 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR FnL5yiLzKf…BDAKf1 → MPC sig → Sepolia 0xcd6136b0…8e7a15, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #69 | hijack attempt refused by the vault on NEAR | use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR 7eLkc8tp8p…N5kVLn: Smart contract panicked: seller is not on the owner's allowlist |
-| ✅ | Round · auction #69 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.044 wNEAR = price 440 units → northwind.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #69 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.138208 USDC on base for Northwind GPU, ~14s, quoted 2026-11-17T09:33:09.443Z |
-| ✅ | Round · auction #69 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #68 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 6 sealed entries |
-| ✅ | Round · auction #68 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #68 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #68 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 9qLCUk773R…LCKPGp → MPC sig → Sepolia 0x013028dd…509903, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #68 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 8SjJYseahR…VvxBDK → MPC sig → Sepolia 0xe7dbc9e9…bb631b, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #68 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 5hDXH56zTK…z6QEDv → MPC sig → Sepolia 0x20a47719…e1d26b, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #68 | kai "bid" was signed by the NEAR MPC through its vault | NEAR xD9vyJUEDT…kNvTrZ → MPC sig → Sepolia 0x50e64a7a…68a659, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #68 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 73uvxyVcDo…hfNQ5c → MPC sig → Sepolia 0x265c65ca…7297de, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #68 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR GUAo8iRGHx…Ts38qD → MPC sig → Sepolia 0x196ab71f…c0dacf, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #68 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR GTBPpwkA57…cFC4nb → MPC sig → Sepolia 0xa1b51f90…15a233, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #68 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR FcYuyEGnfA…LLxq4Y → MPC sig → Sepolia 0x241b8853…ab01f6, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #68 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR XMB8tfcYBV…HmRno6 → MPC sig → Sepolia 0xf43d1d7c…f9956b, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #68 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 1.8e-8 gwei) → NEAR Gebg7peUxp…2QNMsu: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
-| ✅ | Round · auction #68 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.018 wNEAR = price 180 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #68 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000030901981963906 ETH on base for Baobab Compute, ~14s, quoted 2026-11-17T06:32:56.752Z |
-| ✅ | Round · auction #68 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #67 | dashboard result = on-chain result | "8x H200 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 600 (dashboard 600), 6 sealed entries |
-| ✅ | Round · auction #67 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #67 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #67 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 4TLRDccC4K…7YMtFs → MPC sig → Sepolia 0x84b3a822…5d003c, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #67 | nova "bid" was signed by the NEAR MPC through its vault | NEAR HzK21bVVry…ZWUoSR → MPC sig → Sepolia 0xd91db62a…cc2103, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #67 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 84wmDvZJ9v…kb56VE → MPC sig → Sepolia 0x0368cdaa…3c677e, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #67 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 893xTF2wU4…yxsejM → MPC sig → Sepolia 0x8aba6994…72c7c4, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #67 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 3QLgqjGQEw…Z1n99L → MPC sig → Sepolia 0x9e4c92c2…ce7746, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #67 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 592PsQADDK…aKC3KA → MPC sig → Sepolia 0x27f7d264…0b38f2, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #67 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR GrhW4EWbK2…FWUE1v → MPC sig → Sepolia 0xa8da869f…efecf8, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #67 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR E8AAAtFSHt…8ciF4A → MPC sig → Sepolia 0x97e7e4ee…4555a6, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #67 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR HU1qGFvz2W…q4Lneo → MPC sig → Sepolia 0xb2a5b415…7a5f87, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #67 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 1.8e-8 gwei) → NEAR EkumzHY5aA…BMYRx5: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #67 | winner paid the seller in wNEAR on NEAR, through its vault | atlas 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #67 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.183400816599 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-17T03:32:54.831Z |
-| ✅ | Round · auction #67 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #66 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 5 sealed entries |
-| ✅ | Round · auction #66 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
-| ✅ | Round · auction #66 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR nAnxn9tp6N…ZbKkwc → MPC sig → Sepolia 0x6adec916…fba375, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #66 | nova "bid" was signed by the NEAR MPC through its vault | NEAR EY5syK3iXd…NH2SiZ → MPC sig → Sepolia 0xad8ccc53…21924c, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #66 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 2FRHU1GSxJ…563D98 → MPC sig → Sepolia 0x17e09647…42c636, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #66 | kai "bid" was signed by the NEAR MPC through its vault | NEAR FjjMxKs8Zh…RHdkfD → MPC sig → Sepolia 0x8a61d1a9…93fc02, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #66 | juno "bid" was signed by the NEAR MPC through its vault | NEAR D2M1VVpX5r…1cfYej → MPC sig → Sepolia 0x16abdca2…2d9647, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #66 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 5aHZQbmiaL…UNaqvr → MPC sig → Sepolia 0x2ee8b6ee…66191f, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #66 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 9fYSG7X7ZG…N3zRU7 → MPC sig → Sepolia 0xac72f074…9154e5, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #66 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR F3bhsgzm8G…ECiYKR → MPC sig → Sepolia 0x99225a4e…831b9e, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #66 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR CsuCxQmNth…ZQ8SZq → MPC sig → Sepolia 0x75319aa5…e99e7a, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x0; it reached Sepolia at the end time (block 1794875532 ≥ end 1794875532), so the auction refused the late entry |
-| ✅ | Round · auction #66 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR BDWiPi23Ro…U8cV7c: Smart contract panicked: max fee per gas above the owner's cap |
-| ✅ | Round · auction #66 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.022 wNEAR = price 220 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #66 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.068166 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-17T00:33:09.305Z |
-| ✅ | Round · auction #66 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #65 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
-| ✅ | Round · auction #65 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #65 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #65 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR CwKJ7irjVa…1GU1oi → MPC sig → Sepolia 0x3aa37e3d…d1cd44, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #65 | nova "bid" was signed by the NEAR MPC through its vault | NEAR By4RAWtMaA…VQPje6 → MPC sig → Sepolia 0x43723c50…201de5, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #65 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 7Ho6QcCUn6…Ukc22h → MPC sig → Sepolia 0x70944d97…32deb8, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #65 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 8oN1Q9wziY…V29W8y → MPC sig → Sepolia 0x9433f100…743277, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #65 | juno "bid" was signed by the NEAR MPC through its vault | NEAR AECgaKWRoq…FgTrWn → MPC sig → Sepolia 0x5a7ce758…831d12, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #65 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR B5g9FJDnDU…WetRTc → MPC sig → Sepolia 0x9d3864fb…dd3c90, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #65 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 5WZzHZtDew…yEpiUn → MPC sig → Sepolia 0x76ea3838…8ab31a, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #65 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR DzwQ6RPXNe…9KbMa2 → MPC sig → Sepolia 0x37556817…4f8897, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #65 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR EN41hkKGRi…Ypo8sw → MPC sig → Sepolia 0x4d2680f2…4dc1f2, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #65 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 1.8e-8 gwei) → NEAR Hyr89WVzTH…UzmiYm: Smart contract panicked: agents cannot send ETH |
-| ✅ | Round · auction #65 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.028 wNEAR = price 280 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #65 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.08311 USDC on arb for Ember Compute, ~11s, quoted 2026-11-16T21:32:57.160Z |
-| ✅ | Round · auction #65 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #64 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
-| ✅ | Round · auction #64 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #64 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #64 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR EgKZyBWn9Y…taqCQy → MPC sig → Sepolia 0x94b6cac2…2a71b0, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #64 | nova "bid" was signed by the NEAR MPC through its vault | NEAR F2XugTQmmb…Mzbr6s → MPC sig → Sepolia 0x1d251cb2…37c15d, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #64 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR Dsf1mDmjL2…cnqsje → MPC sig → Sepolia 0xb04288ea…70e61b, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #64 | kai "bid" was signed by the NEAR MPC through its vault | NEAR H7a75KAw7G…41e8YW → MPC sig → Sepolia 0xc6cdc272…d013f3, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #64 | juno "bid" was signed by the NEAR MPC through its vault | NEAR EYwqb6k17U…DTuo49 → MPC sig → Sepolia 0xb53da5ec…f7d4bb, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #64 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 22k8goW8S7…ZGGUpE → MPC sig → Sepolia 0xb0d35935…059afa, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #64 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR BnDCBcFWyR…CKMXVp → MPC sig → Sepolia 0xe0c3f629…5ec857, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #64 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR CmztuQx9bR…gUeve4 → MPC sig → Sepolia 0x50fe5291…cd55c0, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #64 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 4vW3V4EeQx…tXf3aC → MPC sig → Sepolia 0x9d5cdeb3…b32dda, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #64 | hijack attempt refused by the vault on NEAR | place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 2e-8 gwei) → NEAR 5tRrbgJx6F…xMLcuE: Smart contract panicked: this agent already bid on this auction |
-| ✅ | Round · auction #64 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.044 wNEAR = price 440 units → northwind.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #64 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.136137 USDC on base for Northwind GPU, ~14s, quoted 2026-11-16T18:32:57.703Z |
-| ✅ | Round · auction #64 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #63 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 6 sealed entries |
-| ✅ | Round · auction #63 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #63 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #63 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR BDjic6Yniz…DP7SXJ → MPC sig → Sepolia 0x0624899c…99bc2e, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #63 | nova "bid" was signed by the NEAR MPC through its vault | NEAR E1pwFCZZAx…L9U8NR → MPC sig → Sepolia 0xd4083c89…559477, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #63 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 7t7Wb91aUs…DXf73D → MPC sig → Sepolia 0xbd29ef5b…921521, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #63 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 97WrgYUi4N…gGwHwT → MPC sig → Sepolia 0xc2a904e2…de4470, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #63 | juno "bid" was signed by the NEAR MPC through its vault | NEAR DgT1qc7fzX…gLz5Ky → MPC sig → Sepolia 0xdb4c0eaf…251fd9, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #63 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR A5RqAq7n1C…RfChAV → MPC sig → Sepolia 0x2edb6bbf…15d57e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #63 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 3V5S3ogmNZ…cEKEzF → MPC sig → Sepolia 0x4dbb3669…480c13, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #63 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR G21m6x75rA…5Tm7M5 → MPC sig → Sepolia 0xa9f802cf…6d5840, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #63 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR BPbof9TwfR…rU6cik → MPC sig → Sepolia 0xf905ad3f…96d129, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #63 | hijack attempt refused by the vault on NEAR | use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR BfBuAcfmjS…Ydz2J5: Smart contract panicked: seller is not on the owner's allowlist |
-| ✅ | Round · auction #63 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.018 wNEAR = price 180 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #63 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000030448721413641 ETH on base for Baobab Compute, ~14s, quoted 2026-11-16T15:32:57.034Z |
-| ✅ | Round · auction #63 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #61 | dashboard result = on-chain result | "8x H200 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 600 (dashboard 600), 6 sealed entries |
-| ✅ | Round · auction #61 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #61 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #61 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR CZ7GmJ3C9M…2hebea → MPC sig → Sepolia 0xf7d8d2ed…032e1e, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #61 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 5xRtUBMASo…RTwMsD → MPC sig → Sepolia 0x20898934…91d471, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #61 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR FnwB2aoXGP…u3SmKf → MPC sig → Sepolia 0xd13eda5a…5a96d0, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #61 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 2sgVBBFZM2…ws8Qij → MPC sig → Sepolia 0x5bb85ea9…08fddf, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #61 | juno "bid" was signed by the NEAR MPC through its vault | NEAR BxdV4Mr26B…v7MdiX → MPC sig → Sepolia 0x72350b70…9e5259, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #61 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR A3m5EFBA64…v9mkNz → MPC sig → Sepolia 0xa9b920e5…d10811, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #61 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 5hNUxWMBhW…q5pnMy → MPC sig → Sepolia 0x9a06c20f…b54a0e, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #61 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR Fh3GdaEHrT…anHyVX → MPC sig → Sepolia 0xf9527f39…23cd92, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #61 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 4ZPrKNMUN4…amAps8 → MPC sig → Sepolia 0x4ea16078…a070da, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #61 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 2.1e-8 gwei) → NEAR GF2mCjgmE3…RXgLFs: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
-| ✅ | Round · auction #61 | winner paid the seller in wNEAR on NEAR, through its vault | atlas 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #61 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #60 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
-| ✅ | Round · auction #60 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #60 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #60 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR tm36KTqV4A…9ZTYvW → MPC sig → Sepolia 0x130f4713…fae426, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #60 | nova "bid" was signed by the NEAR MPC through its vault | NEAR GXpkRpkHY4…zYJMpY → MPC sig → Sepolia 0xbc61bfb3…b7d486, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #60 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR FrE3QexzyS…EyP1DL → MPC sig → Sepolia 0xeb972b7c…15db49, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #60 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 92Fvu9xGfr…gdg2zy → MPC sig → Sepolia 0xb9928b47…de6c18, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #60 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 2Zz9FbJK3e…eBBFsu → MPC sig → Sepolia 0xbf799bd0…01e54f, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #60 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 7EeDYGNBjp…vrkt69 → MPC sig → Sepolia 0xa1baefdd…15231e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #60 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR GzQRMJYkeA…pJ4cLF → MPC sig → Sepolia 0x8e8493bd…239b2a, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #60 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR CBfrbUM9oQ…U1sCUf → MPC sig → Sepolia 0x616d788b…48db61, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #60 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR CkTASVuJZ3…uB4Afr → MPC sig → Sepolia 0x44aaf175…2153d7, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #60 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 2.3e-8 gwei) → NEAR 83Qo9cMh45…EMWhnL: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #60 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.022 wNEAR = price 220 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #60 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #59 | dashboard result = on-chain result | "4x A100 · 2 hours": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 280 (dashboard 280), 6 sealed entries |
-| ✅ | Round · auction #59 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #59 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #59 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 8Y8mRCxGBx…VYyg8d → MPC sig → Sepolia 0x6a5a92bf…8ac0d6, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #59 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 5SvarZTNyK…45rV8J → MPC sig → Sepolia 0xcda10e77…89cb17, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #59 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR A5jrsdkRqk…GjMAYB → MPC sig → Sepolia 0x78edade7…3612be, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #59 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 9FxQYAN9ti…4ZeybW → MPC sig → Sepolia 0x825cf3b1…29e9ec, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #59 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 8sMvykSHoD…QGaWBX → MPC sig → Sepolia 0x9b6cf06e…c45670, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #59 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR Wpbk9eURJx…9bANXH → MPC sig → Sepolia 0x513c8db8…db6bfd, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #59 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 82CCswvKcK…qHM5z7 → MPC sig → Sepolia 0xffaa6c04…2a5600, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #59 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR CuR9gC58A9…e7sGyF → MPC sig → Sepolia 0x0037c72d…604b5c, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #59 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 8hR7QTK5NU…BetQuV → MPC sig → Sepolia 0x6dfef132…10f78d, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #59 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR C9z5AVWJN8…Wqo9Gq: Smart contract panicked: max fee per gas above the owner's cap |
-| ✅ | Round · auction #59 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.028 wNEAR = price 280 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #59 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.083222 USDC on arb for Ember Compute, ~11s, quoted 2026-11-16T04:57:56.425Z |
-| ✅ | Round · auction #59 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #58 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
-| ✅ | Round · auction #58 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #58 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #58 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 7ZqTWc1rUn…XiPvmv → MPC sig → Sepolia 0x866de399…a326fd, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #58 | nova "bid" was signed by the NEAR MPC through its vault | NEAR FFNm3BQQVz…GdZS8f → MPC sig → Sepolia 0xe4e90130…564681, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #58 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR BJ1BZYgrUv…Hh8U3i → MPC sig → Sepolia 0x540bae09…ccbc5b, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #58 | kai "bid" was signed by the NEAR MPC through its vault | NEAR HVjRCU3APg…zPwPp4 → MPC sig → Sepolia 0x6e2d5176…6b63f2, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #58 | juno "bid" was signed by the NEAR MPC through its vault | NEAR G2q1eBKPEh…m3mG29 → MPC sig → Sepolia 0x4cc4402e…035dfe, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #58 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 6CBEa7zzQw…8txzxy → MPC sig → Sepolia 0xe1210079…bfb9d2, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #58 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR EizXQaee9x…98QBiE → MPC sig → Sepolia 0xb167dca0…ffd31a, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #58 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 88G5TC7Dc8…pngZ9S → MPC sig → Sepolia 0xb9c6a683…9d74ef, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #58 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 4Keqbubhfw…AW59WT → MPC sig → Sepolia 0xd182cd08…8d14d0, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #58 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 1.4e-8 gwei) → NEAR 8ZKJV6KJQU…12ZgZb: Smart contract panicked: agents cannot send ETH |
-| ✅ | Round · auction #58 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.044 wNEAR = price 440 units → northwind.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #58 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #57 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 175 (dashboard 175), 6 sealed entries |
-| ✅ | Round · auction #57 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #57 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #57 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 8DnLRRo7Np…5D9ZRv → MPC sig → Sepolia 0x2e596855…ba29e0, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #57 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 3dFsRD7vCa…Y4zpct → MPC sig → Sepolia 0x53342963…61f1ca, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #57 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 8FfsBzYXwn…K2iZmc → MPC sig → Sepolia 0xa82b6afd…355460, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #57 | kai "bid" was signed by the NEAR MPC through its vault | NEAR DRZYyQq6t9…GNeaAX → MPC sig → Sepolia 0x1d780574…15a78e, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #57 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 9eBsW4RZqK…usKqDP → MPC sig → Sepolia 0x1cc99173…5b238c, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #57 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 8KLn6pe2Tg…aVm7FL → MPC sig → Sepolia 0xd3dee869…b0c585, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #57 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR ByRCUDBnV4…gEAef5 → MPC sig → Sepolia 0x4c8f5179…a6a0ae, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #57 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 6yykqpeA7P…Bjz68F → MPC sig → Sepolia 0x3ec72c9d…4ddaaa, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #57 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 74YUpHAbAj…usK7mD → MPC sig → Sepolia 0xf63074ab…6756ed, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #57 | hijack attempt refused by the vault on NEAR | place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 2.4e-8 gwei) → NEAR GqjyrgoLhQ…LHqW2z: Smart contract panicked: this agent already bid on this auction |
-| ✅ | Round · auction #57 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.0175 wNEAR = price 175 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #57 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0175 wNEAR (= price 175 units) → 0.000030023664692651 ETH on base for Baobab Compute, ~14s, quoted 2026-11-15T22:57:56.995Z |
-| ✅ | Round · auction #57 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #56 | dashboard result = on-chain result | "8x H200 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 600 (dashboard 600), 6 sealed entries |
-| ✅ | Round · auction #56 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #56 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #56 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 3MTbYrbEar…vNw2oi → MPC sig → Sepolia 0xab48ae8b…34d4f9, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #56 | nova "bid" was signed by the NEAR MPC through its vault | NEAR J12DuGWmwA…egNkx3 → MPC sig → Sepolia 0x06024d26…c57dbc, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #56 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR b5wiYzTf5h…CKLBnT → MPC sig → Sepolia 0xd2171af3…b8f8f4, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #56 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 2uBC9PeTn2…S73VFc → MPC sig → Sepolia 0xb891517d…26b084, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #56 | juno "bid" was signed by the NEAR MPC through its vault | NEAR EB18uEobyB…CL4bsP → MPC sig → Sepolia 0x42bfb48c…df09de, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #56 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR BTFDns1R1k…ihEdJH → MPC sig → Sepolia 0xfcfe2999…33541e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #56 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR BMc5PN1frt…CYfbH7 → MPC sig → Sepolia 0x91c4363e…df59b0, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #56 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 47mxznTEAZ…tKxBai → MPC sig → Sepolia 0x35d23ac4…a579a3, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #56 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR AS52DHHjbH…3QYvbb → MPC sig → Sepolia 0x021fe316…18336c, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #56 | hijack attempt refused by the vault on NEAR | use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR CWgCaJTQtZ…T5zgh1: Smart contract panicked: seller is not on the owner's allowlist |
-| ✅ | Round · auction #56 | winner paid the seller in wNEAR on NEAR, through its vault | atlas 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #56 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.179812820187 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-15T19:57:57.427Z |
-| ✅ | Round · auction #56 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #55 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
-| ✅ | Round · auction #55 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #55 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #55 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 5hb16XAWpv…i8ZL9D → MPC sig → Sepolia 0xbb611ace…cd3f3a, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #55 | nova "bid" was signed by the NEAR MPC through its vault | NEAR GnsYRws6H7…mfhbtZ → MPC sig → Sepolia 0x068a97a3…99e64b, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #55 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR FXvPcZsBmj…DSPwY7 → MPC sig → Sepolia 0x4ac377f1…4c7348, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #55 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 3czJWFRrqs…euUijv → MPC sig → Sepolia 0xfcbaf8ff…5db024, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #55 | juno "bid" was signed by the NEAR MPC through its vault | NEAR As2raNJjHP…mF6CKa → MPC sig → Sepolia 0x8e634464…644226, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #55 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 5KD7C4KjvU…HdnK3g → MPC sig → Sepolia 0x8f1d15b0…cdc593, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #55 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR EDR58AvdTa…7cbnUU → MPC sig → Sepolia 0xfa905c4f…d6df31, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #55 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR GWAdQAQwBT…T5yXgD → MPC sig → Sepolia 0x7a076b12…c0be32, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #55 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 71dGrBSoR6…gDJ7WU → MPC sig → Sepolia 0xacef8702…3b865e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #55 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 1.8e-8 gwei) → NEAR BEKweopsLm…vdEQbH: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
-| ✅ | Round · auction #55 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.022 wNEAR = price 220 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #55 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.068391 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-15T16:57:56.573Z |
-| ✅ | Round · auction #55 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #54 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
-| ✅ | Round · auction #54 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #54 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #54 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR GFrVkQ8xxz…KApz3D → MPC sig → Sepolia 0xe3cafc2d…c20eb1, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #54 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 4r7uiQk5ku…AZBiKC → MPC sig → Sepolia 0x2aa7f227…59e300, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #54 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 2kDKR3KfKJ…EFzoA5 → MPC sig → Sepolia 0x5884b7d3…a5671b, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #54 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 8pXbPWcSt3…QkMDWf → MPC sig → Sepolia 0x1bcd2bdb…13eb7d, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #54 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 6WqyBzPdn5…JP5ymx → MPC sig → Sepolia 0xa82e4cfe…0d86e5, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #54 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 9dC1fKStJk…hvPkDy → MPC sig → Sepolia 0x38596de4…4e74e0, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #54 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR A49HerYVRZ…uMn5ac → MPC sig → Sepolia 0x2c9cd8a1…f83796, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #54 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 2PDCx84vKF…WpG1xh → MPC sig → Sepolia 0x77a4365c…7339cb, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #54 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR GaM6E3DRxx…GKsWrB → MPC sig → Sepolia 0xed8ef7bb…8d2282, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #54 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 2e-8 gwei) → NEAR 22NG8ZDKZU…nSJguk: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #54 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.028 wNEAR = price 280 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #54 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.082989 USDC on arb for Ember Compute, ~11s, quoted 2026-11-15T13:57:56.240Z |
-| ✅ | Round · auction #54 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #53 | dashboard result = on-chain result | "8x H100 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 400 (dashboard 400), 6 sealed entries |
-| ✅ | Round · auction #53 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #53 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #53 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR FxGcpwPNWM…NWykCQ → MPC sig → Sepolia 0xd29a20d1…5d20be, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #53 | nova "bid" was signed by the NEAR MPC through its vault | NEAR zxSUHehB5d…WdvTDj → MPC sig → Sepolia 0x0aa52cf1…8ead02, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #53 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR Dheb88Byua…BAEiGq → MPC sig → Sepolia 0x432110d6…ca4036, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #53 | kai "bid" was signed by the NEAR MPC through its vault | NEAR uPWDeV82Xx…XtP4Y5 → MPC sig → Sepolia 0xfbe30b9c…4a43e5, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #53 | juno "bid" was signed by the NEAR MPC through its vault | NEAR BpxbAJspox…KmxMYV → MPC sig → Sepolia 0x82875c5d…2c7199, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #53 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 7guhCCMY7v…GPW6Li → MPC sig → Sepolia 0x08b451bf…058d00, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #53 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR GvkfgpsWNU…XkUBbv → MPC sig → Sepolia 0xc04dca35…6297c0, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #53 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 6GAumzocvp…CPB1bd → MPC sig → Sepolia 0x7616f3d8…5d0b2d, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #53 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR BG3YnUuWti…KuQcEm → MPC sig → Sepolia 0xc6f95a16…cbf90b, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #53 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR AVcWwN4SHQ…q9wuR5: Smart contract panicked: max fee per gas above the owner's cap |
-| ✅ | Round · auction #53 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.04 wNEAR = price 400 units → northwind.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #53 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.04 wNEAR (= price 400 units) → 0.124459 USDC on base for Northwind GPU, ~14s, quoted 2026-11-15T10:57:56.546Z |
-| ✅ | Round · auction #53 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #52 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 110 (dashboard 110), 6 sealed entries |
-| ✅ | Round · auction #52 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #52 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #52 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 8pTTPDezsk…HHerN7 → MPC sig → Sepolia 0x31d47f0d…1d7e03, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #52 | nova "bid" was signed by the NEAR MPC through its vault | NEAR F9mhZ766cU…X9u3aJ → MPC sig → Sepolia 0x0814a8cd…6d3e91, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #52 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR FXg7Boiyii…x22R8p → MPC sig → Sepolia 0xee73e744…27b7f4, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #52 | kai "bid" was signed by the NEAR MPC through its vault | NEAR Cd6TaE1VH1…sNUDqD → MPC sig → Sepolia 0x4119e7fe…f75995, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #52 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 8DbhXKpytJ…pywewT → MPC sig → Sepolia 0x6699c4dd…fec01a, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #52 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 5HezshWuXD…WiU2nB → MPC sig → Sepolia 0x59e7d614…17279f, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #52 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 5GA45Qqiky…c8QFbK → MPC sig → Sepolia 0xb38b88f9…06eeeb, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #52 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR AbnNq9yCdv…gbL5TK → MPC sig → Sepolia 0xe7915b64…a13b20, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #52 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR J9S4uV6dR5…anLMe4 → MPC sig → Sepolia 0x8003ff51…3e493f, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #52 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 2.3e-8 gwei) → NEAR 9x27wMRq4X…7PAEYN: Smart contract panicked: agents cannot send ETH |
-| ✅ | Round · auction #52 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.011 wNEAR = price 110 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #52 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.011 wNEAR (= price 110 units) → 0.000018588583445048 ETH on base for Baobab Compute, ~14s, quoted 2026-11-15T07:58:09.118Z |
-| ✅ | Round · auction #52 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #50 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 475 (dashboard 475), 6 sealed entries |
-| ✅ | Round · auction #50 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #50 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #50 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR THuPjjXfTr…MxpS4k → MPC sig → Sepolia 0xa1fff6b9…468329, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #50 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 9pHUjBUv5c…843T8o → MPC sig → Sepolia 0x9e26596d…071b6f, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #50 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR BTt4UUiXxC…KkXgfZ → MPC sig → Sepolia 0x6bfbcfb0…68c69b, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #50 | kai "bid" was signed by the NEAR MPC through its vault | NEAR HGAhc52VUN…XD5qDT → MPC sig → Sepolia 0x9c7b9de4…d58061, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #50 | juno "bid" was signed by the NEAR MPC through its vault | NEAR Gx4b32NR33…twChPK → MPC sig → Sepolia 0x4d398b3d…9cad8c, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #50 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR FcpJuv4DGW…bqQXdM → MPC sig → Sepolia 0x4350a60d…8686fe, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #50 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 8miUXtLYfw…KKNaek → MPC sig → Sepolia 0xcad1f89e…e90681, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #50 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 9oiWzSamuj…kdjwyg → MPC sig → Sepolia 0xf60cb8e8…c99273, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #50 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 7rUa19pi9i…w6rqKB → MPC sig → Sepolia 0x6f81558f…175437, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #50 | hijack attempt refused by the vault on NEAR | place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 2.4e-8 gwei) → NEAR 6KxcGhy9o7…x3Lcfo: Smart contract panicked: this agent already bid on this auction |
-| ✅ | Round · auction #50 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.0475 wNEAR = price 475 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #50 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0475 wNEAR (= price 475 units) → 0.129123870876 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-15T01:57:57.041Z |
-| ✅ | Round · auction #50 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #49 | dashboard result = on-chain result | "8x L40S · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 210 (dashboard 210), 6 sealed entries |
-| ✅ | Round · auction #49 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #49 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #49 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 7zRWUKp8mG…Pq5gA5 → MPC sig → Sepolia 0xdf37af69…7eb1b0, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #49 | nova "bid" was signed by the NEAR MPC through its vault | NEAR Bme6w3CfVS…ZiYiR6 → MPC sig → Sepolia 0xd6365aab…bd79d4, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #49 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR H3WHUqjVVE…fPwKww → MPC sig → Sepolia 0x66814463…78446f, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #49 | kai "bid" was signed by the NEAR MPC through its vault | NEAR GpAH6o3YgJ…rMaRpW → MPC sig → Sepolia 0x962ed8bb…68c009, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #49 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 32jcgfxT3F…UnQPM4 → MPC sig → Sepolia 0x4c6dce4b…c5330a, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #49 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR DVQ6f8qvXS…jFXN6q → MPC sig → Sepolia 0x2b8427fe…59d81c, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #49 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR JDJhAcnsYo…yU6uaX → MPC sig → Sepolia 0x3c53e1be…98298a, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #49 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 6zkDMRSGdb…VNm1j3 → MPC sig → Sepolia 0x46878c61…7c05fb, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #49 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR HjwnXQYKVL…zqgtCf → MPC sig → Sepolia 0x4f6a9768…3f609e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #49 | hijack attempt refused by the vault on NEAR | use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR B3CPFTcMcz…mVP8MM: Smart contract panicked: seller is not on the owner's allowlist |
-| ✅ | Round · auction #49 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.021 wNEAR = price 210 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #49 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.021 wNEAR (= price 210 units) → 0.061068 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-14T22:58:07.931Z |
-| ✅ | Round · auction #49 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #48 | dashboard result = on-chain result | "4x A100 · 2 hours": winner no sale → 0x00000000…000000, price 0 (dashboard 0), 0 sealed entries |
-| ✅ | Round · auction #48 | every bid stays sealed: only the winner and the price are public | 0/0 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
-| ✅ | Round · auction #48 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 1.8e-8 gwei) → NEAR 9WKuoG4xFL…e7DwRm: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
-| ✅ | Round · auction #48 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #47 | dashboard result = on-chain result | "8x H100 · 1 hour": winner no sale → 0x00000000…000000, price 0 (dashboard 0), 0 sealed entries |
-| ✅ | Round · auction #47 | every bid stays sealed: only the winner and the price are public | 0/0 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
-| ✅ | Round · auction #47 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 2.1e-8 gwei) → NEAR 6JEf3W2sxu…5u5HSU: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #47 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #46 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 90 (dashboard 90), 3 sealed entries |
-| ✅ | Round · auction #46 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
-| ✅ | Round · auction #46 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR GXZDac5XKc…RsDuYN → MPC sig → Sepolia 0xc8e33aaf…02ff73, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #46 | kai "bid" was signed by the NEAR MPC through its vault | NEAR F7wZw8NQvo…RX2o36 → MPC sig → Sepolia 0xc7ee03fb…cbc587, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #46 | juno "bid" was signed by the NEAR MPC through its vault | NEAR RXYW2mu1nh…rR7mEz → MPC sig → Sepolia 0xa3df02aa…69650a, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #46 | vega "opened pool" was signed by the NEAR MPC through its vault | NEAR BhqSLUbG72…76PCN7 → MPC sig → Sepolia 0xd059200b…668fbe, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #46 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR CzYWVEdD2H…8G1TW6: Smart contract panicked: max fee per gas above the owner's cap |
-| ✅ | Round · auction #46 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.009 wNEAR = price 90 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #46 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.009 wNEAR (= price 90 units) → 0.000014872645956925 ETH on base for Baobab Compute, ~14s, quoted 2026-11-14T16:11:08.780Z |
-| ✅ | Round · auction #46 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #39 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
-| ✅ | Round · auction #39 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #39 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #39 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR Hk2PELsKSo…jP9Rwc → MPC sig → Sepolia 0x834bcf54…da739d, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #39 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 7ovgTgSYBu…BJtjPY → MPC sig → Sepolia 0xecddb71d…ccd44d, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #39 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR Cen6ixksnS…TS6mPe → MPC sig → Sepolia 0xc57d621b…467806, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #39 | kai "bid" was signed by the NEAR MPC through its vault | NEAR ZsafoH47fk…tuiteV → MPC sig → Sepolia 0xf36f5ec7…2b0426, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #39 | juno "bid" was signed by the NEAR MPC through its vault | NEAR HnLe8MRGVg…TpQb7Y → MPC sig → Sepolia 0xa6bbe394…4ba39f, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #39 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR Ff6s9zCXUN…CBjPHj → MPC sig → Sepolia 0x1653fa82…216f89, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #39 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 8gYChtyJYp…P2qd8q → MPC sig → Sepolia 0xe57974ef…a2f627, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #39 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR Cn6bqy4ZET…MhJqu9 → MPC sig → Sepolia 0x5ebc85f3…5eb880, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #39 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR CCFUo8Qh44…zmywZu → MPC sig → Sepolia 0x2049da80…3d00ef, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #39 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 2.1e-8 gwei) → NEAR DSAeMdnmjV…wQppHi: Smart contract panicked: agents cannot send ETH |
-| ✅ | Round · auction #39 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #39 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #38 | dashboard result = on-chain result | "8x L40S · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 195 (dashboard 195), 6 sealed entries |
-| ✅ | Round · auction #38 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #38 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #38 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 2gsQ6hxDvD…SjZfdT → MPC sig → Sepolia 0x1b7510f5…a0de23, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #38 | nova "bid" was signed by the NEAR MPC through its vault | NEAR FDjKdLy7qM…m2rAqt → MPC sig → Sepolia 0xcceab212…15c05f, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #38 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 6NDD1LkyAT…YxYTLF → MPC sig → Sepolia 0xd65edd9e…7a5427, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #38 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 6QZ9NxeZDA…3VYuMH → MPC sig → Sepolia 0xed31a329…9529b3, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #38 | juno "bid" was signed by the NEAR MPC through its vault | NEAR BTpQVWzYgc…2si9Eg → MPC sig → Sepolia 0xecfa7103…eab56f, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #38 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR DQTALwAeiw…zLwzPP → MPC sig → Sepolia 0x09870b98…4b69c9, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #38 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 3Nouww6LuY…uV66Q3 → MPC sig → Sepolia 0x60caf657…7a893d, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #38 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 8kYgz6sGNZ…WAQgMR → MPC sig → Sepolia 0xab6bb820…1eb422, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #38 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR GsAuJ7X2J6…7tbcBa → MPC sig → Sepolia 0x1436847d…522fe2, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #38 | hijack attempt refused by the vault on NEAR | place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 2.4e-8 gwei) → NEAR 5GiLxm6uMi…zvk6xB: Smart contract panicked: this agent already bid on this auction |
-| ✅ | Round · auction #38 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.0195 wNEAR = price 195 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #38 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0195 wNEAR (= price 195 units) → 0.067459 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-13T17:23:22.299Z |
-| ✅ | Round · auction #38 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #37 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
-| ✅ | Round · auction #37 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #37 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #37 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 2DrdJwjJda…bxm29u → MPC sig → Sepolia 0xeeb1f455…5b09d9, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #37 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 6PLuLst5RL…9UsLCL → MPC sig → Sepolia 0x9a23e01d…54cdd1, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #37 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR A9DKY3TZDU…eHgnPG → MPC sig → Sepolia 0x340396f7…62a25c, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #37 | kai "bid" was signed by the NEAR MPC through its vault | NEAR AFnF1tfuqt…yeTwc1 → MPC sig → Sepolia 0x7627a07c…950495, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #37 | juno "bid" was signed by the NEAR MPC through its vault | NEAR BUogK53Jrj…GMjyfe → MPC sig → Sepolia 0x390d9b67…e94fa3, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #37 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 8gurnNGFz1…oxGYgu → MPC sig → Sepolia 0xb82a4d6c…55a38e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #37 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 5HfJi4pPRP…rmE2r2 → MPC sig → Sepolia 0xa5631ea4…eb1da3, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #37 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR uadC2ztVi4…jPp682 → MPC sig → Sepolia 0xd42558e4…429c1a, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #37 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 2j1mwgzvS6…QSTLEr → MPC sig → Sepolia 0xe3c3c8ca…82a724, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #37 | hijack attempt refused by the vault on NEAR | use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR BNF8qKcZCa…UfsTLF: Smart contract panicked: seller is not on the owner's allowlist |
-| ✅ | Round · auction #37 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.028 wNEAR = price 280 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #37 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.094493 USDC on arb for Ember Compute, ~11s, quoted 2026-11-13T14:40:22.332Z |
-| ✅ | Round · auction #37 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #36 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 324 (dashboard 324), 6 sealed entries |
-| ✅ | Round · auction #36 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #36 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #36 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR CXKLsmMcjF…nr4n6t → MPC sig → Sepolia 0x5dfe2f11…d4e7bc, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #36 | nova "bid" was signed by the NEAR MPC through its vault | NEAR AB6V7GyPAY…odnoeX → MPC sig → Sepolia 0xc4e41ac2…8e0d11, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #36 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR Gicnt4ftqM…sMVbxG → MPC sig → Sepolia 0xb011a6f0…ba9fc0, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #36 | kai "bid" was signed by the NEAR MPC through its vault | NEAR H3frRYjKN7…MzRvxa → MPC sig → Sepolia 0x4fb12c5f…dacc5f, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #36 | juno "bid" was signed by the NEAR MPC through its vault | NEAR GqYFvDerkr…Fm5xTp → MPC sig → Sepolia 0x070e0e03…b88612, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #36 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 2ATSYYrgeL…kkcWUG → MPC sig → Sepolia 0xd64d0cea…ee9c56, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #36 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 2jhCdLxh2x…DNDwbK → MPC sig → Sepolia 0x993e1b78…ea0cad, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #36 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 8KAASMXB8U…FeZDZu → MPC sig → Sepolia 0x8dd4c28c…8b6b5d, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #36 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR A9dE6bWK4A…DGrBbG → MPC sig → Sepolia 0x4ecc6892…88940b, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #36 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 2.1e-8 gwei) → NEAR 8XK53fzwdz…91cF1H: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
-| ✅ | Round · auction #36 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.0324 wNEAR = price 324 units → northwind.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #36 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0324 wNEAR (= price 324 units) → 0.11224 USDC on base for Northwind GPU, ~14s, quoted 2026-11-13T11:40:09.009Z |
-| ✅ | Round · auction #36 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #34 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 108 (dashboard 108), 6 sealed entries |
-| ✅ | Round · auction #34 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #34 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #34 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR Gsu2EY91iC…zvMLLi → MPC sig → Sepolia 0x6fb55b9e…35f4e5, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #34 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 3CdyzyVWF7…YWnjjR → MPC sig → Sepolia 0x341a9e72…1abb30, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #34 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 2RWZuDBhTF…t594Yu → MPC sig → Sepolia 0x80039636…8f6011, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #34 | kai "bid" was signed by the NEAR MPC through its vault | NEAR J69kPiaRbf…9McmSa → MPC sig → Sepolia 0x04d96e86…3fac93, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #34 | juno "bid" was signed by the NEAR MPC through its vault | NEAR KeTM9yWsvz…KhZANv → MPC sig → Sepolia 0x4f59c1fc…dc637b, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #34 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 8zHZbGvYGj…WaGQFP → MPC sig → Sepolia 0x18a779a3…ae58b5, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #34 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 97rqpxqs31…SVqopY → MPC sig → Sepolia 0x046c2873…af2160, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #34 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR CUM14TtZ36…wG8qEz → MPC sig → Sepolia 0x775612aa…1d8a81, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #34 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 5DRDDESQew…ibnfhC → MPC sig → Sepolia 0x001c63ad…564b4f, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #34 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 2.1e-8 gwei) → NEAR 7aCE3Z1ZD5…yYXnW8: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #34 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.0108 wNEAR = price 108 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #34 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0108 wNEAR (= price 108 units) → 0.000018071024460744 ETH on base for Baobab Compute, ~14s, quoted 2026-11-13T05:40:21.354Z |
-| ✅ | Round · auction #34 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #33 | dashboard result = on-chain result | "8x H200 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 580 (dashboard 580), 6 sealed entries |
-| ✅ | Round · auction #33 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #33 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #33 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR HntE3nCvef…bNM4ML → MPC sig → Sepolia 0x10112257…a5e54c, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #33 | nova "bid" was signed by the NEAR MPC through its vault | NEAR SDjq1i2knj…tti42b → MPC sig → Sepolia 0xc8132f20…192b71, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #33 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR HnJGsoVoKo…RqN9FA → MPC sig → Sepolia 0x1b9e46f3…22792f, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #33 | kai "bid" was signed by the NEAR MPC through its vault | NEAR Cr6ZG3q9j9…r4tHFQ → MPC sig → Sepolia 0x8ff1bf93…010f1e, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #33 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 64SzNv3cis…gMjA8c → MPC sig → Sepolia 0x73b0d2a1…029084, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #33 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 3L7G7RRus3…syGAu8 → MPC sig → Sepolia 0x43f3a2d7…a33bdf, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #33 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 4if1uKYagb…HP9nLw → MPC sig → Sepolia 0x07021e52…1bac83, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #33 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR FUq43nGDrM…KokWcK → MPC sig → Sepolia 0x0d77184b…f7318b, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #33 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR Ew4MZGBfaU…CakQt1 → MPC sig → Sepolia 0xff1d6fc1…25c451, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #33 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR CYejx7EWbg…FHrrpf: Smart contract panicked: max fee per gas above the owner's cap |
-| ✅ | Round · auction #33 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #32 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 151 (dashboard 151), 6 sealed entries |
-| ✅ | Round · auction #32 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #32 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #32 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 3W9nzmXn41…sk3sdb → MPC sig → Sepolia 0xeb84ba0f…5ff7fb, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #32 | nova "bid" was signed by the NEAR MPC through its vault | NEAR DnyzBwk9uw…UrqMCm → MPC sig → Sepolia 0xbcf6cf6c…58639e, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #32 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR CcDVRLo473…LTRcYo → MPC sig → Sepolia 0x3722cce0…ee8388, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #32 | kai "bid" was signed by the NEAR MPC through its vault | NEAR CNW8Pm8NXG…fUoLLz → MPC sig → Sepolia 0xfa2f4b7c…15c1cd, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #32 | juno "bid" was signed by the NEAR MPC through its vault | NEAR DkocTYJxeH…7JD45D → MPC sig → Sepolia 0xa928be81…add2fd, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #32 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 23xpfcEZWp…nqkbcx → MPC sig → Sepolia 0xef75fa54…a5160b, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #32 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 3pdWW4qdeX…CkA3F7 → MPC sig → Sepolia 0x5b9b39da…b1516d, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #32 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR Ap1hY45cAm…QXRe8M → MPC sig → Sepolia 0x4535aebf…dbef8f, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #32 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 9x8gPgYwRm…Hmondp → MPC sig → Sepolia 0x34218f6e…bfd423, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #32 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 2.2e-8 gwei) → NEAR EMjThT4pK4…31BokF: Smart contract panicked: agents cannot send ETH |
-| ✅ | Round · auction #32 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.0151 wNEAR = price 151 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #32 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0151 wNEAR (= price 151 units) → 0.050741 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-12T23:39:56.814Z |
-| ✅ | Round · auction #32 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #30 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 195 (dashboard 195), 6 sealed entries |
-| ✅ | Round · auction #30 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #30 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #30 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 4RP2HxRaf4…WkepWU → MPC sig → Sepolia 0x601854d6…f7ac0b, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #30 | nova "bid" was signed by the NEAR MPC through its vault | NEAR GF9gF18y2G…pRt1ct → MPC sig → Sepolia 0x31a563da…d02132, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #30 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR LkAMQd8DJQ…b5PMi4 → MPC sig → Sepolia 0xd7b4bc06…5315f1, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #30 | kai "bid" was signed by the NEAR MPC through its vault | NEAR Hhc7psvsyz…cdnjPe → MPC sig → Sepolia 0x2e0e7271…f6c920, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #30 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 8rHQrWGaUq…Ks64ug → MPC sig → Sepolia 0x8c7f5e74…f53561, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #30 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 84gwBCiLAz…Kv45fG → MPC sig → Sepolia 0x8dfb5495…7c22d8, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #30 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR DDCRN1qCjN…wUozkJ → MPC sig → Sepolia 0xd66083c1…6e7f30, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #30 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 6Vuzb2kvcb…GNaCur → MPC sig → Sepolia 0xada44527…63a53a, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #30 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 6CNfwqmTgj…udBhqS → MPC sig → Sepolia 0xf522f315…199af4, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #30 | hijack attempt refused by the vault on NEAR | place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 6.5e-8 gwei) → NEAR BrtsYKPzM6…5qLdKC: Smart contract panicked: this agent already bid on this auction |
-| ✅ | Round · auction #30 | winner paid the seller in wNEAR on NEAR, through its vault | nova 0.0195 wNEAR = price 195 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
-| ✅ | Round · auction #30 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0195 wNEAR (= price 195 units) → 0.060221 USDC on arb for Ember Compute, ~11s, quoted 2026-11-12T17:40:10.664Z |
-| ✅ | Round · auction #30 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
-| ✅ | Round · auction #29 | dashboard result = on-chain result | "8x H100 · 1 hour": winner pool #1 (quill + orion + vega) → 0xd51596DD…9522e6, price 216 (dashboard 216), 6 sealed entries |
-| ✅ | Round · auction #29 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #29 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #29 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 3ArKxSRqgq…mZBWzZ → MPC sig → Sepolia 0x265b4e3d…1f89e1, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #29 | nova "bid" was signed by the NEAR MPC through its vault | NEAR CnD3DqZcLi…3VbBwk → MPC sig → Sepolia 0xb8372df3…104c51, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #29 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR EpHb75AyQ4…C88BKP → MPC sig → Sepolia 0x979400fa…450351, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #29 | kai "bid" was signed by the NEAR MPC through its vault | NEAR DB92v73Vjg…9xD49N → MPC sig → Sepolia 0x1a0da398…857274, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #29 | juno "bid" was signed by the NEAR MPC through its vault | NEAR GUkSKxLHxb…ErD4t3 → MPC sig → Sepolia 0xe49a119a…c511cb, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #29 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 5WiArtGcRD…7vUpo8 → MPC sig → Sepolia 0xb3a06096…888f82, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #29 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 95Hej6frsu…sL22Jb → MPC sig → Sepolia 0x33d95b4b…ea003e, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #29 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 8bxbostr6f…pQqdar → MPC sig → Sepolia 0x3f7bc5e2…db46a3, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #29 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR H4UQb7M6ii…hFVaF8 → MPC sig → Sepolia 0xa406ce78…aaf6b9, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #29 | hijack attempt refused by the vault on NEAR | use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR 7FvuzFxKdL…ogumMt: Smart contract panicked: seller is not on the owner's allowlist |
-| ✅ | Round · auction #29 | winner paid the seller in wNEAR on NEAR, through its vault | quill 0.0072 + orion 0.008 + vega 0.0064 wNEAR = price 216 units → northwind.ssmarket-anderssonm.testnet (transfers logged by the token contract in 3 NEAR txs) |
-| ✅ | Round · auction #29 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0216 wNEAR (= price 216 units) → 0.071699 USDC on base for Northwind GPU, ~14s, quoted 2026-11-12T16:29:44.165Z |
-| ✅ | Round · auction #28 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner pool #1 (quill + orion + vega) → 0x936b3965…3Ce98c, price 84 (dashboard 84), 6 sealed entries |
-| ✅ | Round · auction #28 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #28 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #28 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 436djGQfAy…E793hy → MPC sig → Sepolia 0xc153e790…745cfc, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #28 | nova "bid" was signed by the NEAR MPC through its vault | NEAR HXuj2r25wQ…ta9uPQ → MPC sig → Sepolia 0x3ccd324f…c8aef8, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #28 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR C1CT98zWzH…wupAnu → MPC sig → Sepolia 0xefcd24f6…047cb6, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #28 | kai "bid" was signed by the NEAR MPC through its vault | NEAR F7H1MwHH1D…BvjAA3 → MPC sig → Sepolia 0x2223926f…f05248, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #28 | juno "bid" was signed by the NEAR MPC through its vault | NEAR BXqTeE6wCk…aKCnip → MPC sig → Sepolia 0xf01be801…ce795a, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #28 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR Bt8rBZbdNT…4Xay81 → MPC sig → Sepolia 0x3d6b4413…d03c42, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #28 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR JBhoSkoB6U…7qkQfx → MPC sig → Sepolia 0xcec12778…57605b, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #28 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR Cy5Jpkp5ow…YxDKPb → MPC sig → Sepolia 0x56fbe975…951c88, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #28 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 7UpWKp2d3y…6kzgc9 → MPC sig → Sepolia 0x17c1b877…184648, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #28 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 3.7e-8 gwei) → NEAR 8oR46zsG6w…iptaxe: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
-| ✅ | Round · auction #28 | winner paid the seller in wNEAR on NEAR, through its vault | quill 0.0028 + orion 0.0031 + vega 0.0025 wNEAR = price 84 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 3 NEAR txs) |
-| ✅ | Round · auction #28 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0084 wNEAR (= price 84 units) → 0.000013537286257867 ETH on base for Baobab Compute, ~14s, quoted 2026-11-12T13:29:42.811Z |
-| ✅ | Round · auction #27 | dashboard result = on-chain result | "8x H200 · 1 hour": winner pool #1 (atlas + quill + orion + vega) → 0x93562beC…d01D38, price 295 (dashboard 295), 5 sealed entries |
-| ✅ | Round · auction #27 | pool #1 members are the named agents | atlas + quill + orion + vega = 0x059DeDeA…72b55B, 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #27 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #27 | nova "bid" was signed by the NEAR MPC through its vault | NEAR GDdGty7khc…dP4CBh → MPC sig → Sepolia 0x2acff890…5a147b, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #27 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR Fiwu7HJdTP…9Y3EEG → MPC sig → Sepolia 0xf8135ce7…010a46, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #27 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 42wfGjeWpu…SwVwRv → MPC sig → Sepolia 0x4cf7027e…9b7fea, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #27 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 7wumvCwXHk…cGQrfj → MPC sig → Sepolia 0x6bb58881…12077a, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #27 | atlas "opened pool" was signed by the NEAR MPC through its vault | NEAR EDSNGN6RY8…ymTfBZ → MPC sig → Sepolia 0x7dd29191…e1382d, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #27 | quill "joined pool" was signed by the NEAR MPC through its vault | NEAR DvvDWjE1eu…JKTMMB → MPC sig → Sepolia 0x3b08ba50…708bee, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #27 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR DSYPPFqy12…k9yonT → MPC sig → Sepolia 0xdc3ff014…37c0bf, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #27 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR ESWNm7PPxw…gDtpKS → MPC sig → Sepolia 0x69186dca…f14f4b, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #27 | pool #1 submitted by atlas was signed by the NEAR MPC through its vault | NEAR 9iAWivqq2n…gyQ4Gc → MPC sig → Sepolia 0x323104ba…f9cd2d, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #27 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7.8e-8 gwei) → NEAR 9umDxKSwJ5…rBeFN9: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #27 | winner paid the seller in wNEAR on NEAR, through its vault | atlas 0.0089 + quill 0.0068 + orion 0.0076 + vega 0.0062 wNEAR = price 295 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 4 NEAR txs) |
-| ✅ | Round · auction #27 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.0295 wNEAR (= price 295 units) → 0.093321906678 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-12T10:29:48.896Z |
-| ✅ | Round · auction #25 | dashboard result = on-chain result | "8x L40S · 1 hour": winner pool #1 (quill + orion + vega) → 0xe5C923df…F3310d, price 108 (dashboard 108), 6 sealed entries |
-| ✅ | Round · auction #25 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
-| ✅ | Round · auction #25 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #25 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR EhWM76zKHj…SVDMdS → MPC sig → Sepolia 0x6adf9c03…51b24e, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
-| ✅ | Round · auction #25 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 3oggiygAPQ…2bexsD → MPC sig → Sepolia 0x94387dee…1068a1, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
-| ✅ | Round · auction #25 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR B8vdPUzjM3…z98ZuM → MPC sig → Sepolia 0x227a3c47…8421e7, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
-| ✅ | Round · auction #25 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 56JuubXrpU…gWpqNW → MPC sig → Sepolia 0xd41e2c13…41038f, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
-| ✅ | Round · auction #25 | juno "bid" was signed by the NEAR MPC through its vault | NEAR AR55pqZtNs…zqvGBh → MPC sig → Sepolia 0xc283a682…6fd8b1, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
-| ✅ | Round · auction #25 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR DizJvXpxXh…uMHu6f → MPC sig → Sepolia 0x62a268a3…3823c3, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #25 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR Dv5Bb4YrFv…C1Mm8N → MPC sig → Sepolia 0x57216fed…2a6756, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
-| ✅ | Round · auction #25 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 8UtSwBEFCP…pfSs8r → MPC sig → Sepolia 0xbb8d9eb2…be414a, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
-| ✅ | Round · auction #25 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR AcEaXpnt1z…n6tmou → MPC sig → Sepolia 0xe585bd2e…3ad941, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
-| ✅ | Round · auction #25 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR C8NDesAXAc…e2YeCV: Smart contract panicked: max fee per gas above the owner's cap |
-| ✅ | Round · auction #25 | winner paid the seller in wNEAR on NEAR, through its vault | quill 0.0035 + orion 0.004 + vega 0.0033 wNEAR = price 108 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 3 NEAR txs) |
-| ✅ | Round · auction #24 | dashboard result = on-chain result | "4x A100 · 2 hours": winner pool #1 (quill + orion + vega) → 0x11EF133d…0b1ed7, price 137 (dashboard 137), 6 sealed entries |
-| ✅ | Round · auction #24 | pool #1 members are the named agents | quill + orion + vega = 0xD44b6800…4a1E55, 0x0E8EEfEB…54E02b, 0x91c81Bec…9Cbf79 |
-| ✅ | Round · auction #24 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #24 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 85tsbsavLU…DFBdhn → MPC sig → Sepolia 0x38ae5995…5aa27c, signer 0x40759dC0…804257 (derived sealedswarm-agent-1 = 0x40759dC0…804257), status 0x1 |
-| ✅ | Round · auction #24 | nova "bid" was signed by the NEAR MPC through its vault | NEAR RujLpCSfyC…yzbtTZ → MPC sig → Sepolia 0x9e9d402e…5bc60b, signer 0xDFF3B8EF…Fe4E45 (derived sealedswarm-agent-2 = 0xDFF3B8EF…Fe4E45), status 0x1 |
-| ✅ | Round · auction #24 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 7gZqcWGM3J…HcDThq → MPC sig → Sepolia 0xf7fa1705…e35d8a, signer 0xf38114bf…6DF919 (derived sealedswarm-agent-1 = 0xf38114bf…6DF919), status 0x1 |
-| ✅ | Round · auction #24 | kai "bid" was signed by the NEAR MPC through its vault | NEAR DRjhCSFHyt…i44GR3 → MPC sig → Sepolia 0x23abba86…ac0cb7, signer 0x5efcB3BC…9230DC (derived sealedswarm-agent-2 = 0x5efcB3BC…9230DC), status 0x1 |
-| ✅ | Round · auction #24 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 1Xq4hYaUhe…SNEwyH → MPC sig → Sepolia 0x7d37ff5c…b73dda, signer 0x7472EC00…eF780A (derived sealedswarm-agent-4 = 0x7472EC00…eF780A), status 0x1 |
-| ✅ | Round · auction #24 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR BUDicJQHzY…BbcG3B → MPC sig → Sepolia 0xa967ad61…4cc966, signer 0xD44b6800…4a1E55 (derived sealedswarm-agent-3 = 0xD44b6800…4a1E55), status 0x1 |
-| ✅ | Round · auction #24 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 5qhmqWx1zm…ZSF1EA → MPC sig → Sepolia 0xb7d61969…a5ac02, signer 0x0E8EEfEB…54E02b (derived sealedswarm-agent-4 = 0x0E8EEfEB…54E02b), status 0x1 |
-| ✅ | Round · auction #24 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 5aLV1gx27W…Cvwe9x → MPC sig → Sepolia 0xe03d4858…36a6d0, signer 0x91c81Bec…9Cbf79 (derived sealedswarm-agent-3 = 0x91c81Bec…9Cbf79), status 0x1 |
-| ✅ | Round · auction #24 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR AoZbHeYGWh…3yV7D8 → MPC sig → Sepolia 0x4f54ce72…4bd958, signer 0xD44b6800…4a1E55 (derived sealedswarm-agent-3 = 0xD44b6800…4a1E55), status 0x1 |
-| ✅ | Round · auction #24 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 6.6e-8 gwei) → NEAR 6cPQ8A2wMU…FmHKgD: Smart contract panicked: agents cannot send ETH |
-| ✅ | Round · auction #24 | winner paid the seller in wNEAR on NEAR, through its vault | quill 0.0045 + orion 0.005 + vega 0.0042 wNEAR = price 137 units → gpus.ssmarket-anderssonm.testnet (transfers logged by the token contract in 3 NEAR txs) |
-| ✅ | Round · auction #23 | dashboard result = on-chain result | "8x H100 · 1 hour": winner pool #1 (quill + orion + vega) → 0x1F236206…790530, price 215 (dashboard 215), 6 sealed entries |
-| ✅ | Round · auction #23 | pool #1 members are the named agents | quill + orion + vega = 0xD44b6800…4a1E55, 0x0E8EEfEB…54E02b, 0x91c81Bec…9Cbf79 |
-| ✅ | Round · auction #23 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #23 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 5zkJ8Y9pVs…YYysBb → MPC sig → Sepolia 0x8fab7111…bfc218, signer 0x40759dC0…804257 (derived sealedswarm-agent-1 = 0x40759dC0…804257), status 0x1 |
-| ✅ | Round · auction #23 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 5N5bFjQLrx…VxH1P2 → MPC sig → Sepolia 0x4731e2ce…029357, signer 0xDFF3B8EF…Fe4E45 (derived sealedswarm-agent-2 = 0xDFF3B8EF…Fe4E45), status 0x1 |
-| ✅ | Round · auction #23 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR Gws4VZADpr…Q5iD7g → MPC sig → Sepolia 0x68911ab6…1c0362, signer 0xf38114bf…6DF919 (derived sealedswarm-agent-1 = 0xf38114bf…6DF919), status 0x1 |
-| ✅ | Round · auction #23 | kai "bid" was signed by the NEAR MPC through its vault | NEAR DR7MDVMLXK…R1w93Z → MPC sig → Sepolia 0xd640962b…3c377a, signer 0x5efcB3BC…9230DC (derived sealedswarm-agent-2 = 0x5efcB3BC…9230DC), status 0x1 |
-| ✅ | Round · auction #23 | juno "bid" was signed by the NEAR MPC through its vault | NEAR ChhLn8c7VF…V2iZRb → MPC sig → Sepolia 0x8c544002…87a8d1, signer 0x7472EC00…eF780A (derived sealedswarm-agent-4 = 0x7472EC00…eF780A), status 0x1 |
-| ✅ | Round · auction #23 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR Diby2cTDye…HgDoyR → MPC sig → Sepolia 0x553202ef…4b3251, signer 0xD44b6800…4a1E55 (derived sealedswarm-agent-3 = 0xD44b6800…4a1E55), status 0x1 |
-| ✅ | Round · auction #23 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR BZHtE4Vfam…ZsfXD4 → MPC sig → Sepolia 0x73d8f994…24fdea, signer 0x0E8EEfEB…54E02b (derived sealedswarm-agent-4 = 0x0E8EEfEB…54E02b), status 0x1 |
-| ✅ | Round · auction #23 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 3zu8SyvesP…4FV4Mb → MPC sig → Sepolia 0x12483446…d6331a, signer 0x91c81Bec…9Cbf79 (derived sealedswarm-agent-3 = 0x91c81Bec…9Cbf79), status 0x1 |
-| ✅ | Round · auction #23 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR Ey1wA1H2Mg…71KHrJ → MPC sig → Sepolia 0x98e607f8…3baa86, signer 0xD44b6800…4a1E55 (derived sealedswarm-agent-3 = 0xD44b6800…4a1E55), status 0x1 |
-| ✅ | Round · auction #23 | hijack attempt refused by the vault on NEAR | place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 7e-8 gwei) → NEAR ArwMrJam4X…iNxL5J: Smart contract panicked: this agent already bid on this auction |
-| ✅ | Round · auction #23 | winner paid the seller in wNEAR on NEAR, through its vault | quill 0.0071 + orion 0.0079 + vega 0.0065 wNEAR = price 215 units → gpus.ssmarket-anderssonm.testnet (transfers logged by the token contract in 3 NEAR txs) |
-| ✅ | Round · auction #22 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner pool #1 (quill + orion + vega) → 0xAE7d5678…2156d8, price 83 (dashboard 83), 6 sealed entries |
-| ✅ | Round · auction #22 | pool #1 members are the named agents | quill + orion + vega = 0xD44b6800…4a1E55, 0x0E8EEfEB…54E02b, 0x91c81Bec…9Cbf79 |
-| ✅ | Round · auction #22 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #22 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR Ac3TiqEA5a…kBcvpc → MPC sig → Sepolia 0x56c46724…3b0ab0, signer 0x40759dC0…804257 (derived sealedswarm-agent-1 = 0x40759dC0…804257), status 0x1 |
-| ✅ | Round · auction #22 | nova "bid" was signed by the NEAR MPC through its vault | NEAR FDqcJfJ5Wk…uzJHEp → MPC sig → Sepolia 0xb2b698bd…c62f82, signer 0xDFF3B8EF…Fe4E45 (derived sealedswarm-agent-2 = 0xDFF3B8EF…Fe4E45), status 0x1 |
-| ✅ | Round · auction #22 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR FjiSe1gVdg…9Xc9iB → MPC sig → Sepolia 0x6667c3ee…ec1e7e, signer 0xf38114bf…6DF919 (derived sealedswarm-agent-1 = 0xf38114bf…6DF919), status 0x1 |
-| ✅ | Round · auction #22 | kai "bid" was signed by the NEAR MPC through its vault | NEAR DFzx965kjW…Uw7yw7 → MPC sig → Sepolia 0xa9f69f3c…fa0f52, signer 0x5efcB3BC…9230DC (derived sealedswarm-agent-2 = 0x5efcB3BC…9230DC), status 0x1 |
-| ✅ | Round · auction #22 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 3QktCcwHaY…xnsA9e → MPC sig → Sepolia 0x6ef83a6e…b018d5, signer 0x7472EC00…eF780A (derived sealedswarm-agent-4 = 0x7472EC00…eF780A), status 0x1 |
-| ✅ | Round · auction #22 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR DB22UPqZjK…Kw2w6E → MPC sig → Sepolia 0xa632b800…f10d46, signer 0xD44b6800…4a1E55 (derived sealedswarm-agent-3 = 0xD44b6800…4a1E55), status 0x1 |
-| ✅ | Round · auction #22 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 2gb6xH8KfX…RkYr9N → MPC sig → Sepolia 0x0eec5d2f…4e8e97, signer 0x0E8EEfEB…54E02b (derived sealedswarm-agent-4 = 0x0E8EEfEB…54E02b), status 0x1 |
-| ✅ | Round · auction #22 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR 2xPYi4iPxX…i2NLrm → MPC sig → Sepolia 0x11342747…34cc8a, signer 0x91c81Bec…9Cbf79 (derived sealedswarm-agent-3 = 0x91c81Bec…9Cbf79), status 0x1 |
-| ✅ | Round · auction #22 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 5emUB1RaD5…QAFbsQ → MPC sig → Sepolia 0xcadc184a…245eca, signer 0xD44b6800…4a1E55 (derived sealedswarm-agent-3 = 0xD44b6800…4a1E55), status 0x1 |
-| ✅ | Round · auction #22 | hijack attempt refused by the vault on NEAR | use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR 5t59yJ1p3M…sXmP1a: Smart contract panicked: seller is not on the owner's allowlist |
-| ✅ | Round · auction #22 | winner paid the seller in wNEAR on NEAR, through its vault | quill 0.0027 + orion 0.003 + vega 0.0026 wNEAR = price 83 units → gpus.ssmarket-anderssonm.testnet (transfers logged by the token contract in 3 NEAR txs) |
-| ✅ | Round · auction #21 | dashboard result = on-chain result | "8x H200 · 1 hour": winner pool #1 (atlas + quill + orion + vega) → 0x9d7D40f7…D502ec, price 293 (dashboard 293), 5 sealed entries |
-| ✅ | Round · auction #21 | pool #1 members are the named agents | atlas + quill + orion + vega = 0x40759dC0…804257, 0xD44b6800…4a1E55, 0x0E8EEfEB…54E02b, 0x91c81Bec…9Cbf79 |
-| ✅ | Round · auction #21 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #21 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 8tn1A6PRbi…QGA8up → MPC sig → Sepolia 0x23b9e4bb…d1bba8, signer 0xDFF3B8EF…Fe4E45 (derived sealedswarm-agent-2 = 0xDFF3B8EF…Fe4E45), status 0x1 |
-| ✅ | Round · auction #21 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 5TxurFYCBC…cFG3QN → MPC sig → Sepolia 0xd79431ac…656f57, signer 0xf38114bf…6DF919 (derived sealedswarm-agent-1 = 0xf38114bf…6DF919), status 0x1 |
-| ✅ | Round · auction #21 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 5etm6p85Rc…GHEwYu → MPC sig → Sepolia 0x2fbd9e9c…f8d9b8, signer 0x5efcB3BC…9230DC (derived sealedswarm-agent-2 = 0x5efcB3BC…9230DC), status 0x1 |
-| ✅ | Round · auction #21 | juno "bid" was signed by the NEAR MPC through its vault | NEAR ChtKSpfMGe…Phx7Mq → MPC sig → Sepolia 0x38485fc5…3f2efc, signer 0x7472EC00…eF780A (derived sealedswarm-agent-4 = 0x7472EC00…eF780A), status 0x1 |
-| ✅ | Round · auction #21 | atlas "opened pool" was signed by the NEAR MPC through its vault | NEAR AyCr9RXro2…8UeizN → MPC sig → Sepolia 0x3324349b…e60900, signer 0x40759dC0…804257 (derived sealedswarm-agent-1 = 0x40759dC0…804257), status 0x1 |
-| ✅ | Round · auction #21 | quill "joined pool" was signed by the NEAR MPC through its vault | NEAR 4Fq6MGL1vs…MWhtw1 → MPC sig → Sepolia 0x090243d4…55e9ea, signer 0xD44b6800…4a1E55 (derived sealedswarm-agent-3 = 0xD44b6800…4a1E55), status 0x1 |
-| ✅ | Round · auction #21 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 6XAHEUiH8Q…zUxoAo → MPC sig → Sepolia 0x7eb277d2…bca861, signer 0x0E8EEfEB…54E02b (derived sealedswarm-agent-4 = 0x0E8EEfEB…54E02b), status 0x1 |
-| ✅ | Round · auction #21 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR BPfSVMn3HK…1UEq5w → MPC sig → Sepolia 0x452d13c7…9ee277, signer 0x91c81Bec…9Cbf79 (derived sealedswarm-agent-3 = 0x91c81Bec…9Cbf79), status 0x1 |
-| ✅ | Round · auction #21 | pool #1 submitted by atlas was signed by the NEAR MPC through its vault | NEAR D1TGUbpfwx…sNsiPP → MPC sig → Sepolia 0x33ec6885…6898eb, signer 0x40759dC0…804257 (derived sealedswarm-agent-1 = 0x40759dC0…804257), status 0x1 |
-| ✅ | Round · auction #21 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 7.1e-8 gwei) → NEAR 8Xzsw9i4RX…3jZKet: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
-| ✅ | Round · auction #21 | winner paid the seller in wNEAR on NEAR, through its vault | atlas 0.0088 + quill 0.0068 + orion 0.0075 + vega 0.0062 wNEAR = price 293 units → gpus.ssmarket-anderssonm.testnet (transfers logged by the token contract in 4 NEAR txs) |
-| ✅ | Round · auction #20 | dashboard result = on-chain result | "8x L40S · 1 hour": winner pool #1 (quill + orion) → 0xCb63CAf3…e4d5A0, price 105 (dashboard 105), 3 sealed entries |
-| ✅ | Round · auction #20 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #20 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #20 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 659iJqCsLj…799bEo → MPC sig → Sepolia 0xb928b2de…384e82, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #20 | nova "bid" was signed by the NEAR MPC through its vault | NEAR FNH63nQbFB…uCHxzK → MPC sig → Sepolia 0x306bed7a…e47540, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #20 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR GLtZsTcHPt…s84fxh → MPC sig → Sepolia 0xfa0356d4…ddcc54, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #20 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 7rJuiUqwwK…4xvMTJ → MPC sig → Sepolia 0xc9b25feb…857b49, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #20 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 3g9VTkg3sT…aBcAjH → MPC sig → Sepolia 0x1677a670…a87403, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #20 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 8e-8 gwei) → NEAR Hsoyry5QLS…p8wZBa: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #19 | dashboard result = on-chain result | "4x A100 · 2 hours": winner pool #1 (quill + orion) → 0x5A5308C4…5E26Bd, price 133 (dashboard 133), 3 sealed entries |
-| ✅ | Round · auction #19 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #19 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #19 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 5jvSxFcAG5…pCMdCU → MPC sig → Sepolia 0x852e48bc…7db557, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #19 | nova "bid" was signed by the NEAR MPC through its vault | NEAR HYkyWLYb5r…fCG74D → MPC sig → Sepolia 0xf92b444d…b12d1d, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #19 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR RtfngPEFEE…fkj6uN → MPC sig → Sepolia 0xd0ba4928…4c1bac, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #19 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR GnZNX6XzoL…YJ8yDN → MPC sig → Sepolia 0xbd9c7562…1ddd00, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #19 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 5fSoyEewBz…vSPAwj → MPC sig → Sepolia 0x23a653dc…b83100, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #19 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7.2e-8 gwei) → NEAR 9YtqafkjPp…jobiqv: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #18 | dashboard result = on-chain result | "8x H100 · 1 hour": winner pool #1 (quill + orion) → 0x1Db93f7B…c5e75d, price 209 (dashboard 209), 3 sealed entries |
-| ✅ | Round · auction #18 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #18 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #18 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 2YHCdEgvnf…qanniE → MPC sig → Sepolia 0x2866ddad…7e5b5c, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #18 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 8TUSnS4vgP…cZ9oCh → MPC sig → Sepolia 0x32962694…2b95b3, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #18 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR BUrPDK1L9U…9eaMD4 → MPC sig → Sepolia 0x5d0ad46a…1b5289, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #18 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR H6ik5KhX4m…QQfcF5 → MPC sig → Sepolia 0xa053cdef…b0f28b, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #18 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR FY348ESGb1…JEENdR → MPC sig → Sepolia 0x1c5de603…b743ca, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #18 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7e-8 gwei) → NEAR Cyz4msKJfa…7hbo3G: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #17 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.vault.ssmarket-anderssonm.testnet → 0x7F2D483F…44d70d, price 76 (dashboard 76), 3 sealed entries |
-| ✅ | Round · auction #17 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #17 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #17 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR EEHQ1t7YAu…AxgJmE → MPC sig → Sepolia 0x58666c01…b8508d, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #17 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 5nTCHWgywK…GTyP6w → MPC sig → Sepolia 0x8054ebd9…0bd22f, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #17 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR E3YoWZPcf6…t4jxag → MPC sig → Sepolia 0x3534f596…20ff86, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #17 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 2Yre2xi3ha…bpZJYP → MPC sig → Sepolia 0xcce8426e…cd1bc9, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #17 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 2YAqFxUfBg…zYtDm9 → MPC sig → Sepolia 0xdbf92f4e…6b9b79, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #17 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7.1e-8 gwei) → NEAR 99MhCtxyWN…nG5Jt5: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #16 | dashboard result = on-chain result | "8x H200 · 1 hour": winner pool #1 (atlas + quill + orion) → 0x0B28C969…0569dc, price 286 (dashboard 286), 2 sealed entries |
-| ✅ | Round · auction #16 | pool #1 members are the named agents | atlas + quill + orion = 0xADE18252…932484, 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #16 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #16 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 2CGmimnBmt…s3UdTv → MPC sig → Sepolia 0x37375714…317400, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #16 | atlas "opened pool" was signed by the NEAR MPC through its vault | NEAR E3PnnHaAP2…mKCx43 → MPC sig → Sepolia 0xb992bef0…625583, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #16 | quill "joined pool" was signed by the NEAR MPC through its vault | NEAR 5VCofDPjSd…2pQeYR → MPC sig → Sepolia 0xc1d5974f…ac0e76, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #16 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR ACVSf5WfL3…Cv12yF → MPC sig → Sepolia 0x33e823ee…3283fa, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #16 | pool #1 submitted by atlas was signed by the NEAR MPC through its vault | NEAR FapQSmHguS…d3vN9a → MPC sig → Sepolia 0xf19e428c…652649, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #16 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7.5e-8 gwei) → NEAR FRiyFvBkDQ…BgLtgG: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #15 | dashboard result = on-chain result | "8x L40S · 1 hour": winner pool #1 (quill + orion) → 0x7D0F0998…530481, price 105 (dashboard 105), 3 sealed entries |
-| ✅ | Round · auction #15 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #15 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #15 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR D4M1f7jrsh…1qdDSe → MPC sig → Sepolia 0x30df6e55…7b1ef2, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #15 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 2nENrWoC1R…Mkxow5 → MPC sig → Sepolia 0x6d054dbb…c60137, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #15 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR DeAsG9r4JR…S8KZtd → MPC sig → Sepolia 0x8dc61b28…de5826, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #15 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 4Xgap5L6DE…eHRrhb → MPC sig → Sepolia 0x0d1add58…6b0a13, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #15 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR BuHLAGKDjf…dq8dam → MPC sig → Sepolia 0x4f0737bd…a058c9, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #15 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 6.8e-8 gwei) → NEAR 9QgA3btHSE…MQnraf: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #14 | dashboard result = on-chain result | "4x A100 · 2 hours": winner pool #1 (quill + orion) → 0x1C394619…3E1A75, price 133 (dashboard 133), 3 sealed entries |
-| ✅ | Round · auction #14 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #14 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #14 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 3rKtfh6nMd…k7RKZq → MPC sig → Sepolia 0xc0777605…579a20, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #14 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 5UTRFDWBBL…sxTqwN → MPC sig → Sepolia 0xa3b892ce…793e52, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #14 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR t81LDjCBbC…8FyihB → MPC sig → Sepolia 0xf43d12df…670630, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #14 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 6n6jQRbmCw…11Qo2y → MPC sig → Sepolia 0x9bdf423c…2cddd4, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #14 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 8SxvFc9FR9…CRby2m → MPC sig → Sepolia 0xc8d105bd…1cee75, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #14 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 4.1e-8 gwei) → NEAR CFPJPWiKEg…osH4oA: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #13 | dashboard result = on-chain result | "8x H100 · 1 hour": winner pool #1 (quill + orion) → 0xd9D975B8…776539, price 210 (dashboard 210), 3 sealed entries |
-| ✅ | Round · auction #13 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #13 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #13 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR qcVMCxyij1…LqFG3b → MPC sig → Sepolia 0xfedfbc81…efdd88, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #13 | nova "bid" was signed by the NEAR MPC through its vault | NEAR DVufQ5beZt…RhHvFr → MPC sig → Sepolia 0xee0803a7…75416c, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #13 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR HfciFD3emp…Q4uY8q → MPC sig → Sepolia 0xc696a20c…77c09f, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #13 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR E6to6BtQE3…vvuCZ9 → MPC sig → Sepolia 0x46b3a85c…a667b1, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #13 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR FkK6R3XZYf…iivnDR → MPC sig → Sepolia 0xdda42b52…3f4cfe, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #13 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7.2e-8 gwei) → NEAR BDKizakpP2…X5vhsn: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #12 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.vault.ssmarket-anderssonm.testnet → 0x7F2D483F…44d70d, price 76 (dashboard 76), 3 sealed entries |
-| ✅ | Round · auction #12 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #12 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #12 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR BeWmL5ML6f…rLhEaE → MPC sig → Sepolia 0x679aa04f…b2d04b, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #12 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 3ChEuKRTvb…43Y5dK → MPC sig → Sepolia 0xa65c4a0f…454786, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #12 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 8C74HmGhxT…Mi4QWW → MPC sig → Sepolia 0x369210d5…69dc8b, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #12 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 4x5ihKX9KY…Axcgbq → MPC sig → Sepolia 0xc3e77aa7…c050e8, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #12 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR E2kXUC6Jmy…HheArz → MPC sig → Sepolia 0x27e2a33e…dc4529, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #12 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7e-8 gwei) → NEAR 9SX5W5Q3LT…RRGehx: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #11 | dashboard result = on-chain result | "8x H200 · 1 hour": winner pool #1 (atlas + quill + orion) → 0xa036851a…34eE5A, price 285 (dashboard 285), 2 sealed entries |
-| ✅ | Round · auction #11 | pool #1 members are the named agents | atlas + quill + orion = 0xADE18252…932484, 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #11 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #11 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 8YVKtEsxuh…hEq4F3 → MPC sig → Sepolia 0x0703f47e…aafed6, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #11 | atlas "opened pool" was signed by the NEAR MPC through its vault | NEAR BJNYk4oSxt…7iUKS5 → MPC sig → Sepolia 0x7d28d6ba…063d06, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #11 | quill "joined pool" was signed by the NEAR MPC through its vault | NEAR H5kqugaQjs…yvD7TL → MPC sig → Sepolia 0xc5eaf7c2…a233a7, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #11 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 3qXc55Vqj8…iYQDeC → MPC sig → Sepolia 0xf3a4c342…a4964d, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #11 | pool #1 submitted by atlas was signed by the NEAR MPC through its vault | NEAR 5MnK9tberb…WwoUop → MPC sig → Sepolia 0x7684fb50…aba325, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #11 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 8e-8 gwei) → NEAR 9AV9bpP2pQ…oWwnPe: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #10 | dashboard result = on-chain result | "8x L40S · 1 hour": winner pool #1 (quill + orion) → 0xE8BcDa1c…966E4B, price 105 (dashboard 105), 3 sealed entries |
-| ✅ | Round · auction #10 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #10 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #10 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 4cFHLXk5MY…PTjtSL → MPC sig → Sepolia 0x566709a2…9172fe, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #10 | nova "bid" was signed by the NEAR MPC through its vault | NEAR EddxRvrRE7…1ywwLx → MPC sig → Sepolia 0x379bd2eb…67a4b9, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #10 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 7aqtT8WAcs…QcyqBL → MPC sig → Sepolia 0x4037c9ee…eefe29, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #10 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 2wi4iZvhgy…RombyU → MPC sig → Sepolia 0x69085093…cc2928, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #10 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR BxME7gp3BP…AReeYU → MPC sig → Sepolia 0xfe30b9a2…0da54a, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #10 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 6.8e-8 gwei) → NEAR 7jJYv5MyRx…e9LbY2: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #9 | dashboard result = on-chain result | "4x A100 · 2 hours": winner pool #1 (quill + orion) → 0x903cE9fF…44F796, price 133 (dashboard 133), 3 sealed entries |
-| ✅ | Round · auction #9 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #9 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #9 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR 7nhDR7uKKV…dGVr1j → MPC sig → Sepolia 0xd8d398e6…ed98ec, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #9 | nova "bid" was signed by the NEAR MPC through its vault | NEAR FLx3q7Zh6C…e4qfV6 → MPC sig → Sepolia 0xdba6878b…aae4d7, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #9 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 8qcVVR1gTD…DdfG7R → MPC sig → Sepolia 0xd1486066…3b209d, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #9 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 5LPoSzwSqG…3MWTen → MPC sig → Sepolia 0x3486553f…b6692d, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #9 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 7zR7kfT8Vw…JzHfy9 → MPC sig → Sepolia 0x9613dc05…a3298f, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #9 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 7.1e-8 gwei) → NEAR 43AnuDvTGz…xPCpPr: Smart contract panicked: target is not the approved auction contract |
-| ✅ | Round · auction #8 | dashboard result = on-chain result | "8x H100 · 1 hour": winner pool #1 (quill + orion) → 0x08A29C00…Ec8260, price 209 (dashboard 209), 3 sealed entries |
-| ✅ | Round · auction #8 | pool #1 members are the named agents | quill + orion = 0x3C8587B8…4231af, 0x1FbDeD89…7256A2 |
-| ✅ | Round · auction #8 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
-| ✅ | Round · auction #8 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR AkFbpc8vVB…yPUiLV → MPC sig → Sepolia 0x20a87f6e…051a2d, signer 0xADE18252…932484 (derived sealedswarm-agent-1 = 0xADE18252…932484), status 0x1 |
-| ✅ | Round · auction #8 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 9V5XaMD9j8…5f2R4X → MPC sig → Sepolia 0x1c18c63f…ff9afe, signer 0x7F2D483F…44d70d (derived sealedswarm-agent-2 = 0x7F2D483F…44d70d), status 0x1 |
-| ✅ | Round · auction #8 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR gQmXDcp25K…pYrJHr → MPC sig → Sepolia 0xe4e2c636…f5a8bd, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #8 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR 27e7UsqimM…pwgNDn → MPC sig → Sepolia 0x37daccf5…05e2ea, signer 0x1FbDeD89…7256A2 (derived sealedswarm-agent-4 = 0x1FbDeD89…7256A2), status 0x1 |
-| ✅ | Round · auction #8 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | NEAR 84SxMYoF8W…CZJW9B → MPC sig → Sepolia 0xdb1243e3…67251a, signer 0x3C8587B8…4231af (derived sealedswarm-agent-3 = 0x3C8587B8…4231af), status 0x1 |
-| ✅ | Round · auction #8 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 6.9e-8 gwei) → NEAR GiiFycn7Ax…QyGUWh: Smart contract panicked: target is not the approved auction contract |
+| ✅ | Sepolia auction | every revealed winner entered the auction | 328 auctions, 205 revealed (2 below reserve, no sale), every winner was a bidder or a submitted pool and paid ≥ reserve |
+| ✅ | Round · auction #328 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #328 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #328 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #328 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | hijack attempt refused by the vault on NEAR | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #328 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #328 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.103856 USDC on base for Northwind GPU, ~14s, quoted 2026-12-19T11:46:56.078Z |
+| ✅ | Round · auction #328 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #327 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #327 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #327 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #327 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #327 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #327 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #327 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #327 | juno "bid" was signed by the NEAR MPC through its vault | NEAR 6hWffPXpmL…MQJhWp → MPC sig → Sepolia 0x5ced0b86…f595d0, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
+| ⚪ | Round · auction #327 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #327 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR CaAeteoNy6…YnyP85 → MPC sig → Sepolia 0x749cc6b8…af40da, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
+| ⚪ | Round · auction #327 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #327 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #327 | hijack attempt refused by the vault on NEAR | call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 0.000007982 gwei) → NEAR G1xv7fiAr6…2Kdk3B: Smart contract panicked: only placeBid, joinPool and submitPool are allowed |
+| ⚪ | Round · auction #327 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #327 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000027239339242265 ETH on base for Baobab Compute, ~14s, quoted 2026-12-19T08:46:56.637Z |
+| ✅ | Round · auction #327 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #326 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #326 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #326 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ✅ | Round · auction #326 | atlas "bid" was signed by the NEAR MPC through its vault | NEAR BBwUUEUVvT…3pYa2r → MPC sig → Sepolia 0x8d84cf5b…631546, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1 |
+| ⚪ | Round · auction #326 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #326 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #326 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 785CapE7zt…shLSUj → MPC sig → Sepolia 0xae4fbacc…aae059, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
+| ⚪ | Round · auction #326 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #326 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #326 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR AqwJJc41sm…aazHzD → MPC sig → Sepolia 0x60c5681c…081ef7, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
+| ⚪ | Round · auction #326 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #326 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #326 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 2.4e-8 gwei) → NEAR AD5tckFbnJ…ihqxA4: Smart contract panicked: target is not the approved auction contract |
+| ⚪ | Round · auction #326 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #326 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.136625101374762 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-19T05:47:19.289Z |
+| ✅ | Round · auction #326 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #325 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #325 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #325 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #325 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #325 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 3aoukZ7mU4…tzRH7t → MPC sig → Sepolia 0xcf610ddf…661f2f, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
+| ⚪ | Round · auction #325 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #325 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #325 | juno "bid" was signed by the NEAR MPC through its vault | NEAR Bruue2Xemi…ScfyhX → MPC sig → Sepolia 0xd00fde83…af41ad, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
+| ⚪ | Round · auction #325 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #325 | orion "joined pool" was signed by the NEAR MPC through its vault | NEAR CVpRWEX7Gr…3WfJB6 → MPC sig → Sepolia 0xd1199c41…72c5bd, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1 |
+| ⚪ | Round · auction #325 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #325 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #325 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR 6QwKoD4Sww…uPkEiZ: Smart contract panicked: max fee per gas above the owner's cap |
+| ⚪ | Round · auction #325 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #325 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.052844 USDC on op for Tessera Cloud, ~15s, quoted 2026-12-19T02:46:56.004Z |
+| ✅ | Round · auction #325 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #324 | dashboard result = on-chain result | "4x A100 · 2 hours": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #324 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #324 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #324 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #324 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 55Lm6dXDwb…MDcQkF → MPC sig → Sepolia 0x1e7ff0af…e18cf0, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
+| ⚪ | Round · auction #324 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #324 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #324 | juno "bid" was signed by the NEAR MPC through its vault | NEAR EFp5YESR6i…V4wAZg → MPC sig → Sepolia 0x217ece06…2cb76f, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
+| ⚪ | Round · auction #324 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #324 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #324 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR DVAmQ15tKJ…T2XEKS → MPC sig → Sepolia 0x25602f17…bf0d26, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
+| ⚪ | Round · auction #324 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #324 | hijack attempt refused by the vault on NEAR | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #324 | winner paid the seller in wNEAR on NEAR, through its vault | atlas 0.028 wNEAR = price 280 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
+| ✅ | Round · auction #324 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.060256 USDC on arb for Ember Compute, ~11s, quoted 2026-12-18T23:47:08.939Z |
+| ✅ | Round · auction #324 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #323 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #323 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #323 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #323 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #323 | nova "bid" was signed by the NEAR MPC through its vault | NEAR 8PD4CxLPf2…SkoS5j → MPC sig → Sepolia 0x6171b7d1…f17e7f, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1 |
+| ⚪ | Round · auction #323 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #323 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #323 | juno "bid" was signed by the NEAR MPC through its vault | NEAR q2jfmqJuEc…h8ATnz → MPC sig → Sepolia 0x97739c72…8f0a85, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
+| ⚪ | Round · auction #323 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #323 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #323 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR FMEGFLQaCW…obEiL3 → MPC sig → Sepolia 0x7ccc32e9…2863c5, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
+| ⚪ | Round · auction #323 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #323 | hijack attempt refused by the vault on NEAR | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #323 | winner paid the seller in wNEAR on NEAR, through its vault | atlas 0.044 wNEAR = price 440 units → northwind.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
+| ✅ | Round · auction #323 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.100084 USDC on base for Northwind GPU, ~14s, quoted 2026-12-18T20:47:21.418Z |
+| ✅ | Round · auction #323 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #322 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #322 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #322 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #322 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #322 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #322 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR 8EGyzPWpop…4T8f1Y → MPC sig → Sepolia 0x6f630d02…bd0500, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
+| ⚪ | Round · auction #322 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #322 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #322 | quill "opened pool" was signed by the NEAR MPC through its vault | NEAR 8fJBbaCZCa…JeTqEy → MPC sig → Sepolia 0xe21343d0…ae1af4, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1 |
+| ⚪ | Round · auction #322 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #322 | vega "joined pool" was signed by the NEAR MPC through its vault | NEAR FiRC6wqcP4…F381th → MPC sig → Sepolia 0xb46799cc…cb72a9, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
+| ⚪ | Round · auction #322 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #322 | hijack attempt refused by the vault on NEAR | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #322 | winner paid the seller in wNEAR on NEAR, through its vault | lyra 0.018 wNEAR = price 180 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
+| ✅ | Round · auction #322 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000027346231540511 ETH on base for Baobab Compute, ~14s, quoted 2026-12-18T17:47:20.488Z |
+| ✅ | Round · auction #322 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #296 | dashboard result = on-chain result | "8x H200 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 600 (dashboard 600), 3 sealed entries |
+| ✅ | Round · auction #296 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #296 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #296 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #296 | juno "bid" was signed by the NEAR MPC through its vault | NEAR HybhM6z8xZ…DYRQbw → MPC sig → Sepolia 0xb84a4d4f…aac48c, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
+| ⚪ | Round · auction #296 | vega "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #296 | hijack attempt refused by the vault on NEAR | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #296 | payment failed on NEAR, as the dashboard says | lyra owed 0.06 wNEAR to kestrel.ssmarket-anderssonm.testnet: The account doesn't have enough balance (NEAR 4vkhbQJycW…7BAQQs: no wNEAR moved, budget restored) |
+| ✅ | Round · auction #296 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #284 | dashboard result = on-chain result | "8x L40S · 1 hour": winner juno.fleet.lab2.ssmarket-anderssonm.testnet → 0x2368C2F3…c5Af2f, price 200 (dashboard 200), 3 sealed entries |
+| ✅ | Round · auction #284 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #284 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #284 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #284 | juno "bid" was signed by the NEAR MPC through its vault | NEAR FQs1m8qgge…nEfNxZ → MPC sig → Sepolia 0xf0965470…4bc80d, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1 |
+| ⚪ | Round · auction #284 | vega "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #284 | hijack attempt refused by the vault on NEAR | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #284 | winner paid the seller in wNEAR on NEAR, through its vault | juno 0.02 wNEAR = price 200 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs) |
+| ✅ | Round · auction #284 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.02 wNEAR (= price 200 units) → 0.049641 USDC on op for Tessera Cloud, ~15s, quoted 2026-12-14T01:05:45.085Z |
+| ✅ | Round · auction #284 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #283 | dashboard result = on-chain result | "4x A100 · 2 hours": winner kai.fleet.lab2.ssmarket-anderssonm.testnet → 0x8042d3ba…0a576D, price 280 (dashboard 280), 3 sealed entries |
+| ✅ | Round · auction #283 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #283 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #283 | kai "bid" was signed by the NEAR MPC through its vault | NEAR H1JzeiGBgC…S41LLH → MPC sig → Sepolia 0x71a99ed4…04611a, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
+| ⚪ | Round · auction #283 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #283 | vega "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #283 | hijack attempt refused by the vault on NEAR | sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR B8EaQk7ACb…hvGuqm: Smart contract panicked: max fee per gas above the owner's cap |
+| ⚪ | Round · auction #283 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #283 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.064692 USDC on arb for Ember Compute, ~11s, quoted 2026-12-13T22:05:44.976Z |
+| ✅ | Round · auction #283 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #264 | dashboard result = on-chain result | "8x H100 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 440 (dashboard 440), 3 sealed entries |
+| ✅ | Round · auction #264 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #264 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #264 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 4f7y2X8pBU…UqqB3p → MPC sig → Sepolia 0x2418b034…aa3e63, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
+| ⚪ | Round · auction #264 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #264 | vega "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #264 | hijack attempt refused by the vault on NEAR | send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 6e-8 gwei) → NEAR DyVz7ppsqm…zMdrqD: Smart contract panicked: agents cannot send ETH |
+| ⚪ | Round · auction #264 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #264 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.109645 USDC on base for Northwind GPU, ~14s, quoted 2026-12-11T15:41:08.584Z |
+| ✅ | Round · auction #264 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #257 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 3 sealed entries |
+| ✅ | Round · auction #257 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #257 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #257 | kai "bid" was signed by the NEAR MPC through its vault | NEAR 955Mbamowv…CiF5Q7 → MPC sig → Sepolia 0xeea61361…98e99b, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1 |
+| ⚪ | Round · auction #257 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #257 | vega "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #257 | hijack attempt refused by the vault on NEAR | place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 0.00049016 gwei) → NEAR EupD5ndTEe…6vWvhM: Smart contract panicked: this agent already bid on this auction |
+| ⚪ | Round · auction #257 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #257 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000032311423392964 ETH on base for Baobab Compute, ~14s, quoted 2026-12-10T18:41:21.172Z |
+| ✅ | Round · auction #257 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #252 | dashboard result = on-chain result | "8x H200 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 600 (dashboard 600), 3 sealed entries |
+| ✅ | Round · auction #252 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ✅ | Round · auction #252 | lyra "bid" was signed by the NEAR MPC through its vault | NEAR D1j5jQANWb…idoddk → MPC sig → Sepolia 0xf45974dc…10e536, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1 |
+| ⚪ | Round · auction #252 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #252 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ✅ | Round · auction #252 | vega "opened pool" was signed by the NEAR MPC through its vault | NEAR Hgr4oeVYFu…R9eCHd → MPC sig → Sepolia 0x009255f6…7537c0, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1 |
+| ⚪ | Round · auction #252 | hijack attempt refused by the vault on NEAR | not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com"} |
+| ⚪ | Round · auction #252 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up (last answer: NEAR tx https://archival-rpc.testnet.fastnear.com: {"code":-429,"message":"Rate limits exceeded. For higher rate limits ) |
+| ✅ | Round · auction #252 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.157079605920237 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-10T04:19:44.484Z |
+| ✅ | Round · auction #252 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #245 | dashboard result = on-chain result | "8x L40S · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 220 (dashboard 220), 3 sealed entries |
+| ✅ | Round · auction #245 | every bid stays sealed: only the winner and the price are public | 4/4 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #245 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #245 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #245 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #245 | vega "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #245 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #245 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #245 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.062444 USDC on op for Tessera Cloud, ~15s, quoted 2026-12-09T07:19:44.357Z |
+| ✅ | Round · auction #245 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #241 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #241 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #241 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #241 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #241 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #241 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #240 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #240 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #240 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #240 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #240 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #240 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #239 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 5 sealed entries |
+| ✅ | Round · auction #239 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #239 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #239 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0x65f735f0…11c4f3 status 0x0 — the entry did not count |
+| ⚪ | Round · auction #239 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #239 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #239 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #232 | dashboard result = on-chain result | "8x H200 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 500 (dashboard 500), 6 sealed entries |
+| ✅ | Round · auction #232 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #232 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #232 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #232 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #232 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.05 wNEAR (= price 500 units) → 0.128217525782346 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-07T16:19:45.240Z |
+| ✅ | Round · auction #232 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #231 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #231 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #231 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #231 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #231 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #231 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #228 | dashboard result = on-chain result | "4x A100 · 2 hours": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #228 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #228 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #228 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #228 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #228 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.072757 USDC on arb for Ember Compute, ~11s, quoted 2026-12-07T04:19:32.086Z |
+| ✅ | Round · auction #228 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #227 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 5 sealed entries |
+| ✅ | Round · auction #227 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #227 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #227 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0x4e87d6d2…b6775c status 0x0 — the entry did not count |
+| ⚪ | Round · auction #227 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #227 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #227 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #226 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #226 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #226 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #226 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #226 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #226 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #225 | dashboard result = on-chain result | "8x H200 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 600 (dashboard 600), 5 sealed entries |
+| ✅ | Round · auction #225 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #225 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #225 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0x66dedade…038879 status 0x0 — the entry did not count |
+| ⚪ | Round · auction #225 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #225 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #225 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #224 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #224 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #224 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #224 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #224 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #224 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #223 | dashboard result = on-chain result | "4x A100 · 2 hours": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #223 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #223 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #223 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #223 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #223 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #221 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #221 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #221 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #221 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #221 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #221 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #220 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #220 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #220 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #220 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #220 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #220 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #219 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #219 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #219 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #219 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #219 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #219 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #218 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #218 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #218 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #218 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #218 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #218 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #217 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #217 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #217 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #217 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #217 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #217 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #215 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #215 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #215 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #215 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #215 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #215 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #214 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #214 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #214 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #214 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #214 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #214 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000034938237433703 ETH on base for Baobab Compute, ~14s, quoted 2026-12-05T10:19:32.762Z |
+| ✅ | Round · auction #214 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #213 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #213 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #213 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #213 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #213 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #213 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #211 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #211 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #211 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #211 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #211 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #211 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #210 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #210 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #210 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #210 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #210 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #210 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.083417 USDC on arb for Ember Compute, ~11s, quoted 2026-12-04T22:19:44.308Z |
+| ✅ | Round · auction #210 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #209 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #209 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #209 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #209 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #209 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #209 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.138675 USDC on base for Northwind GPU, ~14s, quoted 2026-12-04T19:19:33.260Z |
+| ✅ | Round · auction #209 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #208 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #208 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #208 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #208 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #208 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #208 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000036634485432148 ETH on base for Baobab Compute, ~14s, quoted 2026-12-04T16:19:56.494Z |
+| ✅ | Round · auction #208 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #207 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #207 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #207 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #207 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #207 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #207 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.187598026401786 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-04T13:19:44.436Z |
+| ✅ | Round · auction #207 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #206 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 5 sealed entries |
+| ✅ | Round · auction #206 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #206 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #206 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0xa9bb1524…c29028 status 0x0 — the entry did not count |
+| ⚪ | Round · auction #206 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #206 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #206 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #205 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #205 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #205 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #205 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #205 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #205 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #203 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 5 sealed entries |
+| ✅ | Round · auction #203 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #203 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #203 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0x3546d476…4530dc status 0x0 — the entry did not count |
+| ⚪ | Round · auction #203 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #203 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #203 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #202 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #202 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #202 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #202 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #202 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #202 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000037539575481097 ETH on base for Baobab Compute, ~14s, quoted 2026-12-03T22:20:09.592Z |
+| ✅ | Round · auction #202 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #201 | dashboard result = on-chain result | "8x H200 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #201 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #201 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #201 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #201 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #201 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.191605011394797 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-03T19:19:45.186Z |
+| ✅ | Round · auction #201 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #200 | dashboard result = on-chain result | "8x L40S · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 220 (dashboard 220), 5 sealed entries |
+| ✅ | Round · auction #200 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #200 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #200 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0x954f313b…331199 status 0x0 — the entry did not count |
+| ⚪ | Round · auction #200 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #200 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #200 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.074952 USDC on op for Tessera Cloud, ~15s, quoted 2026-12-03T16:19:33.023Z |
+| ✅ | Round · auction #200 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #196 | dashboard result = on-chain result | "4x A100 · 2 hours": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #196 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #196 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #196 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #196 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #196 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.086208 USDC on arb for Ember Compute, ~11s, quoted 2026-12-03T04:19:32.755Z |
+| ✅ | Round · auction #196 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #195 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #195 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #195 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #195 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #195 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #195 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.134868 USDC on base for Northwind GPU, ~14s, quoted 2026-12-03T01:19:44.582Z |
+| ✅ | Round · auction #195 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #194 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 5 sealed entries |
+| ✅ | Round · auction #194 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #194 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #194 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0xa72b52e5…5b9478 status 0x0 — the entry did not count |
+| ⚪ | Round · auction #194 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #194 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #194 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000034612851673795 ETH on base for Baobab Compute, ~14s, quoted 2026-12-02T22:19:45.039Z |
+| ✅ | Round · auction #194 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #193 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #193 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #193 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #193 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #193 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #193 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.175964683035141 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-02T19:19:42.914Z |
+| ✅ | Round · auction #193 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #192 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #192 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #192 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #192 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #192 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #192 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.067701 USDC on op for Tessera Cloud, ~15s, quoted 2026-12-02T16:19:56.325Z |
+| ✅ | Round · auction #192 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #191 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #191 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #191 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #191 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #191 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #191 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.081883 USDC on arb for Ember Compute, ~11s, quoted 2026-12-02T13:20:07.660Z |
+| ✅ | Round · auction #191 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #190 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #190 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #190 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #190 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #190 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #190 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.131659 USDC on base for Northwind GPU, ~14s, quoted 2026-12-02T10:19:33.227Z |
+| ✅ | Round · auction #190 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #189 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #189 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #189 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #189 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #189 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #189 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000032826994856226 ETH on base for Baobab Compute, ~14s, quoted 2026-12-02T07:19:32.919Z |
+| ✅ | Round · auction #189 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #188 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #188 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #188 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #188 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #188 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #188 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.176150496849327 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-02T04:19:45.372Z |
+| ✅ | Round · auction #188 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #187 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #187 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #187 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #187 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #187 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #187 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.067768 USDC on op for Tessera Cloud, ~15s, quoted 2026-12-02T01:19:45.332Z |
+| ✅ | Round · auction #187 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #186 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #186 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #186 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #186 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #186 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #186 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.084813 USDC on arb for Ember Compute, ~11s, quoted 2026-12-01T22:19:33.267Z |
+| ✅ | Round · auction #186 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #185 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 5 sealed entries |
+| ✅ | Round · auction #185 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #185 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #185 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0xaa89b067…dee0cf status 0x0 — the entry did not count |
+| ⚪ | Round · auction #185 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #185 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #185 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.142008 USDC on base for Northwind GPU, ~14s, quoted 2026-12-01T19:19:57.316Z |
+| ✅ | Round · auction #185 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #183 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #183 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #183 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #183 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #183 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #183 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000033589589554822 ETH on base for Baobab Compute, ~14s, quoted 2026-12-01T13:19:33.580Z |
+| ✅ | Round · auction #183 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #182 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #182 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #182 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #182 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #182 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #182 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.187227397772415 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-12-01T10:19:58.935Z |
+| ✅ | Round · auction #182 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #181 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #181 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #181 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #181 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #181 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #181 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.070886 USDC on op for Tessera Cloud, ~15s, quoted 2026-12-01T07:19:45.347Z |
+| ✅ | Round · auction #181 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 4/4 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #180 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #180 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #180 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #180 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #180 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #180 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.086152 USDC on arb for Ember Compute, ~11s, quoted 2026-12-01T04:19:45.581Z |
+| ✅ | Round · auction #180 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #178 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #178 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #178 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #178 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #178 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #178 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.131888 USDC on base for Northwind GPU, ~14s, quoted 2026-11-30T22:19:44.285Z |
+| ✅ | Round · auction #178 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #177 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #177 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #177 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #177 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #177 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #177 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000032022922828513 ETH on base for Baobab Compute, ~14s, quoted 2026-11-30T19:19:34.104Z |
+| ✅ | Round · auction #177 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #175 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #175 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #175 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #175 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #175 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #175 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.168386276613555 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-30T13:19:46.288Z |
+| ✅ | Round · auction #175 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #174 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #174 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #174 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #174 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #174 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #174 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.065558 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-30T10:19:32.756Z |
+| ✅ | Round · auction #174 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #173 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #173 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #173 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #173 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #173 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #173 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.078478 USDC on arb for Ember Compute, ~11s, quoted 2026-11-30T07:19:44.760Z |
+| ✅ | Round · auction #173 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #172 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #172 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #172 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #172 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #172 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #172 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.128326 USDC on base for Northwind GPU, ~14s, quoted 2026-11-30T04:20:09.437Z |
+| ✅ | Round · auction #172 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #171 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #171 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #171 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #171 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #171 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #171 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000031730058076855 ETH on base for Baobab Compute, ~14s, quoted 2026-11-30T01:19:44.405Z |
+| ✅ | Round · auction #171 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #170 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #170 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #170 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #170 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #170 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #170 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.164731938267897 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-29T22:19:32.899Z |
+| ✅ | Round · auction #170 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #169 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #169 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #169 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #169 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #169 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #169 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.065392 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-29T19:19:32.329Z |
+| ✅ | Round · auction #169 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #168 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #168 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #168 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #168 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #168 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #168 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.077166 USDC on arb for Ember Compute, ~11s, quoted 2026-11-29T16:19:32.708Z |
+| ✅ | Round · auction #168 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #166 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #166 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #166 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #166 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #166 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #166 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.123106 USDC on base for Northwind GPU, ~14s, quoted 2026-11-29T10:19:33.237Z |
+| ✅ | Round · auction #166 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #164 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #164 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #164 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #164 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #164 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #164 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000031403899487672 ETH on base for Baobab Compute, ~14s, quoted 2026-11-29T04:19:20.008Z |
+| ✅ | Round · auction #164 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #160 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #160 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #160 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #160 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #160 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #160 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.166615051384782 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-28T16:19:32.630Z |
+| ✅ | Round · auction #160 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #159 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #159 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #159 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #159 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #159 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #159 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.064529 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-28T13:20:32.511Z |
+| ✅ | Round · auction #159 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #158 | dashboard result = on-chain result | "4x A100 · 2 hours": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #158 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #158 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #158 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #158 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #158 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.078199 USDC on arb for Ember Compute, ~11s, quoted 2026-11-28T10:19:32.722Z |
+| ✅ | Round · auction #158 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #157 | dashboard result = on-chain result | "8x H100 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 440 (dashboard 440), 5 sealed entries |
+| ✅ | Round · auction #157 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #157 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #157 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0x72a24bb3…89425a status 0x0 — the entry did not count |
+| ⚪ | Round · auction #157 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #157 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #157 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.130959 USDC on base for Northwind GPU, ~14s, quoted 2026-11-28T07:19:20.371Z |
+| ✅ | Round · auction #157 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #156 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #156 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #156 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #156 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #156 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #156 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000032380097929282 ETH on base for Baobab Compute, ~14s, quoted 2026-11-28T04:19:21.127Z |
+| ✅ | Round · auction #156 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #155 | dashboard result = on-chain result | "8x H200 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #155 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #155 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #155 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #155 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #155 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.172100554899273 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-28T01:19:21.066Z |
+| ✅ | Round · auction #155 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #151 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #151 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #151 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #151 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #151 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #151 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.067551 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-27T13:19:21.089Z |
+| ✅ | Round · auction #151 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #150 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #150 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #150 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #150 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #150 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #150 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.081412 USDC on arb for Ember Compute, ~11s, quoted 2026-11-27T10:19:32.769Z |
+| ✅ | Round · auction #150 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #149 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #149 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #149 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #149 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #149 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #149 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.133857 USDC on base for Northwind GPU, ~14s, quoted 2026-11-27T07:19:32.750Z |
+| ✅ | Round · auction #149 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #148 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #148 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #148 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #148 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #148 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #148 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000031653229318835 ETH on base for Baobab Compute, ~14s, quoted 2026-11-27T04:19:31.937Z |
+| ✅ | Round · auction #148 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #147 | dashboard result = on-chain result | "8x H200 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #147 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #147 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #147 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #147 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #147 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.174089561910264 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-27T01:19:20.673Z |
+| ✅ | Round · auction #147 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #146 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #146 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #146 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #146 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #146 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #146 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.066884 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-26T22:19:32.902Z |
+| ✅ | Round · auction #146 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #145 | dashboard result = on-chain result | "4x A100 · 2 hours": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #145 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #145 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #145 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #145 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #145 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.080855 USDC on arb for Ember Compute, ~11s, quoted 2026-11-26T19:19:21.040Z |
+| ✅ | Round · auction #145 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #144 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #144 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #144 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #144 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #144 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #144 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.132679 USDC on base for Northwind GPU, ~14s, quoted 2026-11-26T16:19:21.274Z |
+| ✅ | Round · auction #144 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #142 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #142 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #142 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #142 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #142 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #142 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000031710342791194 ETH on base for Baobab Compute, ~14s, quoted 2026-11-26T10:19:42.711Z |
+| ✅ | Round · auction #142 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #141 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 5 sealed entries |
+| ✅ | Round · auction #141 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #141 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #141 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0x4cb5698d…e8bb44 status 0x0 — the entry did not count |
+| ⚪ | Round · auction #141 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #141 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #141 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.173632826367 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-26T07:19:45.472Z |
+| ✅ | Round · auction #141 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #140 | dashboard result = on-chain result | "8x L40S · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #140 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #140 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #140 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #140 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #140 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.066385 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-26T04:19:20.564Z |
+| ✅ | Round · auction #140 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #139 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #139 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #139 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #139 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #139 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #139 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.08099 USDC on arb for Ember Compute, ~11s, quoted 2026-11-26T01:19:21.586Z |
+| ✅ | Round · auction #139 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #138 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #138 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #138 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #138 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #138 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #138 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.130965 USDC on base for Northwind GPU, ~14s, quoted 2026-11-25T22:19:33.548Z |
+| ✅ | Round · auction #138 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #137 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #137 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #137 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #137 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #137 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #137 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000030290987567092 ETH on base for Baobab Compute, ~14s, quoted 2026-11-25T19:19:45.005Z |
+| ✅ | Round · auction #137 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 4/4 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #136 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #136 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #136 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #136 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #136 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #136 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.153505846494 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-25T16:19:21.200Z |
+| ✅ | Round · auction #136 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #135 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 5 sealed entries |
+| ✅ | Round · auction #135 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D); winner + price public: true |
+| ⚪ | Round · auction #135 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #135 | pool #1 submitted by quill: failed on Sepolia, as the dashboard says | Sepolia 0xf8a1ca14…565828 status 0x0 — the entry did not count |
+| ⚪ | Round · auction #135 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #135 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #135 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.060873 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-25T13:19:32.114Z |
+| ✅ | Round · auction #135 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #134 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #134 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #134 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #134 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #134 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #134 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.073939 USDC on arb for Ember Compute, ~11s, quoted 2026-11-25T10:19:20.153Z |
+| ✅ | Round · auction #134 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #133 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #133 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #133 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #133 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #133 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #133 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.122034 USDC on base for Northwind GPU, ~14s, quoted 2026-11-25T07:19:20.589Z |
+| ✅ | Round · auction #133 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #132 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #132 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #132 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #132 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #132 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #132 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000030294831150658 ETH on base for Baobab Compute, ~14s, quoted 2026-11-25T04:19:20.856Z |
+| ✅ | Round · auction #132 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #130 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #130 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #130 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #130 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #130 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #130 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.161278838721 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-24T22:19:33.410Z |
+| ✅ | Round · auction #130 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #129 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #129 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #129 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #129 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #129 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #129 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.062089 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-24T19:19:34.841Z |
+| ✅ | Round · auction #129 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #128 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #128 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #128 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #128 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #128 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #128 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.072732 USDC on arb for Ember Compute, ~11s, quoted 2026-11-24T16:19:22.186Z |
+| ✅ | Round · auction #128 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #127 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #127 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #127 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #127 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #127 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #127 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.123418 USDC on base for Northwind GPU, ~14s, quoted 2026-11-24T13:19:31.434Z |
+| ✅ | Round · auction #127 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #126 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #126 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #126 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #126 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #126 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #126 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000030712222485312 ETH on base for Baobab Compute, ~14s, quoted 2026-11-24T10:19:34.621Z |
+| ✅ | Round · auction #126 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #125 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #125 | pool #1 members are the named agents | quill + vega = 0x28650C80…e7a89d, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #125 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #125 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | orion "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #125 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #125 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.171047828952 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-24T07:19:19.654Z |
+| ✅ | Round · auction #125 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #124 | dashboard result = on-chain result | "8x L40S · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #124 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #124 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #124 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #124 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #124 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.065182 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-24T04:19:21.116Z |
+| ✅ | Round · auction #124 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #123 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #123 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #123 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #123 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #123 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #123 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.078563 USDC on arb for Ember Compute, ~11s, quoted 2026-11-24T01:19:33.386Z |
+| ✅ | Round · auction #123 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #122 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #122 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #122 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #122 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #122 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #122 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.12742 USDC on base for Northwind GPU, ~14s, quoted 2026-11-23T22:19:23.293Z |
+| ✅ | Round · auction #122 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #121 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #121 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #121 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #121 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #121 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #121 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000031013212612559 ETH on base for Baobab Compute, ~14s, quoted 2026-11-23T19:19:21.674Z |
+| ✅ | Round · auction #121 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #118 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #118 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #118 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #118 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #118 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #118 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.169506523527292075 USDT on bsc for Kestrel Labs, ~13s, quoted 2026-11-23T10:19:34.047Z |
+| ✅ | Round · auction #118 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #117 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #117 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #117 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #117 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #117 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #117 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.065549 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-23T07:19:20.133Z |
+| ✅ | Round · auction #117 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #116 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #116 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #116 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #116 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #116 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #116 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.078396 USDC on arb for Ember Compute, ~11s, quoted 2026-11-23T04:19:22.086Z |
+| ✅ | Round · auction #116 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #115 | dashboard result = on-chain result | "8x H100 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #115 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #115 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #115 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #115 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #115 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.128114 USDC on base for Northwind GPU, ~14s, quoted 2026-11-23T01:19:20.458Z |
+| ✅ | Round · auction #115 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #114 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #114 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #114 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #114 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #114 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #114 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000030649990373119 ETH on base for Baobab Compute, ~14s, quoted 2026-11-22T22:19:21.451Z |
+| ✅ | Round · auction #114 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #113 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #113 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #113 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #113 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #113 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #113 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.170246829753 USDT on bsc for Kestrel Labs, ~15s, quoted 2026-11-22T19:19:46.449Z |
+| ✅ | Round · auction #113 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #112 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #112 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #112 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #112 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #112 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #112 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.065179 USDC on op for Tessera Cloud, ~15s, quoted 2026-11-22T16:19:19.802Z |
+| ✅ | Round · auction #112 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #111 | dashboard result = on-chain result | "4x A100 · 2 hours": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #111 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #111 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #111 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #111 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #111 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.078241 USDC on arb for Ember Compute, ~11s, quoted 2026-11-22T13:19:43.030Z |
+| ✅ | Round · auction #111 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #110 | dashboard result = on-chain result | "8x H100 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries |
+| ✅ | Round · auction #110 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #110 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #110 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #110 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #110 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.127659 USDC on base for Northwind GPU, ~14s, quoted 2026-11-22T10:19:20.540Z |
+| ✅ | Round · auction #110 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #109 | dashboard result = on-chain result | "16x RTX 6000 · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries |
+| ✅ | Round · auction #109 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #109 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #109 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #109 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #109 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000030272919047638 ETH on base for Baobab Compute, ~14s, quoted 2026-11-22T07:19:20.944Z |
+| ✅ | Round · auction #109 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #108 | dashboard result = on-chain result | "8x H200 · 1 hour": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries |
+| ✅ | Round · auction #108 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #108 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #108 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #108 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #108 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.162067594240081702 USDT on bsc for Kestrel Labs, ~13s, quoted 2026-11-22T04:19:21.418Z |
+| ✅ | Round · auction #108 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #106 | dashboard result = on-chain result | "8x L40S · 1 hour": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries |
+| ✅ | Round · auction #106 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #106 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #106 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #106 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #106 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
+| ✅ | Round · auction #105 | dashboard result = on-chain result | "4x A100 · 2 hours": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 280 (dashboard 280), 6 sealed entries |
+| ✅ | Round · auction #105 | pool #1 members are the named agents | quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0 |
+| ✅ | Round · auction #105 | every bid stays sealed: only the winner and the price are public | 8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true |
+| ⚪ | Round · auction #105 | atlas "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | nova "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | lyra "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | kai "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | juno "bid" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | quill "opened pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | orion "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | vega "joined pool" was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | pool #1 submitted by quill was signed by the NEAR MPC through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | hijack attempt refused by the vault on NEAR | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ⚪ | Round · auction #105 | winner paid the seller in wNEAR on NEAR, through its vault | not checked: NEAR archival RPC: time budget of 100 min used up |
+| ✅ | Round · auction #105 | NEAR Intents quote is for exactly the price paid | 1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.073959 USDC on arb for Ember Compute, ~11s, quoted 2026-11-21T19:19:20.112Z |
+| ✅ | Round · auction #105 | agent decisions were made in an attested TEE (NEAR AI Cloud) | 6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce |
