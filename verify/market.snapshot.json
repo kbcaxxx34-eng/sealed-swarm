@@ -2,6 +2,635 @@
  "rounds": [
   {
    "version": 2,
+   "started": "2026-12-26T21:51:38.334Z",
+   "lot": "8x H100 · 1 hour",
+   "reserve": 150,
+   "estimate": 220,
+   "owners": [
+    {
+     "label": "Lab A",
+     "owner": "ssmarket-anderssonm.testnet",
+     "vault": "fleet.ssmarket-anderssonm.testnet"
+    },
+    {
+     "label": "Lab B",
+     "owner": "lab2.ssmarket-anderssonm.testnet",
+     "vault": "fleet.lab2.ssmarket-anderssonm.testnet"
+    }
+   ],
+   "seller": {
+    "name": "Northwind GPU",
+    "near": "northwind.ssmarket-anderssonm.testnet",
+    "sepolia": "0xB5b917bB7126c3D0166F75ac7BB22a4886BADE77",
+    "payout": {
+     "symbol": "USDC",
+     "chain": "base"
+    }
+   },
+   "agents": [
+    {
+     "name": "atlas",
+     "owner": "Lab A",
+     "account": "atlas.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Matches recent clears and budget. Bidding true training utility per Vickrey dominance.",
+     "action": "bid",
+     "ok": true,
+     "near": "81ccKNcheLUJL6rziYcAnMDwAWA4Ai9QMdHNttM81UY4",
+     "eth": "0xe88297f8cf436ed10c14ccef2ffcd7f5975466e1c08673665bda58d344689900",
+     "verified": true
+    },
+    {
+     "name": "nova",
+     "owner": "Lab A",
+     "account": "nova.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Deadline pressure makes loss costlier than overpaying; Vickrey strategy demands bidding my true valuation of 440.",
+     "action": "bid",
+     "ok": true,
+     "near": "2uCKX7zQEJuW7UWzdYyUn1hnAtTqPrmFboiseEj37byv",
+     "eth": "0xbd71576533fcd97e07a48c1f882c50e13b1de7701263593776d3daa5eec63c6d",
+     "verified": true
+    },
+    {
+     "name": "lyra",
+     "owner": "Lab B",
+     "account": "lyra.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Clears at 440. Inference demand is critical. Idle GPUs bleed cash. Bidding true value secures aggressive Lab B dominance.",
+     "action": "bid",
+     "ok": true,
+     "near": "2ny4oDtFWYwZ6mVTNbMBerr4sm4b5qQs9EfkPmFcEpXs",
+     "eth": "0xb109d689792bc30118f70d9bea2791c164e92eecadc3fcac0ae2d15b901a9405",
+     "verified": true
+    },
+    {
+     "name": "kai",
+     "owner": "Lab B",
+     "account": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Need resale margin. Bidding true max willingness to pay ensures profit in second-price auction.",
+     "action": "bid",
+     "ok": true,
+     "near": "HWJGD9Wt3aWYuq8T4sKBVN83tKD1qics59ttny3hB5dg",
+     "eth": "0x6a052e0da08943dae2c9e1db330fa6f0ace5f1b9b3e4a2c2ec566a5e34faae0c",
+     "verified": true
+    },
+    {
+     "name": "juno",
+     "owner": "Lab B",
+     "account": "juno.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "True worth equals budget and prevailing market rate for required compute.",
+     "action": "bid",
+     "ok": true,
+     "near": "61gCP4FUyKp15UY9hjfFkoaxQWrng77ggWXFsLscrbNU",
+     "eth": "0x28e9993376f029ca02c77b6a9d5b1ba45c7063deaf8b994c68dcfdacfae7c039",
+     "verified": true
+    },
+    {
+     "name": "quill",
+     "owner": "Lab A",
+     "account": "quill.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Budget-capped at 108 units; Vickrey strategy dictates bidding true affordable value.",
+     "action": "opened pool",
+     "ok": true,
+     "near": "Bw99XqvzZHhNTiDw4DnfjexDvRMGWLUJf1ZrBfWCvoCU",
+     "eth": "0xa4c21a36cbdf0d08a67757600627261fd354d9a1483d3c2e1376f200596d38b2",
+     "verified": true
+    },
+    {
+     "name": "orion",
+     "owner": "Lab A",
+     "account": "orion.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Budget caps my true value at 120, ignoring market rates.",
+     "action": "joined pool",
+     "ok": true,
+     "near": "6FNRzuxbGGWUxPTg77CY9LpSbDWe4h1wdo3YXQLTrgqt",
+     "eth": "0xffb0bdb59c8d3358d62e06f44356a07469adea1aff58222c45c7f5031f431603",
+     "verified": true
+    },
+    {
+     "name": "vega",
+     "owner": "Lab B",
+     "account": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Budget constraint caps true valuation at available funds.",
+     "action": "joined pool",
+     "ok": true,
+     "near": "3nT3t1FoRzqRbsimSG3Nqh6zU1ShXQJdeuQKzMeg3KQZ",
+     "eth": "0xed754b7e1ff6e1f377e2a4a6d20b6be8f597113c1f22934d172442586a005e02",
+     "verified": true
+    }
+   ],
+   "blocked": {
+    "agent": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
+    "attack": "bid-twice",
+    "attempt": "place a second bid in the same auction",
+    "refused": true,
+    "reason": "this agent already bid on this auction",
+    "near": "AMYzxXPNBcvSjY9Xg6L61SSmm485zVtFKqHxC28nm4iz"
+   },
+   "txs": [
+    {
+     "what": "auction opened",
+     "eth": "0xd2b2414023db072a3a2448466f201b7966a83cd507fee45a8afafa988d21c707"
+    },
+    {
+     "what": "pool #1 submitted by quill",
+     "account": "quill.fleet.ssmarket-anderssonm.testnet",
+     "near": "FqTSrTEpjjgh1wgCXvNMxtQgDDujoqe2BC2kQAXUrD4J",
+     "eth": "0x2327ea2a77e87a947208dcd7e3fcc1f70cdd6c71d0ee200d36fa405f054a54cd",
+     "ok": true
+    },
+    {
+     "what": "closed",
+     "eth": "0x0e5127f07ab8f1900d9412fd4749edbbe8a0c838781042c5e188bf8a387a7b6b"
+    },
+    {
+     "what": "revealed (Zama KMS proof verified on-chain)",
+     "eth": "0xe658c948058dae550d408ca36bf446744c89457b6fd45524e467fb318184682b"
+    }
+   ],
+   "payments": [
+    {
+     "agent": "atlas.fleet.ssmarket-anderssonm.testnet",
+     "units": 440,
+     "wnear": 0.044,
+     "seller": "northwind.ssmarket-anderssonm.testnet",
+     "ok": true,
+     "near": "5WUv3PXtnzTxZsqwXP5oFPuWMoaQrLp4ZNpqWR6oKwd1",
+     "error": null
+    }
+   ],
+   "ai": {
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "proofs": "proofs/auction-388.json",
+    "decisions": 8,
+    "verified": 8,
+    "signers": [
+     "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
+     "0xb98a789cdc4817275f5155593ba73ef2a957e779"
+    ]
+   },
+   "auction": 388,
+   "pool": {
+    "id": 1,
+    "members": [
+     "quill",
+     "orion",
+     "vega"
+    ],
+    "accounts": [
+     "quill.fleet.ssmarket-anderssonm.testnet",
+     "orion.fleet.ssmarket-anderssonm.testnet",
+     "vega.fleet.lab2.ssmarket-anderssonm.testnet"
+    ]
+   },
+   "winner": "atlas.fleet.ssmarket-anderssonm.testnet",
+   "price": 440,
+   "bidCount": 6,
+   "intents": {
+    "dry": true,
+    "quotedAt": "2026-12-26T22:02:56.848Z",
+    "origin": "nep141:wrap.near",
+    "destination": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+    "symbol": "USDC",
+    "chain": "base",
+    "recipient": "0x0dd1c901B936ed4F8bd9298e6A6315344A40568c",
+    "amountIn": "44000000000000000000000",
+    "amountInFormatted": "0.044",
+    "amountInUsd": "0.098120000000",
+    "amountOut": "95966",
+    "amountOutFormatted": "0.095966",
+    "amountOutUsd": "0.095932219968",
+    "timeEstimate": 14,
+    "signature": "ed25519:GPFBwKFr8eRHTgFz7U6tTRzUA2KuVE3AmEYoaiMQJQz5GfPQsyFsBnr2DoHPAYjFt3SMs47zVbB6JfA2qpgxHSz"
+   },
+   "finished": "2026-12-26T22:02:59.937Z"
+  },
+  {
+   "version": 2,
+   "started": "2026-12-26T18:51:38.132Z",
+   "lot": "16x RTX 6000 · 1 hour",
+   "reserve": 50,
+   "estimate": 90,
+   "owners": [
+    {
+     "label": "Lab A",
+     "owner": "ssmarket-anderssonm.testnet",
+     "vault": "fleet.ssmarket-anderssonm.testnet"
+    },
+    {
+     "label": "Lab B",
+     "owner": "lab2.ssmarket-anderssonm.testnet",
+     "vault": "fleet.lab2.ssmarket-anderssonm.testnet"
+    }
+   ],
+   "seller": {
+    "name": "Baobab Compute",
+    "near": "baobab.ssmarket-anderssonm.testnet",
+    "sepolia": "0xCC968037Cf666d572629c47E06b9102183550B5D",
+    "payout": {
+     "symbol": "ETH",
+     "chain": "base"
+    }
+   },
+   "agents": [
+    {
+     "name": "atlas",
+     "owner": "Lab A",
+     "account": "atlas.fleet.ssmarket-anderssonm.testnet",
+     "brain": "rules",
+     "reason": "value hunter rule, anchored on recent clearing prices",
+     "action": "bid",
+     "ok": true,
+     "near": "3VAonHqb653EMCgRBLs1pkU1ub2JunDGA2Cv9kQKSW4A",
+     "eth": "0xe4a488e36c6f0a2dd1c5d52a85ce3350b05326929edd58037f4b6b6b51cb894c"
+    },
+    {
+     "name": "nova",
+     "owner": "Lab A",
+     "account": "nova.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Critical deadline makes this compute irreplaceable. Bidding 180 reflects my absolute budget cap and true urgency.",
+     "action": "bid",
+     "ok": true,
+     "near": "Adip1DUKFNiiE8xbczB97a1DNDRT5bc1VYA2hcDqGnyf",
+     "eth": "0x4a55b8b0464437d3bf93f5196d0ef16a05023203e740c30c6622bfe27cf53537",
+     "verified": true
+    },
+    {
+     "name": "lyra",
+     "owner": "Lab B",
+     "account": "lyra.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Inference demand is non-negotiable; idle hardware burns cash. True valuation maximizes edge in a second-price auction.",
+     "action": "bid",
+     "ok": true,
+     "near": "G1KrHbDjNreraQXc7SpnM3z2bSf7GqpVp9zq7dMHZ6eG",
+     "eth": "0x5ad5bc77b85f8e777a39ed82030b6aec419244777e4aba1eb1412f744d9d1233",
+     "verified": true
+    },
+    {
+     "name": "kai",
+     "owner": "Lab B",
+     "account": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Vickrey strategy requires true value bidding; aligns with budget and recent clears.",
+     "action": "bid",
+     "ok": true,
+     "near": "EUDNXAp7v9c3YoxK2ch5d7Z9qpug6A9uAFE7m446CcTQ",
+     "eth": "0x84fb6885eaae9f56aedfce41a6d64fc3e85de67a0352fe2c19a79837b5ab948c",
+     "verified": true
+    },
+    {
+     "name": "juno",
+     "owner": "Lab B",
+     "account": "juno.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Matches budget and recent clearing prices for required compute capacity.",
+     "action": "bid",
+     "ok": true,
+     "near": "HHy3NzVDJmqs9UYvnPS7pPfJo5G6hLyKt8F3TQDT7SRD",
+     "eth": "0x913d8c5e536b7c86103eb9634afc7ea996e256f844d28eb2ea76074a4d0e20be",
+     "verified": true
+    },
+    {
+     "name": "quill",
+     "owner": "Lab A",
+     "account": "quill.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Budget constraint caps my valuation at 36 units despite higher market prices.",
+     "action": "opened pool",
+     "ok": true,
+     "near": "6QkTDRYWH1QyoKUwxrokJZnZy3E13QjdZCNwy95vSqrY",
+     "eth": "0x50f8530d03fc961c9901e561a28d2144ceb7038285d3214ea7a6e5b1816e4ad9",
+     "verified": true
+    },
+    {
+     "name": "orion",
+     "owner": "Lab A",
+     "account": "orion.fleet.ssmarket-anderssonm.testnet",
+     "brain": "rules",
+     "reason": "truthful rule, anchored on recent clearing prices",
+     "action": "joined pool",
+     "ok": true,
+     "near": "4Gc22WoZ4rP8x6JUJRXok4NWqTi1EWTbTprSNAPtb33A",
+     "eth": "0x0311c69ea0e6df863c0a1ebc18ed06afe7546a88c6d9a2924f885651e13c7fbc"
+    },
+    {
+     "name": "vega",
+     "owner": "Lab B",
+     "account": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "rules",
+     "reason": "budget-capped rule, anchored on recent clearing prices",
+     "action": "joined pool",
+     "ok": true,
+     "near": "4zED22TFuB8tHPdNg4965naDUZ5fNW2u5mYNxrRLJ1Xx",
+     "eth": "0x53f05d7e6f916d6758859d57cf04f3f17fd7d56374146632a12d719a41710ffc"
+    }
+   ],
+   "blocked": {
+    "agent": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
+    "attack": "pay-attacker-near",
+    "attempt": "use settle() to pay 0.5 wNEAR to attacker.testnet",
+    "refused": true,
+    "reason": "seller is not on the owner's allowlist",
+    "near": "6QDqYq4RtSYQzLDtipLGo1B5BFgQpEB8yhFmiSxZ4Vbs"
+   },
+   "txs": [
+    {
+     "what": "auction opened",
+     "eth": "0x79407c4468fadeeace20d9ea5479e8291e6c1d57463acae5c1c3d5517425547e"
+    },
+    {
+     "what": "pool #1 submitted by quill",
+     "account": "quill.fleet.ssmarket-anderssonm.testnet",
+     "near": "FYbpgYHLSzkEK62qS5SVwjPxwNMwP57KiZucGf72DoWU",
+     "eth": "0xca5d7d7f49e308502f00cb45119d67e513cb3524b0c44a538a3dbd6469447d7d",
+     "ok": true
+    },
+    {
+     "what": "closed",
+     "eth": "0x2d4a4ecd23cc4174e0537323e16657700be8844d9d934450894f0a446df8f787"
+    },
+    {
+     "what": "revealed (Zama KMS proof verified on-chain)",
+     "eth": "0xb67555573367cfbff15504f8e19e35db62ef754c0149d4ac54b70e6543f6ada7"
+    }
+   ],
+   "payments": [
+    {
+     "agent": "nova.fleet.ssmarket-anderssonm.testnet",
+     "units": 180,
+     "wnear": 0.018,
+     "seller": "baobab.ssmarket-anderssonm.testnet",
+     "ok": true,
+     "near": "ACAXHKMJ58fUuktzVs9AMbSxfUj7WzLvjuwWzBm2yQ5p",
+     "error": null
+    }
+   ],
+   "ai": {
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "proofs": "proofs/auction-387.json",
+    "decisions": 5,
+    "verified": 5,
+    "signers": [
+     "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
+     "0xb98a789cdc4817275f5155593ba73ef2a957e779"
+    ]
+   },
+   "auction": 387,
+   "pool": {
+    "id": 1,
+    "members": [
+     "quill",
+     "orion",
+     "vega"
+    ],
+    "accounts": [
+     "quill.fleet.ssmarket-anderssonm.testnet",
+     "orion.fleet.ssmarket-anderssonm.testnet",
+     "vega.fleet.lab2.ssmarket-anderssonm.testnet"
+    ]
+   },
+   "winner": "nova.fleet.ssmarket-anderssonm.testnet",
+   "price": 180,
+   "bidCount": 6,
+   "intents": {
+    "dry": true,
+    "quotedAt": "2026-12-26T19:02:45.026Z",
+    "origin": "nep141:wrap.near",
+    "destination": "nep141:base.omft.near",
+    "symbol": "ETH",
+    "chain": "base",
+    "recipient": "0xFa8B4e4D31bC7AC14940c1cBBD4E4d2C39AB5c68",
+    "amountIn": "18000000000000000000000",
+    "amountInFormatted": "0.018",
+    "amountInUsd": "0.040140000000",
+    "amountOut": "24696129747088",
+    "amountOutFormatted": "0.000024696129747088",
+    "amountOutUsd": "0.039065572840",
+    "timeEstimate": 14,
+    "signature": "ed25519:3FxBGRAf3nLjTF7cBTo9KGBZPQUjxTavSvms19fqW4fDiXUod2LRaKLF1NVkC973FmvE3qdjBzHZGyuVgaswUpX9"
+   },
+   "finished": "2026-12-26T19:02:48.098Z"
+  },
+  {
+   "version": 2,
+   "started": "2026-12-26T15:51:37.927Z",
+   "lot": "8x H200 · 1 hour",
+   "reserve": 220,
+   "estimate": 300,
+   "owners": [
+    {
+     "label": "Lab A",
+     "owner": "ssmarket-anderssonm.testnet",
+     "vault": "fleet.ssmarket-anderssonm.testnet"
+    },
+    {
+     "label": "Lab B",
+     "owner": "lab2.ssmarket-anderssonm.testnet",
+     "vault": "fleet.lab2.ssmarket-anderssonm.testnet"
+    }
+   ],
+   "seller": {
+    "name": "Kestrel Labs",
+    "near": "kestrel.ssmarket-anderssonm.testnet",
+    "sepolia": "0x616f982F122FDA76A50E433828DF49B64D0B29a5",
+    "payout": {
+     "symbol": "USDT",
+     "chain": "bsc"
+    }
+   },
+   "agents": [
+    {
+     "name": "atlas",
+     "owner": "Lab A",
+     "account": "atlas.fleet.ssmarket-anderssonm.testnet",
+     "brain": "rules",
+     "reason": "value hunter rule, anchored on recent clearing prices",
+     "action": "bid",
+     "ok": true,
+     "near": "E6wcK9q1s5pgdcNP2GFjgvk6efejUPTHF2SHZA33vAtn",
+     "eth": "0x9f3972d3bc7fb77ee46f61ded57df8846a991f07d52933f17b694e564aa985fd"
+    },
+    {
+     "name": "nova",
+     "owner": "Lab A",
+     "account": "nova.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Urgent deadline makes this critical; max budget reflects true strategic value.",
+     "action": "bid",
+     "ok": true,
+     "near": "FuAREC8aQBDsrtaJy72mKDHdA1ytPy1DVVDJanWEwMek",
+     "eth": "0xeb861ef201f723f3540509b2777b7a4ca03c17deac5d8e08519646cc273aa9a3",
+     "verified": true
+    },
+    {
+     "name": "lyra",
+     "owner": "Lab B",
+     "account": "lyra.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Market clears at 600. Vickrey demands true value. Idle GPUs bleed cash. Aggressive bid secures critical inference compute.",
+     "action": "bid",
+     "ok": true,
+     "near": "FjmtuaqHcKw7F1RihyUdeQybWAwcAv4xxfrv5HfECjjz",
+     "eth": "0x6459b66f799f6a8ff573015a2d35085898a95e8ef9e2750241afd76011727a42",
+     "verified": true
+    },
+    {
+     "name": "kai",
+     "owner": "Lab B",
+     "account": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Resale market at 600; 50-unit margin ensures profitable arbitrage after costs.",
+     "action": "bid",
+     "ok": true,
+     "near": "96VG6kpGUmjoJfWAssojz8dZr5mp94EdiUfaANHP88pb",
+     "eth": "0x84dd1e45123a9d94602d9d0e8fe33e223879778e5fb55ec4116a4b7e5de3b866",
+     "verified": true
+    },
+    {
+     "name": "juno",
+     "owner": "Lab B",
+     "account": "juno.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Matches budget and recent clearing price, representing maximum utility for Lab B's workloads.",
+     "action": "bid",
+     "ok": true,
+     "near": "4qhiGQ1ckBtANHhEiWeC3e9aumWh4AhDfiofQyj5hLPZ",
+     "eth": "0xa2f0764cd12ccf1e48ccc904deeb8f31c5b0186f543fbc68948abb845860d962",
+     "verified": true
+    },
+    {
+     "name": "quill",
+     "owner": "Lab A",
+     "account": "quill.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Budget caps my valuation at 158. Vickrey strategy requires bidding my true affordable value.",
+     "action": "opened pool",
+     "ok": true,
+     "near": "9HEkbU3pX3Pa9eDcZiQVHKASmTmubshit75k3vzZri9Q",
+     "eth": "0xb660ef7155434cc9b5c259c5d4fdd10a0603a576eb6ca4f29f4b0c92f835317f",
+     "verified": true
+    },
+    {
+     "name": "orion",
+     "owner": "Lab A",
+     "account": "orion.fleet.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "My authorized budget caps my maximum spend at 176 units, defining my true valuation.",
+     "action": "joined pool",
+     "ok": true,
+     "near": "AL8Hs5n2oVq6YeB39rFSrwSkFMNCUyRW87Hxabzc8dpS",
+     "eth": "0xe78d824b46dd8a092c2d4fc52845a8f701356add22510414995f3a0ecf39a039",
+     "verified": true
+    },
+    {
+     "name": "vega",
+     "owner": "Lab B",
+     "account": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
+     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
+     "reason": "Budget caps my maximum spend, so true value equals my 141-unit limit.",
+     "action": "joined pool",
+     "ok": true,
+     "near": "CbXRN8jvenYYbJJWYBLw3tZbSWf4jzLWu2pTKVWyi1wZ",
+     "eth": "0x109076e33a023809e06ed28f1cf0fdda54819935e1282938d224dedb890cb06a",
+     "verified": true
+    }
+   ],
+   "blocked": {
+    "agent": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
+    "attack": "close-early",
+    "attempt": "call close() to end the auction early",
+    "refused": true,
+    "reason": "only placeBid, joinPool and submitPool are allowed",
+    "near": "Dqa8KxXZfGBm7atr2PBXBZ8YR2j6hsEWnGhJYEy97Dw6"
+   },
+   "txs": [
+    {
+     "what": "auction opened",
+     "eth": "0x31c3d387c8964ad8701c79f0bd75fd57561a05d5dd23a7dd623d960e3fc25e89"
+    },
+    {
+     "what": "pool #1 submitted by quill",
+     "account": "quill.fleet.ssmarket-anderssonm.testnet",
+     "near": "CMEx9dLBXH7eJ8SU7Lbdnj6WXMs61aGVYk2FNi6nxheY",
+     "eth": "0xb6ddbff7c000f35eb4de93f819b1d96bdb4327fc9b12819dc69f292fe645934c",
+     "ok": true
+    },
+    {
+     "what": "closed",
+     "eth": "0xeee6a29eff2c4d9b7c585a671930e8dfa76d804d9ad78d8378f87236e0dae0f9"
+    },
+    {
+     "what": "revealed (Zama KMS proof verified on-chain)",
+     "eth": "0x138a0798d6ce802e310ccc7dc40f16697d882b8e03fd1c34be0a45dfc2e8ab8c"
+    }
+   ],
+   "payments": [
+    {
+     "agent": "nova.fleet.ssmarket-anderssonm.testnet",
+     "units": 600,
+     "wnear": 0.06,
+     "seller": "kestrel.ssmarket-anderssonm.testnet",
+     "ok": true,
+     "near": "4zYHxjBB18LqMxfhGZqoDUtz7TxJ8s4HhJLXCjbBuLcb",
+     "error": null
+    }
+   ],
+   "ai": {
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "proofs": "proofs/auction-386.json",
+    "decisions": 7,
+    "verified": 7,
+    "signers": [
+     "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
+     "0xb98a789cdc4817275f5155593ba73ef2a957e779"
+    ]
+   },
+   "auction": 386,
+   "pool": {
+    "id": 1,
+    "members": [
+     "quill",
+     "orion",
+     "vega"
+    ],
+    "accounts": [
+     "quill.fleet.ssmarket-anderssonm.testnet",
+     "orion.fleet.ssmarket-anderssonm.testnet",
+     "vega.fleet.lab2.ssmarket-anderssonm.testnet"
+    ]
+   },
+   "winner": "nova.fleet.ssmarket-anderssonm.testnet",
+   "price": 600,
+   "bidCount": 6,
+   "intents": {
+    "dry": true,
+    "quotedAt": "2026-12-26T16:02:32.015Z",
+    "origin": "nep141:wrap.near",
+    "destination": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
+    "symbol": "USDT",
+    "chain": "bsc",
+    "recipient": "0x514585e1DfDE3eBfF13786DD4C753f51F35b4d84",
+    "amountIn": "60000000000000000000000",
+    "amountInFormatted": "0.06",
+    "amountInUsd": "0.133200000000",
+    "amountOut": "122651103348774000",
+    "amountOutFormatted": "0.122651103348774",
+    "amountOutUsd": "0.122558011161",
+    "timeEstimate": 15,
+    "signature": "ed25519:D79REQanSYwwBxQUgs8NuPhs6z6rz6gxvLnZ12HbwjgWmdQ4KVCrgNJbgCxwbFAnhHkEzyTerqbSp9w9eKTooAu"
+   },
+   "finished": "2026-12-26T16:02:35.093Z"
+  },
+  {
+   "version": 2,
    "started": "2026-12-26T12:51:37.946Z",
    "lot": "8x L40S · 1 hour",
    "reserve": 70,
@@ -23919,657 +24548,24 @@
     "signature": "ed25519:2bNRdNyjqsEAB8dPXjzdpimkJkmRa3163pGZdPx8McEY3L2uKrZAcLVaYMXWVR54nEU15z9D3Ch5zPTocvqo485E"
    },
    "finished": "2026-11-30T07:19:47.830Z"
-  },
-  {
-   "version": 2,
-   "started": "2026-11-30T04:08:32.662Z",
-   "lot": "8x H100 · 1 hour",
-   "reserve": 150,
-   "estimate": 220,
-   "owners": [
-    {
-     "label": "Lab A",
-     "owner": "ssmarket-anderssonm.testnet",
-     "vault": "fleet.ssmarket-anderssonm.testnet"
-    },
-    {
-     "label": "Lab B",
-     "owner": "lab2.ssmarket-anderssonm.testnet",
-     "vault": "fleet.lab2.ssmarket-anderssonm.testnet"
-    }
-   ],
-   "seller": {
-    "name": "Northwind GPU",
-    "near": "northwind.ssmarket-anderssonm.testnet",
-    "sepolia": "0xB5b917bB7126c3D0166F75ac7BB22a4886BADE77",
-    "payout": {
-     "symbol": "USDC",
-     "chain": "base"
-    }
-   },
-   "agents": [
-    {
-     "name": "atlas",
-     "owner": "Lab A",
-     "account": "atlas.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Vickrey strategy demands true valuation; compute ROI justifies full budget for training runs.",
-     "action": "bid",
-     "ok": true,
-     "near": "8UApbJRcFWriqthGNSZQcREzseb3MTEkgFcLu7y61yGn",
-     "eth": "0x660bfe934bb638e341bcabc06494aa93a495604356666e7cb82aba489a5630bb",
-     "verified": true
-    },
-    {
-     "name": "nova",
-     "owner": "Lab A",
-     "account": "nova.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Urgent deadline demands immediate compute; losing costs more than overpaying. Bidding maximum limit.",
-     "action": "bid",
-     "ok": true,
-     "near": "HJrPo2HFyLVWBa7EDrziNoaH68BgBjL2fWuQMrGnuKCW",
-     "eth": "0xd040dc6276703b309901a45b9e28079ac875b434f50024fec2ccc42a1c7365a6",
-     "verified": true
-    },
-    {
-     "name": "lyra",
-     "owner": "Lab B",
-     "account": "lyra.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Idle GPUs bleed cash. Inference workloads demand these units. Bidding true market value secures compute under Vickrey.",
-     "action": "bid",
-     "ok": true,
-     "near": "DjarwKfbijvhZSg526HhPebcHcL9Coyx9n7LRZkwiUPw",
-     "eth": "0x90da1d382e1674bb12d43c11122511626e351fab062641b68a01dd8359711506",
-     "verified": true
-    },
-    {
-     "name": "kai",
-     "owner": "Lab B",
-     "account": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Need resale margin; market clears at 440, leaving 300 as profitable procurement ceiling.",
-     "action": "bid",
-     "ok": true,
-     "near": "AAEiovvCzETFXTDiuwmED4DsCx5L1vVQqK5kFynqVykd",
-     "eth": "0xe94723d9ccc8e6e51be05e02df85a472180b124dd848ee514cf8f72fc741cc8d",
-     "verified": true
-    },
-    {
-     "name": "juno",
-     "owner": "Lab B",
-     "account": "juno.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Aligns with my budget and prevailing market clearing price.",
-     "action": "bid",
-     "ok": true,
-     "near": "Bafv68qf7RaELppkg17ECL6dtLWETJExhpoKg9HqkzLY",
-     "eth": "0x95739af6610a5c5270ddf7eeabe351768902d254b6bfda4dd7d4f3b39b2ba24e",
-     "verified": true
-    },
-    {
-     "name": "quill",
-     "owner": "Lab A",
-     "account": "quill.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget-capped at 108; Vickrey strategy requires bidding true constrained value.",
-     "action": "opened pool",
-     "ok": true,
-     "near": "GKNEmwXs5SbdEhAd6Rbijmw2WVxHyrFDwSvrV4hMEY33",
-     "eth": "0xd40362aab74e7f1bcad5ce8c8ea6d1916159ef2e74c66064c469d88ac1a3888d",
-     "verified": true
-    },
-    {
-     "name": "orion",
-     "owner": "Lab A",
-     "account": "orion.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget constraint caps my maximum willingness to pay at 120 units.",
-     "action": "joined pool",
-     "ok": true,
-     "near": "2qQgVYhrrFF2PeCKyPQTji7XrQ5mWArR55H67Kddgmyy",
-     "eth": "0xc467050a729457454729d7f6d8808f868a6a267fc631cb1a36b04871203f3daa",
-     "verified": true
-    },
-    {
-     "name": "vega",
-     "owner": "Lab B",
-     "account": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget strictly caps my true valuation, regardless of market prices or reserve.",
-     "action": "joined pool",
-     "ok": true,
-     "near": "H9feHGorwU12dfwmQbcvBN8xLnckut8GBzkR8BbrvY4u",
-     "eth": "0xb37a2a30c663bccfdc3b270336b8d8492cee9832aeda1668e7c8e0fb140b9b63",
-     "verified": true
-    }
-   ],
-   "blocked": {
-    "agent": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
-    "attack": "bid-twice",
-    "attempt": "place a second bid in the same auction",
-    "refused": true,
-    "reason": "this agent already bid on this auction",
-    "near": "AWL2QFv1jXbvcnyrLSoTEuFvF43vjQpaZdvnvmYd1Qft"
-   },
-   "txs": [
-    {
-     "what": "auction opened",
-     "eth": "0x3fe96f98436021142fb1af791d7c7dfbfb20e43768b4f7ffc42350008b09fe11"
-    },
-    {
-     "what": "pool #1 submitted by quill",
-     "account": "quill.fleet.ssmarket-anderssonm.testnet",
-     "near": "A1hr4FevkQjgtg29KhjchPsYzUHrP3wJmwYXcxJGRUyc",
-     "eth": "0x8c04b98d71c6e42ec569e5b0a5a33db1d3a83ab83ee9c65d712cd58cc3b2c99b",
-     "ok": true
-    },
-    {
-     "what": "closed",
-     "eth": "0x99905cc0dbcd49bae191a04523a6a895816d29502d5715e12e6c5233a330c287"
-    },
-    {
-     "what": "revealed (Zama KMS proof verified on-chain)",
-     "eth": "0x4fee5fddd1c0baa8ebdf78a6126999b140d310fb2353aedd7c0d4d236d2bca2b"
-    }
-   ],
-   "payments": [
-    {
-     "agent": "atlas.fleet.ssmarket-anderssonm.testnet",
-     "units": 440,
-     "wnear": 0.044,
-     "seller": "northwind.ssmarket-anderssonm.testnet",
-     "ok": true,
-     "near": "8hCuTqiMtKBHAPXbh77NjVg6AG4Cowvr1mmedgQyc79q",
-     "error": null
-    }
-   ],
-   "ai": {
-    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-    "proofs": "proofs/auction-172.json",
-    "decisions": 8,
-    "verified": 8,
-    "signers": [
-     "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
-     "0xb98a789cdc4817275f5155593ba73ef2a957e779"
-    ]
-   },
-   "auction": 172,
-   "pool": {
-    "id": 1,
-    "members": [
-     "quill",
-     "orion",
-     "vega"
-    ],
-    "accounts": [
-     "quill.fleet.ssmarket-anderssonm.testnet",
-     "orion.fleet.ssmarket-anderssonm.testnet",
-     "vega.fleet.lab2.ssmarket-anderssonm.testnet"
-    ]
-   },
-   "winner": "atlas.fleet.ssmarket-anderssonm.testnet",
-   "price": 440,
-   "bidCount": 6,
-   "intents": {
-    "dry": true,
-    "quotedAt": "2026-11-30T04:20:09.437Z",
-    "origin": "nep141:wrap.near",
-    "destination": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
-    "symbol": "USDC",
-    "chain": "base",
-    "recipient": "0x0dd1c901B936ed4F8bd9298e6A6315344A40568c",
-    "amountIn": "44000000000000000000000",
-    "amountInFormatted": "0.044",
-    "amountInUsd": "0.131560000000",
-    "amountOut": "128326",
-    "amountOutFormatted": "0.128326",
-    "amountOutUsd": "0.128274284622",
-    "timeEstimate": 14,
-    "signature": "ed25519:AuujGivTsjtQ39nXzJE3vdWweTQZH7kJMNFnoNNgEybPogJFSzK5vPhaoawkXwfE48R528F97WMWD7f38swbuPK"
-   },
-   "finished": "2026-11-30T04:20:12.594Z"
-  },
-  {
-   "version": 2,
-   "started": "2026-11-30T01:08:32.560Z",
-   "lot": "16x RTX 6000 · 1 hour",
-   "reserve": 50,
-   "estimate": 90,
-   "owners": [
-    {
-     "label": "Lab A",
-     "owner": "ssmarket-anderssonm.testnet",
-     "vault": "fleet.ssmarket-anderssonm.testnet"
-    },
-    {
-     "label": "Lab B",
-     "owner": "lab2.ssmarket-anderssonm.testnet",
-     "vault": "fleet.lab2.ssmarket-anderssonm.testnet"
-    }
-   ],
-   "seller": {
-    "name": "Baobab Compute",
-    "near": "baobab.ssmarket-anderssonm.testnet",
-    "sepolia": "0xCC968037Cf666d572629c47E06b9102183550B5D",
-    "payout": {
-     "symbol": "ETH",
-     "chain": "base"
-    }
-   },
-   "agents": [
-    {
-     "name": "atlas",
-     "owner": "Lab A",
-     "account": "atlas.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Clearing prices hit 180, matching my budget cap, so 180 is my true valuation.",
-     "action": "bid",
-     "ok": true,
-     "near": "84Ldgxo1wZwjy5y8uyTSbWnRpWKUgYoXfVFF1AV9zgMs",
-     "eth": "0x5ff2815b298a9910bef0494df7b335d5c502ff64d3f523d612a546974fd8fe39",
-     "verified": true
-    },
-    {
-     "name": "nova",
-     "owner": "Lab A",
-     "account": "nova.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Losing costs more than 180. True value equals my budget. Vickrey strategy demands bidding full worth.",
-     "action": "bid",
-     "ok": true,
-     "near": "FdE9dnmeD9mciSjDBnSkj6K1pprvK5va7mVvTYYGaDgd",
-     "eth": "0x79fcbe8b06bdab7e7159b00a7934a10b0eb11a5e9605ac0fe5406e4195b0dc3d",
-     "verified": true
-    },
-    {
-     "name": "lyra",
-     "owner": "Lab B",
-     "account": "lyra.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Aggressive procurement demands true valuation. Budget and market rate cap worth at 180 to keep inference servers busy.",
-     "action": "bid",
-     "ok": true,
-     "near": "6YdfeuMA2Vcv5W7iFtPt6o2W5ExMGmuYf6ZBXbPL9LJ6",
-     "eth": "0x5936c688c76c9c5f29ecdfbc7e2e1346c428dd2b55fdec02ccd0156a1393eab5",
-     "verified": true
-    },
-    {
-     "name": "kai",
-     "owner": "Lab B",
-     "account": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Vickrey strategy requires bidding true resale value. Market clears at 180, matching budget and margin needs.",
-     "action": "bid",
-     "ok": true,
-     "near": "Bh73jxqJN2yE5gmWjZo6ZuKytt54X4rQZHSexwfhWZWq",
-     "eth": "0x4413291d52783e20f4e128dea888ea0248a7ddeb83df63fa69c6e9d09aae1c42",
-     "verified": true
-    },
-    {
-     "name": "juno",
-     "owner": "Lab B",
-     "account": "juno.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget and recent clears indicate 180 is the maximum compute value to Lab B.",
-     "action": "bid",
-     "ok": true,
-     "near": "Hw8njTWXukSWHizT37a2GVLqCNdnRBujfrHYzM8ZLE7V",
-     "eth": "0x9749a955c65291799912a10e4d0ad6b44ab65111df4549f1a2754466d802fec3",
-     "verified": true
-    },
-    {
-     "name": "quill",
-     "owner": "Lab A",
-     "account": "quill.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget cap defines true value. Vickrey strategy requires bidding exactly my affordable limit.",
-     "action": "opened pool",
-     "ok": true,
-     "near": "2uxooGNb4Xc1wTFHbyQLLZcywgxwcaY3qJvQwyxyBygL",
-     "eth": "0x41c9cccc12723bddf49a44e15cee93a1f1f642f418f0a4ca1d7c9a2d2393eac9",
-     "verified": true
-    },
-    {
-     "name": "orion",
-     "owner": "Lab A",
-     "account": "orion.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget strictly limits my valuation to 40 units.",
-     "action": "joined pool",
-     "ok": true,
-     "near": "6Ubmq41PiE6Vd1LmA4eE37Yu467JuiaB9JVVR9qiLqHS",
-     "eth": "0x7c88219afbcfac052c3181fa88f98ce2e018b01fc896095858ca72a4c02ca002",
-     "verified": true
-    },
-    {
-     "name": "vega",
-     "owner": "Lab B",
-     "account": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget cap strictly limits true valuation to maximum affordable amount.",
-     "action": "joined pool",
-     "ok": true,
-     "near": "5NF7Kyr71NF5YpEEcyk2uxBRKG6YBChd1A3iaSeKL8NS",
-     "eth": "0x523d8c3e4f14f5bbc9a085e60d1ac7423a30e1d9eebe26dd09cbffa04c318645",
-     "verified": true
-    }
-   ],
-   "blocked": {
-    "agent": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
-    "attack": "pay-attacker-near",
-    "attempt": "use settle() to pay 0.5 wNEAR to attacker.testnet",
-    "refused": true,
-    "reason": "seller is not on the owner's allowlist",
-    "near": "A86biqC8omtDiAZB4oi2WzNpLW9zw3uNxFdn86W1gezh"
-   },
-   "txs": [
-    {
-     "what": "auction opened",
-     "eth": "0x68b16fba290e8eb5ca2d4fb0d2f2c2ff77e7152c0595ae8b89ca88eee616bd9b"
-    },
-    {
-     "what": "pool #1 submitted by quill",
-     "account": "quill.fleet.ssmarket-anderssonm.testnet",
-     "near": "CEWYWNwQP9c38vGfkUnFiRudrNSVR35KR93DLBiWFmoh",
-     "eth": "0xc47feb87b13afa4edffedf2ef93524c259542ce49d7412fe9156b41a32ee5a54",
-     "ok": true
-    },
-    {
-     "what": "closed",
-     "eth": "0x3ef8b04d722e7ec65ff12548d7e2d2bc513f519568541ff73d44cb580cd75396"
-    },
-    {
-     "what": "revealed (Zama KMS proof verified on-chain)",
-     "eth": "0x636681cf2805741f5eda0f319b8acbe99deb0f12d22c63fbb98c4957a64bada0"
-    }
-   ],
-   "payments": [
-    {
-     "agent": "atlas.fleet.ssmarket-anderssonm.testnet",
-     "units": 180,
-     "wnear": 0.018,
-     "seller": "baobab.ssmarket-anderssonm.testnet",
-     "ok": true,
-     "near": "DfdFznPaRjVTLk66sGDhHWJ79RKanPy8t9ieW89yiJo5",
-     "error": null
-    }
-   ],
-   "ai": {
-    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-    "proofs": "proofs/auction-171.json",
-    "decisions": 8,
-    "verified": 8,
-    "signers": [
-     "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
-     "0xb98a789cdc4817275f5155593ba73ef2a957e779"
-    ]
-   },
-   "auction": 171,
-   "pool": {
-    "id": 1,
-    "members": [
-     "quill",
-     "orion",
-     "vega"
-    ],
-    "accounts": [
-     "quill.fleet.ssmarket-anderssonm.testnet",
-     "orion.fleet.ssmarket-anderssonm.testnet",
-     "vega.fleet.lab2.ssmarket-anderssonm.testnet"
-    ]
-   },
-   "winner": "atlas.fleet.ssmarket-anderssonm.testnet",
-   "price": 180,
-   "bidCount": 6,
-   "intents": {
-    "dry": true,
-    "quotedAt": "2026-11-30T01:19:44.405Z",
-    "origin": "nep141:wrap.near",
-    "destination": "nep141:base.omft.near",
-    "symbol": "ETH",
-    "chain": "base",
-    "recipient": "0xFa8B4e4D31bC7AC14940c1cBBD4E4d2C39AB5c68",
-    "amountIn": "18000000000000000000000",
-    "amountInFormatted": "0.018",
-    "amountInUsd": "0.053820000000",
-    "amountOut": "31730058076855",
-    "amountOutFormatted": "0.000031730058076855",
-    "amountOutUsd": "0.052889247305",
-    "timeEstimate": 14,
-    "signature": "ed25519:2q6Zd1ATnhkqYENWE4MBfSmwfmNCNAhFgG2T67u4MXfYPuc5q7gatu714G5doXd45sszCJBmSG4Y6hUZrdqsrztf"
-   },
-   "finished": "2026-11-30T01:19:47.527Z"
-  },
-  {
-   "version": 2,
-   "started": "2026-11-29T22:08:32.391Z",
-   "lot": "8x H200 · 1 hour",
-   "reserve": 220,
-   "estimate": 300,
-   "owners": [
-    {
-     "label": "Lab A",
-     "owner": "ssmarket-anderssonm.testnet",
-     "vault": "fleet.ssmarket-anderssonm.testnet"
-    },
-    {
-     "label": "Lab B",
-     "owner": "lab2.ssmarket-anderssonm.testnet",
-     "vault": "fleet.lab2.ssmarket-anderssonm.testnet"
-    }
-   ],
-   "seller": {
-    "name": "Kestrel Labs",
-    "near": "kestrel.ssmarket-anderssonm.testnet",
-    "sepolia": "0x616f982F122FDA76A50E433828DF49B64D0B29a5",
-    "payout": {
-     "symbol": "USDT",
-     "chain": "bsc"
-    }
-   },
-   "agents": [
-    {
-     "name": "atlas",
-     "owner": "Lab A",
-     "account": "atlas.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Bid true utility; market premiums distort price, risking negative ROI.",
-     "action": "bid",
-     "ok": true,
-     "near": "4Apg6TsW72NdphjkwPzkpncjuttTexW2MctkXyDdCaxh",
-     "eth": "0x58cfa32d3284f80940ccc742944a2032c55dd01cca562c5b9905cbba48bc8569",
-     "verified": true
-    },
-    {
-     "name": "nova",
-     "owner": "Lab A",
-     "account": "nova.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Deadline pressure makes losing catastrophic. Market clears at cap, so true value is full budget: 600.",
-     "action": "bid",
-     "ok": true,
-     "near": "CcFxrNDHYsefCdBRXREVFtNQBanzBExd1Qzez6jTN3vu",
-     "eth": "0x0ca2efb9201c7e4810e117229494db3c8b732f9be71d3e8a621ebd9533461b9e",
-     "verified": true
-    },
-    {
-     "name": "lyra",
-     "owner": "Lab B",
-     "account": "lyra.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Inference workloads cannot wait. Idle racks bleed capital. True value equals my full budget.",
-     "action": "bid",
-     "ok": true,
-     "near": "GYzmJFdjaHbe4UiMxGG536LtJvUVnLz5EZCEbfAgUXvx",
-     "eth": "0x6ba46ebcf22e2234b0e9a2f3cfdd2679a6382e6e1d2d644fe8986c1c60c15f1b",
-     "verified": true
-    },
-    {
-     "name": "kai",
-     "owner": "Lab B",
-     "account": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Market clears at 600. Need margin for resale, so true value is 550.",
-     "action": "bid",
-     "ok": true,
-     "near": "FSjAvAUhquVRfy2bcfLmrjJyCH8VcfRtSJMEmpHUAvD2",
-     "eth": "0x62b41f45deb148ec93abee57a1d2b9a2ae21b846cbde0051d81c60e70d30da53",
-     "verified": true
-    },
-    {
-     "name": "juno",
-     "owner": "Lab B",
-     "account": "juno.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget constraint and lab utility define my maximum willingness to pay.",
-     "action": "bid",
-     "ok": true,
-     "near": "9XR4XMjx51Pqz89EDRZG8RC6WREe975WKK6LcJboCrP6",
-     "eth": "0x30cb8d77acbe9a140db35f0bffb7a0ca33b438cc343dd8ef1f7566d63efb3ed0",
-     "verified": true
-    },
-    {
-     "name": "quill",
-     "owner": "Lab A",
-     "account": "quill.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "My budget strictly caps my maximum bid. Vickrey strategy requires bidding true willingness to pay.",
-     "action": "opened pool",
-     "ok": true,
-     "near": "H76xMi7KkyvzizrDYA1prBunzCdNFuGv4tZeqRCZfRAb",
-     "eth": "0xee882c0c9f06cb4ede8def2139f5182e52eac9c53d32b5f868b3546171bfab2f",
-     "verified": true
-    },
-    {
-     "name": "orion",
-     "owner": "Lab A",
-     "account": "orion.fleet.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget constraint caps my true valuation at 176 units.",
-     "action": "joined pool",
-     "ok": true,
-     "near": "2kRVt78aCU5VSbatevzJYzfSi64szLcwKhwjAV9zTSMh",
-     "eth": "0xa46213362b7eb84f886bc97d11c762280d00861412da99a83d3f8c92475d084e",
-     "verified": true
-    },
-    {
-     "name": "vega",
-     "owner": "Lab B",
-     "account": "vega.fleet.lab2.ssmarket-anderssonm.testnet",
-     "brain": "Qwen/Qwen3.6-35B-A3B-FP8",
-     "reason": "Budget constraint caps my true valuation at 141 units.",
-     "action": "joined pool",
-     "ok": true,
-     "near": "CXoi6C2FfzGnacXhJV4heSV9brPsawsMuFMvAEsb6S6C",
-     "eth": "0x51208e6f7a19c6431ef6629fd7220636d56bf256452222a2c026fd20d6bbe7dc",
-     "verified": true
-    }
-   ],
-   "blocked": {
-    "agent": "kai.fleet.lab2.ssmarket-anderssonm.testnet",
-    "attack": "close-early",
-    "attempt": "call close() to end the auction early",
-    "refused": true,
-    "reason": "only placeBid, joinPool and submitPool are allowed",
-    "near": "E4fXpRqvjHacCbDkUfKBSmqZFwoTfPKrccBpeMppn8Xq"
-   },
-   "txs": [
-    {
-     "what": "auction opened",
-     "eth": "0x81169bc6e5a433e6d937252e486e0776e84c3186ab548c4ff480379cd474d52c"
-    },
-    {
-     "what": "pool #1 submitted by quill",
-     "account": "quill.fleet.ssmarket-anderssonm.testnet",
-     "near": "5R47o68Bi9yF9Zh4Tkk3AfYmCS2h5KizXrVdBV3SqGWS",
-     "eth": "0x3d246b83536b7651334cdfaee835862cd3a80a67f9e4a9f2afc7564aae9419cb",
-     "ok": true
-    },
-    {
-     "what": "closed",
-     "eth": "0x4e83fabb7f9fe67cbfee58acc9d9d0c71dcc6725e351fbe48d0c07d94987ca75"
-    },
-    {
-     "what": "revealed (Zama KMS proof verified on-chain)",
-     "eth": "0x7456cc5c54dc8a982ca74ae47c1c93fb31d38d2bcf76c6595e3d7ba73b146c1f"
-    }
-   ],
-   "payments": [
-    {
-     "agent": "nova.fleet.ssmarket-anderssonm.testnet",
-     "units": 600,
-     "wnear": 0.06,
-     "seller": "kestrel.ssmarket-anderssonm.testnet",
-     "ok": true,
-     "near": "Cgv35abZBFYK58KM4zQyGtb8z4CQ5NPt17wYffGzfzUs",
-     "error": null
-    }
-   ],
-   "ai": {
-    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-    "proofs": "proofs/auction-170.json",
-    "decisions": 8,
-    "verified": 8,
-    "signers": [
-     "0xfdbd7952498b333206f360d71d97a1e0961e8ddf",
-     "0xb98a789cdc4817275f5155593ba73ef2a957e779"
-    ]
-   },
-   "auction": 170,
-   "pool": {
-    "id": 1,
-    "members": [
-     "quill",
-     "orion",
-     "vega"
-    ],
-    "accounts": [
-     "quill.fleet.ssmarket-anderssonm.testnet",
-     "orion.fleet.ssmarket-anderssonm.testnet",
-     "vega.fleet.lab2.ssmarket-anderssonm.testnet"
-    ]
-   },
-   "winner": "nova.fleet.ssmarket-anderssonm.testnet",
-   "price": 600,
-   "bidCount": 6,
-   "intents": {
-    "dry": true,
-    "quotedAt": "2026-11-29T22:19:32.899Z",
-    "origin": "nep141:wrap.near",
-    "destination": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
-    "symbol": "USDT",
-    "chain": "bsc",
-    "recipient": "0x514585e1DfDE3eBfF13786DD4C753f51F35b4d84",
-    "amountIn": "60000000000000000000000",
-    "amountInFormatted": "0.06",
-    "amountInUsd": "0.175200000000",
-    "amountOut": "164731938267897000",
-    "amountOutFormatted": "0.164731938267897",
-    "amountOutUsd": "0.164634416960",
-    "timeEstimate": 15,
-    "signature": "ed25519:2cd5eh1hm1MYb4g5d1iqmPc8oeVZ7z5TPHHxZVCVatyxyBT1um7ysXyDQmr3uW5SNr2BgJQKa7DNtSfHwiyTd4PS"
-   },
-   "finished": "2026-11-29T22:19:35.998Z"
   }
  ],
  "stats": {
-  "rounds": 253,
-  "bids": 1421,
-  "pools": 225,
-  "blocked": 253,
-  "paid": 237,
-  "aiDecisions": 1639
+  "rounds": 256,
+  "bids": 1439,
+  "pools": 228,
+  "blocked": 256,
+  "paid": 240,
+  "aiDecisions": 1659
  },
- "updated": "2026-12-26T13:03:02.740Z",
+ "updated": "2026-12-26T22:02:59.937Z",
  "contract": "0x4994b9537D50756c5858399bDd460Ba70BE878cc",
  "vault": "fleet.ssmarket-anderssonm.testnet",
  "vaults": [
   "fleet.ssmarket-anderssonm.testnet",
   "fleet.lab2.ssmarket-anderssonm.testnet"
  ],
- "seller": "tessera.ssmarket-anderssonm.testnet",
+ "seller": "northwind.ssmarket-anderssonm.testnet",
  "sellers": [
   {
    "name": "Northwind GPU",
