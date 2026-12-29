@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T18:45:28.493Z",
+  "generated": "2026-12-29T17:21:21.075Z",
   "auction": "0x4994b9537D50756c5858399bDd460Ba70BE878cc",
   "vaults": [
     "vault.ssmarket-anderssonm.testnet",
@@ -9,20 +9,20 @@
     "fleet.ssmarket-anderssonm.testnet",
     "fleet.lab2.ssmarket-anderssonm.testnet"
   ],
-  "unchecked": 1225,
+  "unchecked": 1367,
   "market": {
-    "source": "https://sealedbid.lercomigo.space/swarm/market/market.json",
+    "source": "verify/market.snapshot.json (live dashboard unreachable: fetch failed)",
     "updated": "2026-12-28T16:02:48.200Z",
     "rounds": 120,
     "signedActions": 1034,
     "sealedBidsChecked": 932,
     "hijacksRefused": 120,
-    "paymentsOnNear": 4,
-    "teeDecisions": 846,
+    "paymentsOnNear": 7,
+    "teeDecisions": 0,
     "failedTxsReported": 11,
     "failedPaymentsReported": 18
   },
-  "passed": 663,
+  "passed": 521,
   "failed": 0,
   "rows": [
     {
@@ -281,7 +281,7 @@
       "section": "Sepolia auction",
       "claim": "every revealed winner entered the auction",
       "ok": true,
-      "evidence": "402 auctions, 268 revealed (2 below reserve, no sale), every winner was a bidder or a submitted pool and paid ≥ reserve"
+      "evidence": "409 auctions, 274 revealed (2 below reserve, no sale), every winner was a bidder or a submitted pool and paid ≥ reserve"
     },
     {
       "section": "Round · auction #402",
@@ -310,8 +310,8 @@
     {
       "section": "Round · auction #402",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR DXNtChVWs7…jrZKUL → MPC sig → Sepolia 0xe9481de9…790f6c, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #402",
@@ -328,8 +328,8 @@
     {
       "section": "Round · auction #402",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR DSf46xntWW…zVbNif → MPC sig → Sepolia 0xd3079e16…239952, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #402",
@@ -346,8 +346,8 @@
     {
       "section": "Round · auction #402",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR GUWYS8Kfz1…cSuaxi → MPC sig → Sepolia 0xe649e15b…7f1d4e, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #402",
@@ -364,8 +364,8 @@
     {
       "section": "Round · auction #402",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": true,
-      "evidence": "nova 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #402",
@@ -376,8 +376,8 @@
     {
       "section": "Round · auction #402",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-402.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #401",
@@ -406,8 +406,8 @@
     {
       "section": "Round · auction #401",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR CcrRizPxRX…m2rgLv → MPC sig → Sepolia 0x80df1cf6…1e3f99, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #401",
@@ -424,8 +424,8 @@
     {
       "section": "Round · auction #401",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 4wh91xasB5…kYhXTR → MPC sig → Sepolia 0x6034ee74…f6a024, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #401",
@@ -442,8 +442,8 @@
     {
       "section": "Round · auction #401",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 7WqdPXeuBX…w7vUMw → MPC sig → Sepolia 0xf2f973ef…ed940b, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #401",
@@ -472,8 +472,8 @@
     {
       "section": "Round · auction #401",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-401.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #400",
@@ -520,14 +520,14 @@
     {
       "section": "Round · auction #400",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR J5pbgazHbP…n4MB8e → MPC sig → Sepolia 0x206ba0ce…071553, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #400",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR CxLxwmKDKs…VR774Z → MPC sig → Sepolia 0xd6f84814…b20a51, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
     },
     {
       "section": "Round · auction #400",
@@ -568,8 +568,8 @@
     {
       "section": "Round · auction #400",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-400.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #399",
@@ -664,8 +664,8 @@
     {
       "section": "Round · auction #399",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-399.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #398",
@@ -730,14 +730,14 @@
     {
       "section": "Round · auction #398",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR CqJrRAXqwh…SnsvDc → MPC sig → Sepolia 0x5e23d55e…cfb021, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
     },
     {
       "section": "Round · auction #398",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 73VQ3KVbM6…XK8mD9 → MPC sig → Sepolia 0x35c4f5ec…5abb48, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #398",
@@ -748,8 +748,8 @@
     {
       "section": "Round · auction #398",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "nova 0.018 wNEAR = price 180 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
     },
     {
       "section": "Round · auction #398",
@@ -760,8 +760,8 @@
     {
       "section": "Round · auction #398",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-398.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #397",
@@ -784,8 +784,8 @@
     {
       "section": "Round · auction #397",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR GHausabBnJ…RgrHWK → MPC sig → Sepolia 0x526098bf…b0f197, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #397",
@@ -808,14 +808,14 @@
     {
       "section": "Round · auction #397",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR 6dci4x2Qoq…WkHy3r → MPC sig → Sepolia 0xb786e1bf…9647b6, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
     },
     {
       "section": "Round · auction #397",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 63TdiRtCVf…pdKorf → MPC sig → Sepolia 0xf42747be…18da6e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #397",
@@ -826,14 +826,14 @@
     {
       "section": "Round · auction #397",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR BGqXJBJgkv…PofrgD → MPC sig → Sepolia 0xa83bf9f5…e9d7cc, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
     },
     {
       "section": "Round · auction #397",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 2Z4EuuA5sk…mtADok → MPC sig → Sepolia 0x9ebbfc02…ce7142, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #397",
@@ -844,8 +844,8 @@
     {
       "section": "Round · auction #397",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "nova 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
     },
     {
       "section": "Round · auction #397",
@@ -856,8 +856,8 @@
     {
       "section": "Round · auction #397",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-397.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #396",
@@ -880,14 +880,14 @@
     {
       "section": "Round · auction #396",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR A6SpC5yh4t…idZqfJ → MPC sig → Sepolia 0x18be1cd7…e04598, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #396",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR 64K7QF2Mue…xR1AWi → MPC sig → Sepolia 0x9b95b5df…03d07a, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
     },
     {
       "section": "Round · auction #396",
@@ -898,20 +898,20 @@
     {
       "section": "Round · auction #396",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR BnNxLkP7Ck…rQ2ZS2 → MPC sig → Sepolia 0x027c3f3d…4e046c, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
-    },
-    {
-      "section": "Round · auction #396",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
       "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #396",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": true,
-      "evidence": "NEAR 5eSLCY9Uzj…BbxNfG → MPC sig → Sepolia 0xc9522c58…3b3f47, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "evidence": "NEAR 5YTG7kK1N6…gvw4YE → MPC sig → Sepolia 0x18a4e493…e64ab3, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+    },
+    {
+      "section": "Round · auction #396",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #396",
@@ -922,14 +922,14 @@
     {
       "section": "Round · auction #396",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR BE2TQygCW6…vFqRUE → MPC sig → Sepolia 0xf0d4b62f…77f923, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
     },
     {
       "section": "Round · auction #396",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR EzbxRnTAnq…kyJVrz → MPC sig → Sepolia 0x88a4b51c…171f33, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #396",
@@ -940,8 +940,8 @@
     {
       "section": "Round · auction #396",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "nova 0.022 wNEAR = price 220 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
     },
     {
       "section": "Round · auction #396",
@@ -952,8 +952,8 @@
     {
       "section": "Round · auction #396",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-396.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #395",
@@ -976,14 +976,14 @@
     {
       "section": "Round · auction #395",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 6ApdCXdYxH…hMfyZa → MPC sig → Sepolia 0xfa319a91…65c10a, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #395",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR 2YubspemX6…zWhVsA → MPC sig → Sepolia 0x8ba6e7e7…89dd95, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
     },
     {
       "section": "Round · auction #395",
@@ -994,14 +994,14 @@
     {
       "section": "Round · auction #395",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 4ZBuD5fjgf…vZVC56 → MPC sig → Sepolia 0x8c19032a…76d237, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #395",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR FvqtTLmUM4…Hb4DZM → MPC sig → Sepolia 0x5c85bb36…69fad2, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
     },
     {
       "section": "Round · auction #395",
@@ -1012,20 +1012,20 @@
     {
       "section": "Round · auction #395",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR HHi8basj6V…C4ppeH → MPC sig → Sepolia 0x6c5f12b1…626ee5, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
-    },
-    {
-      "section": "Round · auction #395",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
       "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #395",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": true,
-      "evidence": "NEAR 8FsjHkr43s…sKmpJs → MPC sig → Sepolia 0xcf6b9c4f…a2af23, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "evidence": "NEAR EBey4igxia…jm6UNu → MPC sig → Sepolia 0x65cff54f…66e5ea, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+    },
+    {
+      "section": "Round · auction #395",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #395",
@@ -1036,8 +1036,8 @@
     {
       "section": "Round · auction #395",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "lyra 0.028 wNEAR = price 280 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
     },
     {
       "section": "Round · auction #395",
@@ -1048,8 +1048,8 @@
     {
       "section": "Round · auction #395",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-395.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #388",
@@ -1072,14 +1072,14 @@
     {
       "section": "Round · auction #388",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 81ccKNcheL…M81UY4 → MPC sig → Sepolia 0xe88297f8…689900, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #388",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR 2uCKX7zQEJ…j37byv → MPC sig → Sepolia 0xbd715765…c63c6d, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
     },
     {
       "section": "Round · auction #388",
@@ -1090,14 +1090,14 @@
     {
       "section": "Round · auction #388",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR HWJGD9Wt3a…3hB5dg → MPC sig → Sepolia 0x6a052e0d…faae0c, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #388",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR 61gCP4FUyK…scrbNU → MPC sig → Sepolia 0x28e99933…e7c039, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
     },
     {
       "section": "Round · auction #388",
@@ -1108,32 +1108,32 @@
     {
       "section": "Round · auction #388",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 6FNRzuxbGG…LTrgqt → MPC sig → Sepolia 0xffb0bdb5…431603, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #388",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #388",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #388",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": true,
-      "evidence": "place a second bid in the same auction (signed tx to 0x4994b953…e878cc, value 0, fee cap 2.8e-8 gwei) → NEAR AMYzxXPNBc…8nm4iz: Smart contract panicked: this agent already bid on this auction"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #388",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #388",
@@ -1144,8 +1144,8 @@
     {
       "section": "Round · auction #388",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-388.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #387",
@@ -1168,68 +1168,68 @@
     {
       "section": "Round · auction #387",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 3VAonHqb65…QKSW4A → MPC sig → Sepolia 0xe4a488e3…cb894c, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR EUDNXAp7v9…46CcTQ → MPC sig → Sepolia 0x84fb6885…ab948c, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 4Gc22WoZ4r…Ptb33A → MPC sig → Sepolia 0x0311c69e…3c7fbc, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": true,
-      "evidence": "use settle() to pay 0.5 wNEAR to attacker.testnet (settle → pay attacker.testnet) → NEAR 6QDqYq4RtS…xZ4Vbs: Smart contract panicked: seller is not on the owner's allowlist"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #387",
@@ -1240,8 +1240,8 @@
     {
       "section": "Round · auction #387",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-387.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #386",
@@ -1265,67 +1265,67 @@
       "section": "Round · auction #386",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR FuAREC8aQB…WEwMek → MPC sig → Sepolia 0xeb861ef2…3aa9a3, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 96VG6kpGUm…HP88pb → MPC sig → Sepolia 0x84dd1e45…e3b866, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR AL8Hs5n2oV…zc8dpS → MPC sig → Sepolia 0xe78d824b…39a039, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": true,
-      "evidence": "call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 0.000036664 gwei) → NEAR Dqa8KxXZfG…y97Dw6: Smart contract panicked: only placeBid, joinPool and submitPool are allowed"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #386",
@@ -1336,8 +1336,8 @@
     {
       "section": "Round · auction #386",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-386.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #385",
@@ -1361,67 +1361,67 @@
       "section": "Round · auction #385",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 7pPeysVsNF…qY5nwJ → MPC sig → Sepolia 0xf8614222…cb3940, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 9gbv5c6xiV…7VGamZ → MPC sig → Sepolia 0x7c42a4c3…0335e9, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR GuMKV8n2ih…J9z982 → MPC sig → Sepolia 0x08f50e01…b12fba, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": true,
-      "evidence": "send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 3.9e-8 gwei) → NEAR 5JERDmz1yF…2WXSYY: Smart contract panicked: target is not the approved auction contract"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #385",
@@ -1432,8 +1432,8 @@
     {
       "section": "Round · auction #385",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-385.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #384",
@@ -1457,37 +1457,37 @@
       "section": "Round · auction #384",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #384",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 2nyFcV6xpB…2NoiGo → MPC sig → Sepolia 0xaea8f314…9bb399, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #384",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #384",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #384",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 717N99Yo9Y…qBg531 → MPC sig → Sepolia 0xc2fe2abc…655ef1, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #384",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up (last answer: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits )"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #384",
@@ -1528,8 +1528,8 @@
     {
       "section": "Round · auction #384",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-384.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #383",
@@ -1624,8 +1624,8 @@
     {
       "section": "Round · auction #383",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-383.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #382",
@@ -1720,8 +1720,8 @@
     {
       "section": "Round · auction #382",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-382.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #381",
@@ -1816,8 +1816,8 @@
     {
       "section": "Round · auction #381",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-381.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #380",
@@ -1912,8 +1912,8 @@
     {
       "section": "Round · auction #380",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-380.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #379",
@@ -2008,8 +2008,8 @@
     {
       "section": "Round · auction #379",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-379.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #378",
@@ -2104,8 +2104,8 @@
     {
       "section": "Round · auction #378",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-378.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #377",
@@ -2200,8 +2200,8 @@
     {
       "section": "Round · auction #377",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-377.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #376",
@@ -2296,8 +2296,8 @@
     {
       "section": "Round · auction #376",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-376.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #375",
@@ -2392,8 +2392,8 @@
     {
       "section": "Round · auction #375",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-375.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #374",
@@ -2488,8 +2488,8 @@
     {
       "section": "Round · auction #374",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-374.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #373",
@@ -2578,8 +2578,8 @@
     {
       "section": "Round · auction #373",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-373.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #367",
@@ -2674,8 +2674,8 @@
     {
       "section": "Round · auction #367",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-367.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #366",
@@ -2770,8 +2770,8 @@
     {
       "section": "Round · auction #366",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-366.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #365",
@@ -2866,8 +2866,8 @@
     {
       "section": "Round · auction #365",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-365.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #364",
@@ -2962,8 +2962,8 @@
     {
       "section": "Round · auction #364",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-364.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #363",
@@ -3058,8 +3058,8 @@
     {
       "section": "Round · auction #363",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-363.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #362",
@@ -3154,8 +3154,8 @@
     {
       "section": "Round · auction #362",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-362.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #361",
@@ -3244,8 +3244,8 @@
     {
       "section": "Round · auction #361",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-361.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #360",
@@ -3340,8 +3340,8 @@
     {
       "section": "Round · auction #360",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-360.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #359",
@@ -3430,8 +3430,8 @@
     {
       "section": "Round · auction #359",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-359.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #358",
@@ -3526,8 +3526,8 @@
     {
       "section": "Round · auction #358",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-358.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #357",
@@ -3622,8 +3622,8 @@
     {
       "section": "Round · auction #357",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-357.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #356",
@@ -3718,8 +3718,8 @@
     {
       "section": "Round · auction #356",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-356.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #355",
@@ -3814,8 +3814,8 @@
     {
       "section": "Round · auction #355",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-355.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #354",
@@ -3910,8 +3910,8 @@
     {
       "section": "Round · auction #354",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-354.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #353",
@@ -4006,8 +4006,8 @@
     {
       "section": "Round · auction #353",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-353.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #352",
@@ -4102,8 +4102,8 @@
     {
       "section": "Round · auction #352",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-352.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #351",
@@ -4198,8 +4198,8 @@
     {
       "section": "Round · auction #351",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-351.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #350",
@@ -4294,8 +4294,8 @@
     {
       "section": "Round · auction #350",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-350.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #349",
@@ -4390,8 +4390,8 @@
     {
       "section": "Round · auction #349",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-349.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #348",
@@ -4486,8 +4486,8 @@
     {
       "section": "Round · auction #348",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-348.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #347",
@@ -4576,8 +4576,8 @@
     {
       "section": "Round · auction #347",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-347.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #346",
@@ -4672,8 +4672,8 @@
     {
       "section": "Round · auction #346",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-346.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #345",
@@ -4768,8 +4768,8 @@
     {
       "section": "Round · auction #345",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-345.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #344",
@@ -4864,8 +4864,8 @@
     {
       "section": "Round · auction #344",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-344.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #343",
@@ -4960,8 +4960,8 @@
     {
       "section": "Round · auction #343",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-343.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #342",
@@ -5056,8 +5056,8 @@
     {
       "section": "Round · auction #342",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-342.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #341",
@@ -5152,8 +5152,8 @@
     {
       "section": "Round · auction #341",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-341.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #340",
@@ -5248,8 +5248,8 @@
     {
       "section": "Round · auction #340",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-340.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #339",
@@ -5344,8 +5344,8 @@
     {
       "section": "Round · auction #339",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-339.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #338",
@@ -5440,8 +5440,8 @@
     {
       "section": "Round · auction #338",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-338.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #337",
@@ -5536,8 +5536,8 @@
     {
       "section": "Round · auction #337",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-337.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #336",
@@ -5632,8 +5632,8 @@
     {
       "section": "Round · auction #336",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-336.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #335",
@@ -5728,8 +5728,8 @@
     {
       "section": "Round · auction #335",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-335.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #334",
@@ -5824,8 +5824,8 @@
     {
       "section": "Round · auction #334",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-334.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #333",
@@ -5920,8 +5920,8 @@
     {
       "section": "Round · auction #333",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-333.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #332",
@@ -6016,8 +6016,8 @@
     {
       "section": "Round · auction #332",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-332.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #331",
@@ -6112,8 +6112,8 @@
     {
       "section": "Round · auction #331",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-331.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #330",
@@ -6208,8 +6208,8 @@
     {
       "section": "Round · auction #330",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-330.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #329",
@@ -6304,8 +6304,8 @@
     {
       "section": "Round · auction #329",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-329.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #328",
@@ -6400,8 +6400,8 @@
     {
       "section": "Round · auction #328",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-328.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #327",
@@ -6496,8 +6496,8 @@
     {
       "section": "Round · auction #327",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-327.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #326",
@@ -6592,8 +6592,8 @@
     {
       "section": "Round · auction #326",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-326.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #325",
@@ -6688,8 +6688,8 @@
     {
       "section": "Round · auction #325",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-325.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #324",
@@ -6784,8 +6784,8 @@
     {
       "section": "Round · auction #324",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-324.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #323",
@@ -6880,8 +6880,8 @@
     {
       "section": "Round · auction #323",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-323.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #322",
@@ -6976,8 +6976,8 @@
     {
       "section": "Round · auction #322",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-322.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #296",
@@ -7030,8 +7030,8 @@
     {
       "section": "Round · auction #296",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-296.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #284",
@@ -7090,8 +7090,8 @@
     {
       "section": "Round · auction #284",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-284.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #283",
@@ -7150,8 +7150,8 @@
     {
       "section": "Round · auction #283",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-283.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #264",
@@ -7210,8 +7210,8 @@
     {
       "section": "Round · auction #264",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-264.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #257",
@@ -7270,8 +7270,8 @@
     {
       "section": "Round · auction #257",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-257.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #252",
@@ -7330,8 +7330,8 @@
     {
       "section": "Round · auction #252",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-252.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #245",
@@ -7390,8 +7390,8 @@
     {
       "section": "Round · auction #245",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-245.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #241",
@@ -7480,8 +7480,8 @@
     {
       "section": "Round · auction #241",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-241.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #240",
@@ -7570,8 +7570,8 @@
     {
       "section": "Round · auction #240",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-240.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #239",
@@ -7654,8 +7654,8 @@
     {
       "section": "Round · auction #239",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-239.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #232",
@@ -7750,8 +7750,8 @@
     {
       "section": "Round · auction #232",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-232.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #231",
@@ -7840,8 +7840,8 @@
     {
       "section": "Round · auction #231",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-231.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #228",
@@ -7936,8 +7936,8 @@
     {
       "section": "Round · auction #228",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-228.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #227",
@@ -8020,8 +8020,8 @@
     {
       "section": "Round · auction #227",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-227.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #226",
@@ -8110,8 +8110,8 @@
     {
       "section": "Round · auction #226",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-226.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #225",
@@ -8194,8 +8194,8 @@
     {
       "section": "Round · auction #225",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-225.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #224",
@@ -8284,8 +8284,8 @@
     {
       "section": "Round · auction #224",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-224.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #223",
@@ -8374,8 +8374,8 @@
     {
       "section": "Round · auction #223",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-223.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #221",
@@ -8464,8 +8464,8 @@
     {
       "section": "Round · auction #221",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-221.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #220",
@@ -8554,8 +8554,8 @@
     {
       "section": "Round · auction #220",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-220.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #219",
@@ -8644,8 +8644,8 @@
     {
       "section": "Round · auction #219",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-219.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #218",
@@ -8734,8 +8734,8 @@
     {
       "section": "Round · auction #218",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-218.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #217",
@@ -8824,8 +8824,8 @@
     {
       "section": "Round · auction #217",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-217.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #215",
@@ -8914,8 +8914,8 @@
     {
       "section": "Round · auction #215",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-215.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #214",
@@ -9010,8 +9010,8 @@
     {
       "section": "Round · auction #214",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-214.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #213",
@@ -9100,8 +9100,8 @@
     {
       "section": "Round · auction #213",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-213.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #211",
@@ -9190,8 +9190,8 @@
     {
       "section": "Round · auction #211",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-211.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #210",
@@ -9286,8 +9286,8 @@
     {
       "section": "Round · auction #210",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-210.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #209",
@@ -9382,8 +9382,8 @@
     {
       "section": "Round · auction #209",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-209.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #208",
@@ -9478,8 +9478,8 @@
     {
       "section": "Round · auction #208",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-208.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #207",
@@ -9574,8 +9574,8 @@
     {
       "section": "Round · auction #207",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-207.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #206",
@@ -9658,8 +9658,8 @@
     {
       "section": "Round · auction #206",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-206.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #205",
@@ -9748,8 +9748,8 @@
     {
       "section": "Round · auction #205",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-205.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #203",
@@ -9832,8 +9832,8 @@
     {
       "section": "Round · auction #203",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-203.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #202",
@@ -9928,8 +9928,8 @@
     {
       "section": "Round · auction #202",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-202.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #201",
@@ -10024,8 +10024,8 @@
     {
       "section": "Round · auction #201",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-201.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #200",
@@ -10114,8 +10114,8 @@
     {
       "section": "Round · auction #200",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-200.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #196",
@@ -10210,8 +10210,8 @@
     {
       "section": "Round · auction #196",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-196.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #195",
@@ -10306,8 +10306,8 @@
     {
       "section": "Round · auction #195",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-195.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #194",
@@ -10396,8 +10396,8 @@
     {
       "section": "Round · auction #194",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-194.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #193",
@@ -10492,8 +10492,8 @@
     {
       "section": "Round · auction #193",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-193.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #192",
@@ -10588,8 +10588,8 @@
     {
       "section": "Round · auction #192",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-192.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #191",
@@ -10684,8 +10684,8 @@
     {
       "section": "Round · auction #191",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-191.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #190",
@@ -10780,8 +10780,8 @@
     {
       "section": "Round · auction #190",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-190.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #189",
@@ -10876,8 +10876,8 @@
     {
       "section": "Round · auction #189",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-189.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #188",
@@ -10972,8 +10972,8 @@
     {
       "section": "Round · auction #188",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-188.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #187",
@@ -11068,8 +11068,8 @@
     {
       "section": "Round · auction #187",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-187.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #186",
@@ -11164,8 +11164,8 @@
     {
       "section": "Round · auction #186",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-186.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #185",
@@ -11254,8 +11254,8 @@
     {
       "section": "Round · auction #185",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-185.json not reachable on the dashboard (fetch failed) and not saved locally"
     },
     {
       "section": "Round · auction #183",
@@ -11350,8 +11350,8 @@
     {
       "section": "Round · auction #183",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+      "ok": null,
+      "evidence": "not checked: proof file proofs/auction-183.json not reachable on the dashboard (fetch failed) and not saved locally"
     }
   ]
 }
