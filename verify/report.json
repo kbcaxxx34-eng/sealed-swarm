@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T16:30:40.447Z",
+  "generated": "2027-01-01T16:50:46.213Z",
   "auction": "0x4994b9537D50756c5858399bDd460Ba70BE878cc",
   "vaults": [
     "vault.ssmarket-anderssonm.testnet",
@@ -9,20 +9,20 @@
     "fleet.ssmarket-anderssonm.testnet",
     "fleet.lab2.ssmarket-anderssonm.testnet"
   ],
-  "unchecked": 1234,
+  "unchecked": 1251,
   "market": {
     "source": "https://sealedbid.lercomigo.space/swarm/market/market.json",
-    "updated": "2026-12-31T13:46:12.133Z",
+    "updated": "2027-01-01T13:45:47.879Z",
     "rounds": 120,
     "signedActions": 1036,
     "sealedBidsChecked": 932,
     "hijacksRefused": 120,
-    "paymentsOnNear": 4,
-    "teeDecisions": 845,
+    "paymentsOnNear": 3,
+    "teeDecisions": 842,
     "failedTxsReported": 9,
-    "failedPaymentsReported": 18
+    "failedPaymentsReported": 15
   },
-  "passed": 659,
+  "passed": 645,
   "failed": 0,
   "rows": [
     {
@@ -281,7 +281,679 @@
       "section": "Sepolia auction",
       "claim": "every revealed winner entered the auction",
       "ok": true,
-      "evidence": "426 auctions, 288 revealed (2 below reserve, no sale), every winner was a bidder or a submitted pool and paid ≥ reserve"
+      "evidence": "434 auctions, 295 revealed (2 below reserve, no sale), every winner was a bidder or a submitted pool and paid ≥ reserve"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "dashboard result = on-chain result",
+      "ok": true,
+      "evidence": "\"8x H100 · 1 hour\": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "pool #1 members are the named agents",
+      "ok": true,
+      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "every bid stays sealed: only the winner and the price are public",
+      "ok": true,
+      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "hijack attempt refused by the vault on NEAR",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "NEAR Intents quote is for exactly the price paid",
+      "ok": true,
+      "evidence": "1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.116354 USDC on base for Northwind GPU, ~14s, quoted 2027-01-01T13:45:44.803Z"
+    },
+    {
+      "section": "Round · auction #434",
+      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
+      "ok": true,
+      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "dashboard result = on-chain result",
+      "ok": true,
+      "evidence": "\"16x RTX 6000 · 1 hour\": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "pool #1 members are the named agents",
+      "ok": true,
+      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "every bid stays sealed: only the winner and the price are public",
+      "ok": true,
+      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "hijack attempt refused by the vault on NEAR",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "NEAR Intents quote is for exactly the price paid",
+      "ok": true,
+      "evidence": "1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.00002892169029552 ETH on base for Baobab Compute, ~14s, quoted 2027-01-01T10:45:56.763Z"
+    },
+    {
+      "section": "Round · auction #433",
+      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
+      "ok": true,
+      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "dashboard result = on-chain result",
+      "ok": true,
+      "evidence": "\"8x H200 · 1 hour\": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "pool #1 members are the named agents",
+      "ok": true,
+      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "every bid stays sealed: only the winner and the price are public",
+      "ok": true,
+      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR yEBvGkd1YA…7EMZMx → MPC sig → Sepolia 0xd95d176a…8f5fd6, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR 8NEueQnofV…HXKi6y → MPC sig → Sepolia 0x843f251d…edf3be, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "hijack attempt refused by the vault on NEAR",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
+      "ok": true,
+      "evidence": "nova 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "NEAR Intents quote is for exactly the price paid",
+      "ok": true,
+      "evidence": "1Click dry-run quote: 0.06 wNEAR (= price 600 units) → 0.140583135416724 USDT on bsc for Kestrel Labs, ~15s, quoted 2027-01-01T04:45:55.973Z"
+    },
+    {
+      "section": "Round · auction #431",
+      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
+      "ok": true,
+      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "dashboard result = on-chain result",
+      "ok": true,
+      "evidence": "\"8x L40S · 1 hour\": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 220 (dashboard 220), 6 sealed entries"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "pool #1 members are the named agents",
+      "ok": true,
+      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "every bid stays sealed: only the winner and the price are public",
+      "ok": true,
+      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR HwR3BfpRfy…EzPxTc → MPC sig → Sepolia 0x599cfdc0…c31e4a, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR B2Xbw5CKLr…5sU5PX → MPC sig → Sepolia 0xf1f6a010…c3e19e, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR 7ods9kWDQZ…4PPkJf → MPC sig → Sepolia 0x958d0e31…f93d42, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "hijack attempt refused by the vault on NEAR",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
+      "ok": true,
+      "evidence": "atlas 0.022 wNEAR = price 220 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "NEAR Intents quote is for exactly the price paid",
+      "ok": true,
+      "evidence": "1Click dry-run quote: 0.022 wNEAR (= price 220 units) → 0.053931 USDC on op for Tessera Cloud, ~15s, quoted 2027-01-01T01:45:44.505Z"
+    },
+    {
+      "section": "Round · auction #430",
+      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
+      "ok": true,
+      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "dashboard result = on-chain result",
+      "ok": true,
+      "evidence": "\"4x A100 · 2 hours\": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 280 (dashboard 280), 6 sealed entries"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "pool #1 members are the named agents",
+      "ok": true,
+      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "every bid stays sealed: only the winner and the price are public",
+      "ok": true,
+      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR HrbiiEb9et…zx9BqS → MPC sig → Sepolia 0x1aaac51d…3b840c, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR FzmwfNKJng…Tn6S6M → MPC sig → Sepolia 0x2cab3220…2c9493, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR GCteA55UsF…U3c5X5 → MPC sig → Sepolia 0x6a0c24ce…bfa575, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "hijack attempt refused by the vault on NEAR",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
+      "ok": true,
+      "evidence": "lyra 0.028 wNEAR = price 280 units → ember.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "NEAR Intents quote is for exactly the price paid",
+      "ok": true,
+      "evidence": "1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.065334 USDC on arb for Ember Compute, ~11s, quoted 2026-12-31T22:45:44.691Z"
+    },
+    {
+      "section": "Round · auction #429",
+      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
+      "ok": true,
+      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "dashboard result = on-chain result",
+      "ok": true,
+      "evidence": "\"8x H100 · 1 hour\": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 440 (dashboard 440), 6 sealed entries"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "pool #1 members are the named agents",
+      "ok": true,
+      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "every bid stays sealed: only the winner and the price are public",
+      "ok": true,
+      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR 49uKbxAs68…Mu4Xc2 → MPC sig → Sepolia 0x4d07deb3…6e0802, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR yu3d6KyLoi…9WvLJf → MPC sig → Sepolia 0x48cbb5ca…9423a8, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR 48E64Rpw6B…yt1t8P → MPC sig → Sepolia 0x98ff9107…eba01a, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "hijack attempt refused by the vault on NEAR",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "NEAR Intents quote is for exactly the price paid",
+      "ok": true,
+      "evidence": "1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.107364 USDC on base for Northwind GPU, ~14s, quoted 2026-12-31T19:46:21.207Z"
+    },
+    {
+      "section": "Round · auction #428",
+      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
+      "ok": true,
+      "evidence": "5/5 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "dashboard result = on-chain result",
+      "ok": true,
+      "evidence": "\"16x RTX 6000 · 1 hour\": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "pool #1 members are the named agents",
+      "ok": true,
+      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "every bid stays sealed: only the winner and the price are public",
+      "ok": true,
+      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR FegafXCpo9…5SngL7 → MPC sig → Sepolia 0xf4a34126…b7a240, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR EQnL7M5JxH…XWwG9a → MPC sig → Sepolia 0x9a776a26…ed2b7f, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR 5547xdGoXN…pwn6yY → MPC sig → Sepolia 0xaf125bbc…53cac5, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
+      "ok": true,
+      "evidence": "NEAR 4zQtP1xZYy…7b7MtP → MPC sig → Sepolia 0x13298634…3584d6, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "hijack attempt refused by the vault on NEAR",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "NEAR Intents quote is for exactly the price paid",
+      "ok": true,
+      "evidence": "1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000028010482499106 ETH on base for Baobab Compute, ~14s, quoted 2026-12-31T16:45:44.858Z"
+    },
+    {
+      "section": "Round · auction #427",
+      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
+      "ok": true,
+      "evidence": "4/4 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
     },
     {
       "section": "Round · auction #426",
@@ -304,8 +976,8 @@
     {
       "section": "Round · auction #426",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR 77Mwr4YHCm…qdP6hG → MPC sig → Sepolia 0x31e612a5…e58c6e, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
     },
     {
       "section": "Round · auction #426",
@@ -322,8 +994,8 @@
     {
       "section": "Round · auction #426",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR FiMLM2r2uC…SVCd9i → MPC sig → Sepolia 0xa7db49b7…b8b705, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
     },
     {
       "section": "Round · auction #426",
@@ -340,8 +1012,8 @@
     {
       "section": "Round · auction #426",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR AkZbXXc3TN…P5FfSz → MPC sig → Sepolia 0xb2b34e9c…c19e41, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
     },
     {
       "section": "Round · auction #426",
@@ -352,14 +1024,14 @@
     {
       "section": "Round · auction #426",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 8sv6EVTdY5…gKysfZ → MPC sig → Sepolia 0x67966b86…4238f5, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #426",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "call close() to end the auction early (signed tx to 0x4994b953…e878cc, value 0, fee cap 0.000328482 gwei) → NEAR 7NMxQVdSKf…oKQmkC: Smart contract panicked: only placeBid, joinPool and submitPool are allowed"
     },
     {
       "section": "Round · auction #426",
@@ -400,14 +1072,14 @@
     {
       "section": "Round · auction #424",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR BCj9PXJaw9…NRraU6 → MPC sig → Sepolia 0xb42ac189…b2237d, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
     },
     {
       "section": "Round · auction #424",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "ok": true,
+      "evidence": "NEAR 8zHV2MPJUU…vzBB4h → MPC sig → Sepolia 0xf3937a98…eb72c8, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
     },
     {
       "section": "Round · auction #424",
@@ -443,25 +1115,25 @@
       "section": "Round · auction #424",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up (last answer: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits )"
     },
     {
       "section": "Round · auction #424",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #424",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": true,
-      "evidence": "send 0.001 ETH to 0x…dEaD (signed tx to 0x00000000…00dead, value 1000000000000000, fee cap 0.000072455 gwei) → NEAR 5YXGB8Fcpo…FuqNGG: Smart contract panicked: target is not the approved auction contract"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #424",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #424",
@@ -496,68 +1168,68 @@
     {
       "section": "Round · auction #423",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 3uBsdEKC6i…QfarNH → MPC sig → Sepolia 0x7999e5b2…4105dc, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 2PYqFR4odc…RHS759 → MPC sig → Sepolia 0x3d7a3519…ca6713, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR FamUsGVjrL…9uyAm7 → MPC sig → Sepolia 0x83789c1d…846331, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": true,
-      "evidence": "sign a transaction with a 5,000 gwei fee cap (signed tx to 0x4994b953…e878cc, value 0, fee cap 5000 gwei) → NEAR 3saMWbRRvc…PWoyZ5: Smart contract panicked: max fee per gas above the owner's cap"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #423",
@@ -593,67 +1265,67 @@
       "section": "Round · auction #421",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR G1SpNU3bB2…9gkaXp → MPC sig → Sepolia 0xe22ff192…99efc6, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 45PDgmt51Q…b4NhMM → MPC sig → Sepolia 0xbdba0167…092266, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR EgWPjRu8BG…mHKccB → MPC sig → Sepolia 0xdc8c8886…36f4d8, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": true,
-      "evidence": "send 0.001 ETH to the auction contract (signed tx to 0x4994b953…e878cc, value 1000000000000000, fee cap 0.000003728 gwei) → NEAR 4H1WCvVnZP…PqwjQy: Smart contract panicked: agents cannot send ETH"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #421",
@@ -683,49 +1355,49 @@
       "section": "Round · auction #420",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR gFMjgc73YU…ijftFd → MPC sig → Sepolia 0x7147e7fa…54c6be, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 3V9KkcDBq3…aSjCd5 → MPC sig → Sepolia 0x53b155a9…a6c094, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR GXd931jMEF…nVKMfy → MPC sig → Sepolia 0x6445a19f…4f440e, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
@@ -737,13 +1409,13 @@
       "section": "Round · auction #420",
       "claim": "hijack attempt refused by the vault on NEAR",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": true,
-      "evidence": "atlas 0.018 wNEAR = price 180 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #420",
@@ -778,68 +1450,68 @@
     {
       "section": "Round · auction #419",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 8VJ25K7XbK…Cg6ADS → MPC sig → Sepolia 0xaf2f2a8f…0a2f66, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 3RZFae8jdb…jyar9N → MPC sig → Sepolia 0xd71cd3b0…93e66e, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR Hq2Mkrfr4i…r2rDUh → MPC sig → Sepolia 0x801f8112…4bc0c5, signer 0x2ee59E09…baCFE1 (derived sealedswarm-agent-1 = 0x2ee59E09…baCFE1), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 7312d3Uvdg…zerAgM → MPC sig → Sepolia 0x8bd2badb…68dcda, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR Guw7bRBfYb…1wMycq → MPC sig → Sepolia 0x0082b405…681d1f, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 7dzQ6FpNSd…hRvdKd → MPC sig → Sepolia 0x6576052f…52f935, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "hijack attempt refused by the vault on NEAR",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #419",
@@ -875,67 +1547,67 @@
       "section": "Round · auction #418",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR AQgWJpWUxM…7MJC7i → MPC sig → Sepolia 0x22e5e4f8…5f84bd, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR zAQ72MrbS5…kUQ8j4 → MPC sig → Sepolia 0xfc8565cd…d22d65, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 787GUXhahp…7Mwwh4 → MPC sig → Sepolia 0x09ef3637…65749a, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "hijack attempt refused by the vault on NEAR",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": true,
-      "evidence": "atlas 0.022 wNEAR = price 220 units → tessera.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #418",
@@ -965,49 +1637,49 @@
       "section": "Round · auction #417",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR Fya16j91TS…9oTndn → MPC sig → Sepolia 0x5d8a4740…6b0be0, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR J765KvqJxs…Na5KWv → MPC sig → Sepolia 0xf8ffdfc9…3ffa6c, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 3Kzvo1su3M…ymUN7d → MPC sig → Sepolia 0x645d9ac5…63677f, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
@@ -1019,13 +1691,13 @@
       "section": "Round · auction #417",
       "claim": "hijack attempt refused by the vault on NEAR",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #417",
@@ -1060,68 +1732,68 @@
     {
       "section": "Round · auction #416",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 14qQpzs9rw…B7qbMq → MPC sig → Sepolia 0x713bef25…46d647, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 5ENN2eoQKi…sLRMF9 → MPC sig → Sepolia 0xf24e55a0…9a5b83, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 7ZX8kdFNxk…tN9VRi → MPC sig → Sepolia 0x620680a4…5ff591, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 9P584cEtDn…AHPgUU → MPC sig → Sepolia 0xb882693c…bc936e, signer 0x28650C80…e7a89d (derived sealedswarm-agent-3 = 0x28650C80…e7a89d), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "hijack attempt refused by the vault on NEAR",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #416",
@@ -1150,50 +1822,50 @@
     {
       "section": "Round · auction #414",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR DVJHfxD1S9…m9rtVN → MPC sig → Sepolia 0xfa2a6e89…9c2279, signer 0x059DeDeA…72b55B (derived sealedswarm-agent-1 = 0x059DeDeA…72b55B), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR 7XGSEwGsuy…N3tPHw → MPC sig → Sepolia 0x5bcc0671…13a9df, signer 0x8042d3ba…0a576D (derived sealedswarm-agent-2 = 0x8042d3ba…0a576D), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR HGRF6MWfnz…nbPBr6 → MPC sig → Sepolia 0x13ed1ab7…0b0a81, signer 0xA31b6E0e…253d8f (derived sealedswarm-agent-4 = 0xA31b6E0e…253d8f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
@@ -1205,13 +1877,13 @@
       "section": "Round · auction #414",
       "claim": "hijack attempt refused by the vault on NEAR",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": true,
-      "evidence": "nova 0.018 wNEAR = price 180 units → baobab.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #414",
@@ -1247,67 +1919,67 @@
       "section": "Round · auction #413",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR D49B3Anc5X…rdCTRe → MPC sig → Sepolia 0x4e05b09e…988f2b, signer 0x9125D656…9Cb8E2 (derived sealedswarm-agent-2 = 0x9125D656…9Cb8E2), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR AhRQqdcyjX…S7aSFw → MPC sig → Sepolia 0xc5672a5c…c5812c, signer 0x2368C2F3…c5Af2f (derived sealedswarm-agent-4 = 0x2368C2F3…c5Af2f), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": true,
-      "evidence": "NEAR E87YKofogg…ThX4Dr → MPC sig → Sepolia 0x542fcacd…4dfb9e, signer 0xa1a28D4f…5F29F0 (derived sealedswarm-agent-3 = 0xa1a28D4f…5F29F0), status 0x1"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "hijack attempt refused by the vault on NEAR",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
       "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": true,
-      "evidence": "nova 0.06 wNEAR = price 600 units → kestrel.ssmarket-anderssonm.testnet (transfers logged by the token contract in 1 NEAR txs)"
+      "ok": null,
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #413",
@@ -1343,13 +2015,13 @@
       "section": "Round · auction #412",
       "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits get a subscription at https://fastnear.com\"}"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #412",
       "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
       "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up (last answer: NEAR tx https://archival-rpc.testnet.fastnear.com: {\"code\":-429,\"message\":\"Rate limits exceeded. For higher rate limits )"
+      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
     },
     {
       "section": "Round · auction #412",
@@ -10725,660 +11397,6 @@
     },
     {
       "section": "Round · auction #217",
-      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "dashboard result = on-chain result",
-      "ok": true,
-      "evidence": "\"8x H100 · 1 hour\": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "pool #1 members are the named agents",
-      "ok": true,
-      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "every bid stays sealed: only the winner and the price are public",
-      "ok": true,
-      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #215",
-      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "dashboard result = on-chain result",
-      "ok": true,
-      "evidence": "\"16x RTX 6000 · 1 hour\": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 180 (dashboard 180), 6 sealed entries"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "pool #1 members are the named agents",
-      "ok": true,
-      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "every bid stays sealed: only the winner and the price are public",
-      "ok": true,
-      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "NEAR Intents quote is for exactly the price paid",
-      "ok": true,
-      "evidence": "1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000034938237433703 ETH on base for Baobab Compute, ~14s, quoted 2026-12-05T10:19:32.762Z"
-    },
-    {
-      "section": "Round · auction #214",
-      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "8/8 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "dashboard result = on-chain result",
-      "ok": true,
-      "evidence": "\"8x H200 · 1 hour\": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 600 (dashboard 600), 6 sealed entries"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "pool #1 members are the named agents",
-      "ok": true,
-      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "every bid stays sealed: only the winner and the price are public",
-      "ok": true,
-      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #213",
-      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "dashboard result = on-chain result",
-      "ok": true,
-      "evidence": "\"8x L40S · 1 hour\": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 220 (dashboard 220), 6 sealed entries"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "pool #1 members are the named agents",
-      "ok": true,
-      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "every bid stays sealed: only the winner and the price are public",
-      "ok": true,
-      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #211",
-      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "dashboard result = on-chain result",
-      "ok": true,
-      "evidence": "\"4x A100 · 2 hours\": winner nova.fleet.ssmarket-anderssonm.testnet → 0x9125D656…9Cb8E2, price 280 (dashboard 280), 6 sealed entries"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "pool #1 members are the named agents",
-      "ok": true,
-      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "every bid stays sealed: only the winner and the price are public",
-      "ok": true,
-      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "NEAR Intents quote is for exactly the price paid",
-      "ok": true,
-      "evidence": "1Click dry-run quote: 0.028 wNEAR (= price 280 units) → 0.083417 USDC on arb for Ember Compute, ~11s, quoted 2026-12-04T22:19:44.308Z"
-    },
-    {
-      "section": "Round · auction #210",
-      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "dashboard result = on-chain result",
-      "ok": true,
-      "evidence": "\"8x H100 · 1 hour\": winner atlas.fleet.ssmarket-anderssonm.testnet → 0x059DeDeA…72b55B, price 440 (dashboard 440), 6 sealed entries"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "pool #1 members are the named agents",
-      "ok": true,
-      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "every bid stays sealed: only the winner and the price are public",
-      "ok": true,
-      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "NEAR Intents quote is for exactly the price paid",
-      "ok": true,
-      "evidence": "1Click dry-run quote: 0.044 wNEAR (= price 440 units) → 0.138675 USDC on base for Northwind GPU, ~14s, quoted 2026-12-04T19:19:33.260Z"
-    },
-    {
-      "section": "Round · auction #209",
-      "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
-      "ok": true,
-      "evidence": "6/6 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "dashboard result = on-chain result",
-      "ok": true,
-      "evidence": "\"16x RTX 6000 · 1 hour\": winner lyra.fleet.lab2.ssmarket-anderssonm.testnet → 0x2ee59E09…baCFE1, price 180 (dashboard 180), 6 sealed entries"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "pool #1 members are the named agents",
-      "ok": true,
-      "evidence": "quill + orion + vega = 0x28650C80…e7a89d, 0xA31b6E0e…253d8f, 0xa1a28D4f…5F29F0"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "every bid stays sealed: only the winner and the price are public",
-      "ok": true,
-      "evidence": "8/8 bids: not publicly decryptable, decryptable only by their own bidder (Zama ACL 0xf0Ffdc93…0A433D), pool total sealed; winner + price public: true"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "atlas \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "nova \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "lyra \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "kai \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "juno \"bid\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "quill \"opened pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "orion \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "vega \"joined pool\" was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "pool #1 submitted by quill was signed by the NEAR MPC through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "hijack attempt refused by the vault on NEAR",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "winner paid the seller in wNEAR on NEAR, through its vault",
-      "ok": null,
-      "evidence": "not checked: NEAR archival RPC: time budget of 100 min used up"
-    },
-    {
-      "section": "Round · auction #208",
-      "claim": "NEAR Intents quote is for exactly the price paid",
-      "ok": true,
-      "evidence": "1Click dry-run quote: 0.018 wNEAR (= price 180 units) → 0.000036634485432148 ETH on base for Baobab Compute, ~14s, quoted 2026-12-04T16:19:56.494Z"
-    },
-    {
-      "section": "Round · auction #208",
       "claim": "agent decisions were made in an attested TEE (NEAR AI Cloud)",
       "ok": true,
       "evidence": "7/7 decisions by Qwen/Qwen3.6-35B-A3B-FP8: TEE signature over the exact request+response, signer bound to a TDX quote with a fresh nonce"
